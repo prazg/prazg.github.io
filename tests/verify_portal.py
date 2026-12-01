@@ -11,7 +11,7 @@ Checks:
   4. CSS syntax balance, theme blocks, .prazg-suite-bar, :focus-visible & reduced-motion rules
   5. JS delimiter/string/template balance & ES module export/import symbol contract
   6. Exact DOM ID contract between js/app.js getElementById(...) calls and index.html
-  7. Exact URL accuracy across all 10 neuro/pathology apps, 5 GBM repos, 5 Nepal portals & profile links
+  7. Exact URL accuracy across all 13 neuro/radiology/pathology apps, 5 GBM repos, 6 Nepal portals & profile links
   8. Mathematical WCAG 2.1 AA contrast verification (>= 4.5:1) across Dark & Light themes
 """
 
@@ -58,6 +58,16 @@ VERIFIED_PROFILE_URLS = [
 
 VERIFIED_NEURO_APPS = [
     (
+        "OpenCranioPlan",
+        "https://prazg.github.io/open-cranio-plan/",
+        "https://github.com/prazg/open-cranio-plan",
+    ),
+    (
+        "OpenAwakeMap",
+        "https://prazg.github.io/open-awake-map/",
+        "https://github.com/prazg/open-awake-map",
+    ),
+    (
         "NeuroScope-RANO",
         "https://prazg.github.io/neuroscope-rano/",
         "https://github.com/prazg/neuroscope-rano",
@@ -91,6 +101,11 @@ VERIFIED_NEURO_APPS = [
         "Brain Radiology FM Portal",
         "https://prazg.github.io/Brain_Radiology_FM_Portal/",
         "https://github.com/prazg/Brain_Radiology_FM_Portal",
+    ),
+    (
+        "Lung Radiology FM Portal",
+        "https://prazg.github.io/Lung_Radiology_FM_Portal/",
+        "https://github.com/prazg/Lung_Radiology_FM_Portal",
     ),
     (
         "Histology FM Portal",
@@ -145,6 +160,11 @@ VERIFIED_NEPAL_PORTALS = [
         "HMA GLOF Dashboard",
         "https://prazg.github.io/GLOF_dashboard/",
         "https://github.com/prazg/GLOF_dashboard",
+    ),
+    (
+        "NAAMII Grant & Funding Radar",
+        "https://prazg.github.io/Grants/",
+        "https://github.com/prazg/Grants",
     ),
 ]
 
@@ -722,7 +742,7 @@ def main() -> int:
     )
 
     # 5. Exact URL & Ecosystem Data Accuracy Check
-    print("\n5. Verifying Exact URLs Across 10 Neuro Apps, 5 GBM Repos, 5 Nepal Portals & Profile...")
+    print("\n5. Verifying Exact URLs Across 13 Neuro/Radiology Apps, 5 GBM Repos, 6 Nepal Portals & Profile...")
     readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
 
     missing_profile_urls = [
@@ -747,8 +767,8 @@ def main() -> int:
                 missing_neuro.append(f"{name} in {target_name}")
     record(
         not missing_neuro,
-        "All 10 Neuro, Neuroimaging & Pathology AI Web Apps (Live + Repo URLs) verified across data, HTML & README",
-        f"Missing/mismatched Neuro/Pathology app entries: {missing_neuro}",
+        "All 13 Neuro, Radiology & Pathology AI Web Apps (Live + Repo URLs) verified across data, HTML & README",
+        f"Missing/mismatched Neuro/Radiology/Pathology app entries: {missing_neuro}",
     )
 
     missing_gbm = []
@@ -768,16 +788,18 @@ def main() -> int:
 
     missing_nepal = []
     for name, live_url, repo_url in VERIFIED_NEPAL_PORTALS:
+        html_name = name.replace("&", "&amp;")
         for target_name, content in [
             ("portalData.js", portal_data_js),
             ("index.html", html_text),
             ("README.md", readme_text),
         ]:
-            if name not in content or live_url not in content or repo_url not in content:
+            expected_name = html_name if target_name == "index.html" else name
+            if expected_name not in content or live_url not in content or repo_url not in content:
                 missing_nepal.append(f"{name} in {target_name}")
     record(
         not missing_nepal,
-        "All 5 Independent Nepal Open-Science & Multi-Hazard portals (Live + Repo URLs) verified across data, HTML & README",
+        "All 6 Independent Nepal Open-Science, LMIC Research & Multi-Hazard portals (Live + Repo URLs) verified across data, HTML & README",
         f"Missing/mismatched Nepal portal entries: {missing_nepal}",
     )
 

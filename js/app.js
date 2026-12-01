@@ -6,7 +6,7 @@
  * - Seamless Dark / Light Theme Toggle (WCAG 2.1 AA high-contrast tokens)
  * - Stereotactic Neural-Mesh Canvas Observatory (honors prefers-reduced-motion)
  * - "Find the Right Tool" 6-Goal Clinical & Research Workflow Router
- * - Instant 10-App Suite Search ('/' to focus, 'Escape' to clear) + Category & Runtime Filters
+ * - Instant 13-App Suite Search ('/' to focus, 'Escape' to clear) + Category & Runtime Filters
  * - Radiogenomics & Glioblastoma Frameworks + Nepal Multi-Hazard Observatory Renderers
  * - 1-Click Markdown / BibTeX / Plain-Text Suite Exporter & Local File Downloader
  */
@@ -185,7 +185,7 @@ function updateWorkflowBanner() {
 }
 
 /* ==========================================================================
-   10-App Suite Explorer: Filtering, Search & Rendering
+   13-App Suite Explorer: Filtering, Search & Rendering
    ========================================================================== */
 function getCategoryCount(categoryId) {
   if (categoryId === 'all') return NEURO_AI_APPS.length;
@@ -337,7 +337,7 @@ function renderAppsGrid() {
               <div class="app-identity">
                 <span class="app-icon-frame">${getDomainIcon(app.iconId)}</span>
                 <div>
-                  <span class="app-order-kicker">APP ${escapeHtml(orderStr)} / NEURO &amp; PATHOLOGY SUITE</span>
+                  <span class="app-order-kicker">APP ${escapeHtml(orderStr)} / CLINICAL &amp; AI SUITE</span>
                   <h3 class="app-title">${escapeHtml(app.name)}</h3>
                 </div>
               </div>

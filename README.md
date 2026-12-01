@@ -9,30 +9,33 @@
 
 ## Overview
 
-`prazg.github.io` is the zero-build, 100% self-contained, WCAG 2.1 AA accessible central observatory indexing Dr Prajwal Ghimire's open-source clinical research web applications, radiology & pathology foundation model portals, translational glioblastoma radiogenomics frameworks, and public-interest multi-hazard observatories.
+`prazg.github.io` is the zero-build, 100% self-contained, WCAG 2.1 AA accessible central observatory indexing Dr Prajwal Ghimire's open-source clinical research web applications, offline global-neurosurgery PWAs, brain/thoracic radiology & pathology foundation model portals, translational glioblastoma radiogenomics frameworks, and public-interest Nepal open-science & multi-hazard observatories.
 
 ### Ecosystem Highlights
-- **10 Live Clinical & AI Web Apps** across neurosurgery, neuroimaging, neuro-oncology, and computational pathology
-- **99 Curated Open Foundation Models** (*28 Brain Radiology · 55 Clinical/Preclinical Histology · 16 Rodent/GEMM Animal Pathology*)
-- **44 Indexed Open Neuro Datasets & MICCAI Benchmarks** via OpenNeuroAtlas
+- **13 Live Clinical & AI Web Apps** across global neurosurgery, neuroimaging, thoracic radiology, neuro-oncology, and computational pathology (**19 live portals total** including 6 Nepal open-science portals)
+- **132 Curated Open Foundation Models** (*28 Brain Radiology · 33 Lung & Thoracic Radiology · 55 Clinical/Preclinical Histology · 16 Rodent/GEMM Animal Pathology*)
+- **101 Indexed Open Datasets & Benchmarks** (*44 Neuro via OpenNeuroAtlas · 18 Thoracic via Lung Radiology FM Portal · 39 Oncology WSI via Histology FM Portal*)
 - **100% Self-Contained Architecture:** Zero external CDN `<script>`/`<link>`/font/image dependencies, zero analytics trackers, seamless Dark & Light themes, keyboard-accessible search (`/` & `Escape`), interactive 6-workflow decision router, and 1-click Markdown/BibTeX directory export
 
 ---
 
-## 1. Live Open Neuro, Neuroimaging & Pathology AI Web Applications
+## 1. Live Open Neuro, Radiology & Pathology AI Web Applications (13 Apps)
 
 | # | Application | Category | Privacy / Runtime | Live App | Source |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| 1 | **NeuroScope-RANO** | Imaging & Clinical Response | 100% Browser-Local (Zero Upload) | [Launch](https://prazg.github.io/neuroscope-rano/) | [Repo](https://github.com/prazg/neuroscope-rano) |
-| 2 | **OpenNeuroAtlas** | Datasets & Benchmarks | Static Open Registry (PR-Extensible) | [Launch](https://prazg.github.io/openneuroatlas/) | [Repo](https://github.com/prazg/openneuroatlas) |
-| 3 | **CNS5-Audit** | Classification & AI Rigor | 100% Browser-Local (Zero PHI) | [Launch](https://prazg.github.io/cns5-audit/) | [Repo](https://github.com/prazg/cns5-audit) |
-| 4 | **NeuroCorridor-3D** | Neurosurgery & 3D Anatomy | 100% Browser-Local (60fps MNI-152) | [Launch](https://prazg.github.io/neurocorridor-3d/) | [Repo](https://github.com/prazg/neurocorridor-3d) |
-| 5 | **3D Neurosurgical Atlas** | Neurosurgery & 3D Anatomy | WebGL2 Desktop & Mobile Viewers | [Launch](https://prazg.github.io/3D_Neurosurgical_Atlas/) | [Repo](https://github.com/prazg/3D_Neurosurgical_Atlas) |
-| 6 | **Brain Trials Finder** | Clinical Trials & Oncology | Daily Refreshed Multi-Registry Web App | [Launch](https://prazg.github.io/brain_trials_finder/) | [Repo](https://github.com/prazg/brain_trials_finder) |
-| 7 | **Brain Radiology FM Portal** | Foundation Models | Static PACS Bench + Self-Hosted GPU Runner | [Launch](https://prazg.github.io/Brain_Radiology_FM_Portal/) | [Repo](https://github.com/prazg/Brain_Radiology_FM_Portal) |
-| 8 | **Histology FM Portal** | Foundation Models | Static Slide Bench + Self-Hosted GPU Runner | [Launch](https://prazg.github.io/Histology_FM_Portal/) | [Repo](https://github.com/prazg/Histology_FM_Portal) |
-| 9 | **Animal Pathology FM Portal** | Foundation Models | Static Slide Bench + Local GPU Runner | [Launch](https://prazg.github.io/Animal_Pathology_FM_Portal/) | [Repo](https://github.com/prazg/Animal_Pathology_FM_Portal) |
-| 10 | **Remote DICOM Viewer** | Imaging & Clinical Response | Authenticated TOTP Reporting + Zero-Upload Local DICOM Sandbox | [Launch](https://prazg.github.io/Remote_Dicom_Viewer/) | [Repo](https://github.com/prazg/Remote_Dicom_Viewer) |
+| 1 | **OpenCranioPlan** | Neurosurgery & 3D Anatomy | Offline-First PWA (Zero Upload · Zero PHI) | [Launch](https://prazg.github.io/open-cranio-plan/) | [Repo](https://github.com/prazg/open-cranio-plan) |
+| 2 | **OpenAwakeMap** | Neurosurgery & 3D Anatomy | Offline-First PWA (52 Languages · Zero PHI) | [Launch](https://prazg.github.io/open-awake-map/) | [Repo](https://github.com/prazg/open-awake-map) |
+| 3 | **NeuroScope-RANO** | Imaging & Clinical Response | 100% Browser-Local (Zero Upload) | [Launch](https://prazg.github.io/neuroscope-rano/) | [Repo](https://github.com/prazg/neuroscope-rano) |
+| 4 | **OpenNeuroAtlas** | Datasets & Benchmarks | Static Open Registry (PR-Extensible) | [Launch](https://prazg.github.io/openneuroatlas/) | [Repo](https://github.com/prazg/openneuroatlas) |
+| 5 | **CNS5-Audit** | Classification & AI Rigor | 100% Browser-Local (Zero PHI) | [Launch](https://prazg.github.io/cns5-audit/) | [Repo](https://github.com/prazg/cns5-audit) |
+| 6 | **NeuroCorridor-3D** | Neurosurgery & 3D Anatomy | 100% Browser-Local (60fps MNI-152) | [Launch](https://prazg.github.io/neurocorridor-3d/) | [Repo](https://github.com/prazg/neurocorridor-3d) |
+| 7 | **3D Neurosurgical Atlas** | Neurosurgery & 3D Anatomy | WebGL2 Desktop & Mobile Viewers | [Launch](https://prazg.github.io/3D_Neurosurgical_Atlas/) | [Repo](https://github.com/prazg/3D_Neurosurgical_Atlas) |
+| 8 | **Brain Trials Finder** | Clinical Trials & Oncology | Daily Refreshed Multi-Registry Web App | [Launch](https://prazg.github.io/brain_trials_finder/) | [Repo](https://github.com/prazg/brain_trials_finder) |
+| 9 | **Brain Radiology FM Portal** | Foundation Models | Static PACS Bench + Self-Hosted GPU Runner | [Launch](https://prazg.github.io/Brain_Radiology_FM_Portal/) | [Repo](https://github.com/prazg/Brain_Radiology_FM_Portal) |
+| 10 | **Lung Radiology FM Portal** | Foundation Models | Static Thoracic PACS + Self-Hosted GPU Runner | [Launch](https://prazg.github.io/Lung_Radiology_FM_Portal/) | [Repo](https://github.com/prazg/Lung_Radiology_FM_Portal) |
+| 11 | **Histology FM Portal** | Foundation Models | Static Slide Bench + Self-Hosted GPU Runner | [Launch](https://prazg.github.io/Histology_FM_Portal/) | [Repo](https://github.com/prazg/Histology_FM_Portal) |
+| 12 | **Animal Pathology FM Portal** | Foundation Models | Static Slide Bench + Local GPU Runner | [Launch](https://prazg.github.io/Animal_Pathology_FM_Portal/) | [Repo](https://github.com/prazg/Animal_Pathology_FM_Portal) |
+| 13 | **Remote DICOM Viewer** | Imaging & Clinical Response | Authenticated TOTP Reporting + Zero-Upload Local DICOM Sandbox | [Launch](https://prazg.github.io/Remote_Dicom_Viewer/) | [Repo](https://github.com/prazg/Remote_Dicom_Viewer) |
 
 ---
 
@@ -46,13 +49,14 @@
 
 ---
 
-## 3. Independent Nepal Open-Science & Multi-Hazard Portals
+## 3. Independent Nepal Open-Science, LMIC Research & Multi-Hazard Portals (6 Portals)
 
 - **[Nepal TRAYA](https://prazg.github.io/Nepal_TRAYA/)** ([Repo](https://github.com/prazg/Nepal_TRAYA)): Multi-Hazard Early Warning System for earthquakes, floods, and landslides across Nepal.
 - **[Nepal Quake Watch](https://prazg.github.io/Nepal_Quake_Watch/)** ([Repo](https://github.com/prazg/Nepal_Quake_Watch)): Live earthquake monitoring integrating USGS + NEMRC catalogues, ShakeMap intensity, and ward-level population/hospital exposure.
 - **[Nepal Cryosphere Inventory](https://prazg.github.io/Nepal_Cryosphere_Inventory/)** ([Repo](https://github.com/prazg/Nepal_Cryosphere_Inventory)): Open, rebuildable inventory of 4,480 glaciers and 1,429 glacial lakes in Nepal with ice velocity and outburst flood records.
 - **[Nepal Heritage Catalogue](https://prazg.github.io/Nepal_Heritage_Catalogue/)** ([Repo](https://github.com/prazg/Nepal_Heritage_Catalogue)): Searchable catalogue of Nepalese cultural objects, manuscripts, and archives held outside Nepal with repatriation tracking.
 - **[HMA GLOF Dashboard](https://prazg.github.io/GLOF_dashboard/)** ([Repo](https://github.com/prazg/GLOF_dashboard)): Interactive review of glacial lake outburst floods across High Mountain Asia.
+- **[NAAMII Grant & Funding Radar](https://prazg.github.io/Grants/)** ([Repo](https://github.com/prazg/Grants)): Zero-build weekly auto-synced portal tracking 52+ international, regional, and national health AI, GPU compute, and fellowship funding calls tailored for NAAMII and Nepal LMIC researchers with deadline roadmap and `.ics`/CSV export.
 
 ---
 
