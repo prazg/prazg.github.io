@@ -536,19 +536,20 @@ function buildPaperBibtex(pub) {
           .filter(Boolean)
           .join(' and ');
 
-  const lines = [
-    `@${entryType}{${citeKey},`,
-    `  author  = {${bibAuthors}},`,
-    `  title   = {{${pub.title || ''}}},`,
-    `  ${venueField} = {${pub.venue || ''}},`,
+  const fields = [
+    `  author  = {${bibAuthors}}`,
+    `  title   = {{${pub.title || ''}}}`,
+    `  ${venueField} = {${pub.venue || ''}}`,
     `  year    = {${pub.year || ''}}`
   ];
-  if (pub.doi) lines.push(`  doi     = {${pub.doi}}`);
-  if (pub.arxivId) lines.push(`  eprint  = {${pub.arxivId}},\n  archivePrefix = {arXiv}`);
-  if (pub.links?.primary) lines.push(`  url     = {${pub.links.primary}}`);
+  if (pub.doi) fields.push(`  doi     = {${pub.doi}}`);
+  if (pub.arxivId) {
+    fields.push(`  eprint  = {${pub.arxivId}}`);
+    fields.push('  archivePrefix = {arXiv}');
+  }
+  if (pub.links?.primary) fields.push(`  url     = {${pub.links.primary}}`);
 
-  const body = lines.slice(1).join(',\n');
-  return `${lines[0]}\n${body}\n}`;
+  return `@${entryType}{${citeKey},\n${fields.join(',\n')}\n}`;
 }
 
 function renderPublicationsHeader() {

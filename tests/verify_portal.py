@@ -754,9 +754,10 @@ def main() -> int:
 
     record(
         "export const PUBLICATIONS_DATA" in publications_data_js
-        and "import { PUBLICATIONS_DATA } from './publicationsData.js'" in app_js,
-        "PUBLICATIONS_DATA export/import contract between js/publicationsData.js and js/app.js verified",
-        "Missing PUBLICATIONS_DATA export or import in js/publicationsData.js / js/app.js",
+        and "import { PUBLICATIONS_DATA } from './publicationsData.js'" in app_js
+        and "fields.join(',\\n')" in app_js,
+        "PUBLICATIONS_DATA export/import contract & single-comma BibTeX builder verified",
+        "Missing PUBLICATIONS_DATA contract or clean BibTeX field joiner in js/app.js",
     )
 
     exported_symbols = set(

@@ -2049,11 +2049,15 @@ a:hover {
     gap: 0.3rem;
   }
 
+  #theme-toggle-label {
+    display: none;
+  }
+
   .suite-dropdown-panel {
     position: fixed;
     left: 0.75rem;
     right: 0.75rem;
-    top: 3.35rem;
+    top: 3.15rem;
     width: auto;
     max-width: none;
   }
