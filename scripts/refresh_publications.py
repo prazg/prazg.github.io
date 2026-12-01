@@ -169,6 +169,24 @@ def normalize_title_key(title: str) -> str:
     t = clean_text(title).lower()
     # Strip leading conference abstract poster codes (e.g. "P04.14.A ", "OS06.3.A ", "NSRG-26. ", "PP53. ")
     t = re.sub(r"^(?:[a-z]{1,6}\d+(?:\.\d+)*[a-z]?|[a-z]{2,6}-\d+)[\s.:-]+", "", t)
+    # Harmonize common UK/US biomedical & numeric spelling variants so preprints merge with final articles
+    replacements = (
+        ("tumours", "tumors"),
+        ("tumour", "tumor"),
+        ("haemorrhage", "hemorrhage"),
+        ("haematoma", "hematoma"),
+        ("paediatric", "pediatric"),
+        ("centres", "centers"),
+        ("centre", "center"),
+        ("characterisation", "characterization"),
+        ("randomised", "randomized"),
+        ("ten-year", "10-year"),
+        ("ten year", "10 year"),
+        ("five-year", "5-year"),
+        ("comissural", "commissural"),
+    )
+    for src, dst in replacements:
+        t = t.replace(src, dst)
     t = re.sub(r"[^a-z0-9]+", "", t)
     return t
 
@@ -224,9 +242,9 @@ def format_venue(venue: str, doi: str, category: str, arxiv_id: str) -> str:
     if doi.startswith("10.21203/rs."):
         return v or "Research Square Preprint"
     if not v and arxiv_id:
-        return f"arXiv:{arxiv_id}"
-    if v.lower() == "arxiv":
-        return f"arXiv:{arxiv_id}" if arxiv_id else "arXiv"
+        return "arXiv Preprint"
+    if v.lower() == "arxiv" or v.lower().startswith("arxiv:"):
+        return "arXiv Preprint"
     if v.isupper() and len(v) > 5:
         return v.title()
     return v or ("Preprint" if category == "preprint" else "Peer-Reviewed Publication")
@@ -596,7 +614,7 @@ def merge_publications(
         if is_excluded_item(title, doi, "preprint"):
             continue
         category = "journal" if (doi and not doi.startswith("10.48550/arxiv.")) else "preprint"
-        venue = ax["journalRef"] if ax["journalRef"] else f"arXiv:{arxiv_id}"
+        venue = ax["journalRef"] if ax["journalRef"] else "arXiv Preprint"
         upsert(
             {
                 "title": title,
@@ -692,12 +710,14 @@ def merge_publications(
         pmcid = rec["pmcid"]
         is_rg_doi = doi.startswith("10.13140/rg.")
 
-        # Format compact author string (max 6 displayed + et al., keeping Prajwal Ghimire visible)
+        # Format compact author string without combining mid-list ellipsis and trailing "et al."
         authors = rec["authors"] or ["Prajwal Ghimire"]
         if len(authors) > 7:
             g_idx = next((i for i, a in enumerate(authors) if "ghimire" in a.lower()), -1)
-            if g_idx >= 5:
-                author_display = ", ".join(authors[:4]) + ", …, " + authors[g_idx] + ", et al."
+            if g_idx == len(authors) - 1:
+                author_display = ", ".join(authors[:4]) + ", …, " + authors[g_idx]
+            elif g_idx >= 5:
+                author_display = ", ".join(authors[:4]) + ", …, " + authors[g_idx] + ", …, " + authors[-1]
             else:
                 author_display = ", ".join(authors[:6]) + ", et al."
         else:
@@ -726,6 +746,7 @@ def merge_publications(
                 "venue": rec["venue"],
                 "category": rec["category"],
                 "authors": author_display,
+                "authorList": authors,
                 "authorCount": len(authors),
                 "citations": rec["citations"],
                 "doi": doi,

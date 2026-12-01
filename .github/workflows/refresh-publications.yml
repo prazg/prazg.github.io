@@ -19,6 +19,8 @@ jobs:
   refresh-and-verify:
     name: Refresh Publications (OpenAlex, arXiv, Europe PMC, ORCID) & Verify
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit_pubs.outputs.changed }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -39,6 +41,7 @@ jobs:
         run: python tests/verify_portal.py
 
       - name: Commit updated publication datasets if changed
+        id: commit_pubs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -46,13 +49,16 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "chore(publications): automated monthly refresh ($(date -u +'%Y-%m-%d'))"
             git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "No publication changes to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
   deploy:
     name: Deploy Updated Observatory to GitHub Pages
     needs: refresh-and-verify
+    if: needs.refresh-and-verify.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

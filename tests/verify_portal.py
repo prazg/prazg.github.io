@@ -478,6 +478,7 @@ def main() -> int:
     required_non_empty = [
         "index.html",
         "css/styles.css",
+        "assets/og-card.svg",
         "js/portalData.js",
         "js/publicationsData.js",
         "js/app.js",
@@ -526,8 +527,9 @@ def main() -> int:
         'cron: "0 4 1 * *"' in refresh_yml
         and "python scripts/refresh_publications.py" in refresh_yml
         and "python tests/verify_portal.py" in refresh_yml
+        and "needs.refresh-and-verify.outputs.changed == 'true'" in refresh_yml
         and "deploy-pages" in refresh_yml,
-        "Monthly publications refresh workflow schedules cron '0 4 1 * *', runs harvester, verifies & deploys",
+        "Monthly publications refresh workflow schedules cron '0 4 1 * *', runs harvester, verifies & conditionally deploys",
         "Monthly publications refresh workflow (.github/workflows/refresh-publications.yml) is incomplete",
     )
 
@@ -570,6 +572,7 @@ def main() -> int:
         l.get("href", "")
         for l in inspector.links
         if re.match(r"^(https?:)?//", l.get("href", "").strip(), re.I)
+        and not (l.get("rel") == "canonical" and l.get("href") == "https://prazg.github.io/")
     ]
     external_media = [
         m.get("src", "")
@@ -580,6 +583,28 @@ def main() -> int:
         not external_scripts and not external_links and not external_media,
         "Zero external CDN <script>, <link>, or <img>/<iframe> tags in index.html",
         f"External tags detected! scripts={external_scripts}, links={external_links}, media={external_media}",
+    )
+
+    ld_json_match = re.search(
+        r'<script\s+type="application/ld\+json">\s*(\{.*?\})\s*</script>',
+        html_text,
+        flags=re.S,
+    )
+    ld_json_valid = False
+    if ld_json_match:
+        try:
+            ld_parsed = json.loads(ld_json_match.group(1))
+            ld_json_valid = "@graph" in ld_parsed
+        except Exception:
+            ld_json_valid = False
+
+    record(
+        '<link rel="canonical" href="https://prazg.github.io/"' in html_text
+        and 'property="og:image" content="https://prazg.github.io/assets/og-card.svg"' in html_text
+        and 'name="twitter:card" content="summary_large_image"' in html_text
+        and ld_json_valid,
+        "Canonical URL, local SVG Open Graph / Twitter card & valid Schema.org JSON-LD verified",
+        "Missing or invalid canonical link, og:image, twitter:card, or Schema.org JSON-LD in index.html",
     )
 
     # Verify module script loads js/app.js and all local asset paths exist on disk
@@ -654,11 +679,13 @@ def main() -> int:
     )
     record(
         ".prazg-suite-bar" in css_no_comments
+        and "scroll-margin-top:" in css_no_comments
+        and "overflow-x: clip;" in css_no_comments
         and ":focus-visible" in css_no_comments
         and "prefers-reduced-motion: reduce" in css_no_comments
         and '[data-theme="light"]' in css_no_comments,
-        "CSS defines .prazg-suite-bar, :focus-visible, [data-theme='light'], and prefers-reduced-motion",
-        "CSS missing required observatory / accessibility selectors",
+        "CSS defines .prazg-suite-bar, scroll-margin-top, overflow-x: clip, :focus-visible, [data-theme='light'], and prefers-reduced-motion",
+        "CSS missing required observatory / scroll-margin / overflow-x / accessibility selectors",
     )
 
     # Mathematical WCAG 2.1 AA Contrast Checks (>= 4.5:1)
@@ -683,6 +710,7 @@ def main() -> int:
         ("Dark amber accent on bg-elevated", dark_vars["--accent-amber"], dark_vars["--bg-elevated"]),
         ("Dark rose accent on bg-elevated", dark_vars["--accent-rose"], dark_vars["--bg-elevated"]),
         ("Dark primary CTA button text/bg", dark_vars["--btn-primary-text"], dark_vars["--btn-primary-bg"]),
+        ("Dark code block text on bg-code", dark_vars["--text-code"], dark_vars["--bg-code"]),
         ("Light primary text on bg-primary", light_vars["--text-primary"], light_vars["--bg-primary"]),
         ("Light secondary text on bg-elevated", light_vars["--text-secondary"], light_vars["--bg-elevated"]),
         ("Light muted text on bg-elevated", light_vars["--text-muted"], light_vars["--bg-elevated"]),
@@ -692,6 +720,7 @@ def main() -> int:
         ("Light amber accent on soft tint", light_vars["--accent-amber"], light_vars["--accent-amber-soft"]),
         ("Light rose accent on soft tint", light_vars["--accent-rose"], light_vars["--accent-rose-soft"]),
         ("Light primary CTA button text/bg", light_vars["--btn-primary-text"], light_vars["--btn-primary-bg"]),
+        ("Light code block text on bg-code", light_vars["--text-code"], light_vars["--bg-code"]),
     ]
 
     low_contrast = []
@@ -790,14 +819,30 @@ def main() -> int:
     pub_list = pubs_json.get("publications", [])
     pub_meta = pubs_json.get("metadata", {})
     pub_metrics = pubs_json.get("metrics", {})
+    has_double_truncation = any(
+        "…" in p.get("authors", "") and "et al." in p.get("authors", "") for p in pub_list
+    )
+    has_dup_arxiv_venue = any(
+        p.get("arxivId") and p["arxivId"].lower() in p.get("venue", "").lower() for p in pub_list
+    )
     record(
         len(pub_list) >= 50
         and pub_meta.get("orcid") == "0000-0003-2884-956X"
         and pub_meta.get("openalexId") == "A5038763964"
         and pub_metrics.get("arxivWorks", 0) >= 4
-        and all("googleScholar" in p.get("links", {}) and "researchGate" in p.get("links", {}) for p in pub_list),
-        f"Publications dataset verified ({len(pub_list)} works, {pub_metrics.get('arxivWorks')} arXiv, {pub_metrics.get('totalCitations')} citations, Google Scholar & ResearchGate links on all entries)",
-        "Publications dataset (data/publications.json) failed integrity or profile-link verification",
+        and not has_double_truncation
+        and not has_dup_arxiv_venue
+        and "\\textquotesingle s" not in portal_data_js
+        and "## 4. Research Publications" in portal_data_js
+        and all(
+            "googleScholar" in p.get("links", {})
+            and "researchGate" in p.get("links", {})
+            and isinstance(p.get("authorList"), list)
+            and len(p["authorList"]) >= 1
+            for p in pub_list
+        ),
+        f"Publications & BibTeX verified ({len(pub_list)} works, {pub_metrics.get('arxivWorks')} arXiv, clean authorList, zero badge/author duplication, Section 4 in Markdown export)",
+        "Publications dataset or BibTeX/Markdown export failed integrity checks",
     )
 
     missing_neuro = []

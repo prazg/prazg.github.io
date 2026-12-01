@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Dr Prajwal Ghimire (@prazg) — Central Open-Science and Clinical AI Observatory">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070d18" />
+      <stop offset="100%" stop-color="#0e192d" />
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#38bdf8" stroke-opacity="0.07" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect width="1200" height="630" fill="url(#grid)" />
+
+  <!-- Stereotactic Graphic -->
+  <g transform="translate(955, 270)">
+    <ellipse cx="0" cy="0" rx="165" ry="132" fill="none" stroke="#38bdf8" stroke-opacity="0.24" stroke-width="2" />
+    <ellipse cx="0" cy="0" rx="115" ry="92" fill="none" stroke="#38bdf8" stroke-opacity="0.32" stroke-dasharray="6 6" stroke-width="1.8" />
+    <ellipse cx="0" cy="0" rx="64" ry="50" fill="none" stroke="#10b981" stroke-opacity="0.4" stroke-width="1.8" />
+    <line x1="-190" y1="0" x2="190" y2="0" stroke="#94a3b8" stroke-opacity="0.25" stroke-width="1.5" />
+    <line x1="0" y1="-155" x2="0" y2="155" stroke="#94a3b8" stroke-opacity="0.25" stroke-width="1.5" />
+    <line x1="125" y1="-105" x2="18" y2="-12" stroke="#10b981" stroke-width="3" />
+    <circle cx="18" cy="-12" r="10" fill="none" stroke="#10b981" stroke-width="2.5" />
+    <circle cx="18" cy="-12" r="4" fill="#f472b6" />
+    <circle cx="125" cy="-105" r="5" fill="#38bdf8" />
+    <circle cx="-62" cy="-44" r="4.5" fill="#38bdf8" />
+    <circle cx="-48" cy="52" r="4.5" fill="#f59e0b" />
+    <circle cx="72" cy="48" r="4.5" fill="#10b981" />
+  </g>
+
+  <!-- Editorial Text -->
+  <rect x="72" y="74" width="34" height="3" fill="#38bdf8" />
+  <text x="118" y="81" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="700" letter-spacing="2">PRAZG.GITHUB.IO · CENTRAL CLINICAL AI OBSERVATORY</text>
+
+  <text x="72" y="158" fill="#f1f5f9" font-family="Georgia, serif" font-size="56" font-weight="700">Dr Prajwal Ghimire</text>
+  <text x="72" y="206" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="600">Neurosurgeon-Scientist · Cancer AI &amp; Radiogenomics Researcher</text>
+  <text x="72" y="246" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19">The Francis Crick Institute · King's College London (KCL-BMEIS) · King's College Hospital · NAAMII Nepal</text>
+
+  <!-- KPI Cards -->
+  <g transform="translate(72, 430)">
+    <rect x="0" y="0" width="248" height="122" rx="12" fill="#0e192d" stroke="#1b2d48" stroke-width="1.5" />
+    <rect x="0" y="0" width="248" height="4" rx="2" fill="#38bdf8" />
+    <text x="22" y="52" fill="#f1f5f9" font-family="Georgia, serif" font-size="38" font-weight="700">19</text>
+    <text x="22" y="82" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Live Open Portals</text>
+    <text x="22" y="104" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">13 Clinical AI · 6 Nepal</text>
+
+    <rect x="268" y="0" width="248" height="122" rx="12" fill="#0e192d" stroke="#1b2d48" stroke-width="1.5" />
+    <rect x="268" y="0" width="248" height="4" rx="2" fill="#f472b6" />
+    <text x="290" y="52" fill="#f1f5f9" font-family="Georgia, serif" font-size="38" font-weight="700">132</text>
+    <text x="290" y="82" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Open Foundation Models</text>
+    <text x="290" y="104" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Brain · Lung · Histology · GEMM</text>
+
+    <rect x="536" y="0" width="248" height="122" rx="12" fill="#0e192d" stroke="#1b2d48" stroke-width="1.5" />
+    <rect x="536" y="0" width="248" height="4" rx="2" fill="#10b981" />
+    <text x="558" y="52" fill="#f1f5f9" font-family="Georgia, serif" font-size="38" font-weight="700">101</text>
+    <text x="558" y="82" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Indexed Open Datasets</text>
+    <text x="558" y="104" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Neuro · Thoracic · Oncology WSI</text>
+
+    <rect x="804" y="0" width="252" height="122" rx="12" fill="#0e192d" stroke="#1b2d48" stroke-width="1.5" />
+    <rect x="804" y="0" width="252" height="4" rx="2" fill="#f59e0b" />
+    <text x="826" y="52" fill="#f1f5f9" font-family="Georgia, serif" font-size="38" font-weight="700">130+</text>
+    <text x="826" y="82" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Indexed Publications</text>
+    <text x="826" y="104" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Monthly Sync · Zero-PHI Open Source</text>
+  </g>
+</svg>

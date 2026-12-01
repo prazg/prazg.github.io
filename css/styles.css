@@ -16,6 +16,7 @@
   --bg-subtle: #111f36;
   --bg-suite-bar: rgba(7, 13, 24, 0.92);
   --bg-code: #050a13;
+  --text-code: #e2e8f0;
 
   /* Borders & Dividers */
   --border-subtle: #1b2d48;
@@ -66,7 +67,8 @@
   --bg-elevated-hover: #f8fafc;
   --bg-subtle: #e7edf5;
   --bg-suite-bar: rgba(246, 247, 249, 0.94);
-  --bg-code: #0f172a;
+  --bg-code: #f1f5f9;
+  --text-code: #0f172a;
 
   /* Borders & Dividers */
   --border-subtle: #cbd5e1;
@@ -130,6 +132,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -143,7 +146,7 @@ body {
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -221,23 +224,24 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.85rem;
+  gap: 0.55rem;
 }
 
 .suite-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   color: var(--text-primary);
   text-decoration: none;
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   letter-spacing: 0.01em;
   white-space: nowrap;
-  padding: 0.35rem 0.65rem;
+  padding: 0.35rem 0.6rem;
   border-radius: var(--radius-sm);
   background: var(--accent-cyan-soft);
   border: 1px solid var(--accent-cyan-border);
+  flex-shrink: 0;
 }
 
 .suite-brand-dot {
@@ -252,23 +256,32 @@ a:hover {
 .suite-nav-links {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.18rem;
   overflow-x: auto;
-  scrollbar-width: thin;
+  scrollbar-width: none;
   padding: 0.15rem 0;
+  min-width: 0;
+}
+
+.suite-nav-links::-webkit-scrollbar {
+  display: none;
 }
 
 .suite-nav-link {
   display: inline-flex;
   align-items: center;
-  padding: 0.35rem 0.65rem;
+  padding: 0.32rem 0.54rem;
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
   text-decoration: none;
-  font-size: 0.8125rem;
+  font-size: 0.8rem;
   font-weight: 500;
   white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.suite-dropdown-label-short {
+  display: none;
 }
 
 .suite-nav-link:hover {
@@ -708,6 +721,7 @@ a:hover {
 .portal-section {
   padding: 3.25rem 0;
   border-bottom: 1px solid var(--border-subtle);
+  scroll-margin-top: 5.25rem;
 }
 
 .section-header {
@@ -930,7 +944,7 @@ a:hover {
 }
 
 /* ==========================================================================
-   Section 02: 10-App Suite Explorer Controls & Cards
+   Section 02: 13-App Suite Explorer Controls & Cards
    ========================================================================== */
 .explorer-toolbar {
   background: var(--bg-elevated);
@@ -1517,7 +1531,7 @@ a:hover {
   max-height: 320px;
   overflow: auto;
   background: var(--bg-code);
-  color: #e2e8f0;
+  color: var(--text-code);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   line-height: 1.55;
@@ -1928,6 +1942,24 @@ a:hover {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
+@media (max-width: 1140px) {
+  .suite-bar-inner {
+    flex-wrap: wrap;
+    row-gap: 0.4rem;
+  }
+
+  .suite-nav-links {
+    order: 3;
+    flex: 1 1 100%;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .portal-section {
+    scroll-margin-top: 7.5rem;
+  }
+}
+
 @media (max-width: 1080px) {
   .hero-grid {
     grid-template-columns: 1fr;
@@ -1938,13 +1970,28 @@ a:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .pub-controls-row {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-  }
-
   .workflow-grid,
   .compact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .pub-controls-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pub-controls-row .search-input-wrap {
+    grid-column: 1 / -1;
+  }
+
+  .pub-select-wrap {
+    width: 100%;
+  }
+
+  .pub-select {
+    flex: 1 1 auto;
+    width: 100%;
   }
 }
 
@@ -1960,8 +2007,7 @@ a:hover {
   .apps-grid,
   .workflow-grid,
   .compact-grid,
-  .footer-columns,
-  .pub-controls-row {
+  .footer-columns {
     grid-template-columns: 1fr;
   }
 
@@ -1971,9 +2017,52 @@ a:hover {
   }
 }
 
+@media (max-width: 640px) {
+  .suite-bar-inner {
+    padding: 0.45rem 0.75rem;
+    gap: 0.4rem;
+  }
+
+  .suite-brand {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.78rem;
+    gap: 0.38rem;
+  }
+
+  .suite-brand-sub {
+    display: none;
+  }
+
+  .suite-dropdown-label-full {
+    display: none;
+  }
+
+  .suite-dropdown-label-short {
+    display: inline;
+  }
+
+  .suite-dropdown-summary,
+  .theme-toggle-btn {
+    min-height: 34px;
+    padding: 0.28rem 0.55rem;
+    font-size: 0.76rem;
+    gap: 0.3rem;
+  }
+
+  .suite-dropdown-panel {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    top: 3.35rem;
+    width: auto;
+    max-width: none;
+  }
+}
+
 @media (max-width: 520px) {
   .kpi-grid,
-  .pub-metrics-grid {
+  .pub-metrics-grid,
+  .pub-controls-row {
     grid-template-columns: 1fr;
   }
 }
@@ -1997,7 +2086,9 @@ a:hover {
   .prazg-suite-bar,
   .stereotactic-panel,
   .explorer-toolbar,
-  .exporter-toolbar {
+  .exporter-toolbar,
+  .pub-pagination,
+  .pub-bibtex-btn {
     display: none !important;
   }
 
@@ -2008,7 +2099,8 @@ a:hover {
 
   .app-card,
   .research-card,
-  .kpi-card {
+  .kpi-card,
+  .pub-card {
     break-inside: avoid;
     box-shadow: none;
     border: 1px solid #94a3b8;

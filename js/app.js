@@ -526,9 +526,19 @@ function buildPaperBibtex(pub) {
         ? 'howpublished'
         : 'journal';
 
+  const bibAuthors =
+    Array.isArray(pub.authorList) && pub.authorList.length > 0
+      ? pub.authorList.join(' and ')
+      : String(pub.authors || 'Ghimire, Prajwal')
+          .replace(/,\s*…,\s*/g, ' and ')
+          .replace(/,\s*et al\.?/gi, ' and others')
+          .split(/\s*,\s*/)
+          .filter(Boolean)
+          .join(' and ');
+
   const lines = [
     `@${entryType}{${citeKey},`,
-    `  author  = {${pub.authors || 'Ghimire, Prajwal'}},`,
+    `  author  = {${bibAuthors}},`,
     `  title   = {{${pub.title || ''}}},`,
     `  ${venueField} = {${pub.venue || ''}},`,
     `  year    = {${pub.year || ''}}`
@@ -776,7 +786,7 @@ function renderPublicationsList() {
             <span class="pub-venue">${escapeHtml(pub.venue || '')}</span>
             ${pub.citations > 0 ? `<span class="pub-cite-badge">Cited by ${escapeHtml(String(pub.citations))}</span>` : ''}
             ${pub.isOpenAccess ? `<span class="pub-oa-badge">Open Access</span>` : ''}
-            ${pub.arxivId ? `<span class="pub-arxiv-badge">arXiv:${escapeHtml(pub.arxivId)}</span>` : ''}
+            ${pub.arxivId && !String(pub.venue || '').toLowerCase().includes(pub.arxivId.toLowerCase()) ? `<span class="pub-arxiv-badge">arXiv:${escapeHtml(pub.arxivId)}</span>` : ''}
           </div>
           <h3 class="pub-title">
             <a href="${escapeHtml(links.primary || '#publications')}" target="_blank" rel="noopener noreferrer">${escapeHtml(pub.title)}</a>
@@ -1255,6 +1265,8 @@ function initPortal() {
       activeTag === 'TEXTAREA' ||
       activeTag === 'SELECT' ||
       document.activeElement?.isContentEditable;
+    const pubSearchEl = document.getElementById('pub-search');
+    const pubSectionEl = document.getElementById('publications');
 
     if (
       event.key === '/' &&
@@ -1263,10 +1275,14 @@ function initPortal() {
       !event.metaKey &&
       !event.altKey
     ) {
-      if (searchInput) {
+      const pubRect = pubSectionEl ? pubSectionEl.getBoundingClientRect() : null;
+      const isViewingPubs =
+        pubRect && pubRect.top < window.innerHeight * 0.65 && pubRect.bottom > 140;
+      const targetInput = isViewingPubs && pubSearchEl ? pubSearchEl : searchInput;
+      if (targetInput) {
         event.preventDefault();
-        searchInput.focus();
-        searchInput.select();
+        targetInput.focus();
+        targetInput.select();
       }
       return;
     }
@@ -1276,13 +1292,45 @@ function initPortal() {
         suiteDropdown.open = false;
         return;
       }
+      if (document.activeElement === pubSearchEl) {
+        if (state.pubSearch !== '') {
+          event.preventDefault();
+          state.pubSearch = '';
+          pubSearchEl.value = '';
+          state.pubLimit = PUB_PAGE_SIZE;
+          renderPublicationsList();
+        } else {
+          pubSearchEl.blur();
+        }
+        return;
+      }
+      if (document.activeElement === searchInput) {
+        if (state.searchQuery !== '') {
+          event.preventDefault();
+          state.searchQuery = '';
+          searchInput.value = '';
+          renderAppsGrid();
+        } else {
+          searchInput.blur();
+        }
+        return;
+      }
+      let clearedAny = false;
       if (searchInput && state.searchQuery !== '') {
-        event.preventDefault();
         state.searchQuery = '';
         searchInput.value = '';
         renderAppsGrid();
-      } else if (document.activeElement === searchInput) {
-        searchInput.blur();
+        clearedAny = true;
+      }
+      if (pubSearchEl && state.pubSearch !== '') {
+        state.pubSearch = '';
+        pubSearchEl.value = '';
+        state.pubLimit = PUB_PAGE_SIZE;
+        renderPublicationsList();
+        clearedAny = true;
+      }
+      if (clearedAny) {
+        event.preventDefault();
       }
     }
   });

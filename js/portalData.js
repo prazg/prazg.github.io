@@ -5,6 +5,8 @@
  * Zero external dependencies. 100% browser-native ES module.
  */
 
+import { PUBLICATIONS_DATA } from './publicationsData.js';
+
 export const RESEARCHER_PROFILE = Object.freeze({
   name: 'Dr Prajwal Ghimire',
   handle: '@prazg',
@@ -663,6 +665,24 @@ export function buildMarkdownDirectory() {
     );
   }
 
+  const pubMetrics = PUBLICATIONS_DATA?.metrics || {};
+  const featuredPubs = (PUBLICATIONS_DATA?.publications || [])
+    .filter((p) => p.category === 'journal' || p.category === 'preprint')
+    .slice(0, 10);
+
+  lines.push(
+    '',
+    `## 4. Research Publications & arXiv Preprints (${pubMetrics.totalWorks || 130} Indexed Works · Monthly Auto-Sync)`,
+    '',
+    `- **Bibliometrics:** ${pubMetrics.journalArticles || 44} Journal Articles · ${pubMetrics.arxivWorks || 5} arXiv Works · ${pubMetrics.totalCitations || 611} Citations · h-index ${pubMetrics.hIndex || 13} · i10-index ${pubMetrics.i10Index || 14}`,
+    `- **Full Indices:** [Observatory Explorer](https://prazg.github.io/#publications) · [Google Scholar](${RESEARCHER_PROFILE.links.googleScholar}) · [ResearchGate](${RESEARCHER_PROFILE.links.researchGate}) · [arXiv](${RESEARCHER_PROFILE.links.arxiv}) · [ORCID (${PUBLICATIONS_DATA?.metadata?.orcid || '0000-0003-2884-956X'})](${RESEARCHER_PROFILE.links.orcid})`,
+    ''
+  );
+  for (const pub of featuredPubs) {
+    const primaryLink = pub.links?.primary || 'https://prazg.github.io/#publications';
+    lines.push(`- **[${pub.year}] [${pub.title}](${primaryLink})** — *${pub.venue}* (${pub.authors})`);
+  }
+
   lines.push(
     '',
     '---',
@@ -682,7 +702,7 @@ export function buildBibtexCitation() {
     '  title        = {{PrazG Central Open-Science \\& Clinical AI Observatory: Open Neurosurgery, Radiology, Oncology \\& Pathology AI Suite}},',
     '  year         = {2026},',
     '  url          = {https://prazg.github.io/},',
-    '  note         = {The Francis Crick Institute; King\\textquotesingle s College London (KCL-BMEIS); King\\textquotesingle s College Hospital; NAAMII Nepal. Open-source research software (MIT License, Non-SaMD)}',
+    "  note         = {The Francis Crick Institute; King's College London (KCL-BMEIS); King's College Hospital; NAAMII Nepal. Open-source research software (MIT License, Non-SaMD)}",
     '}'
   ].join('\n');
 }
