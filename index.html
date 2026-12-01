@@ -36,8 +36,9 @@
 
       <div class="suite-nav-links">
         <a class="suite-nav-link" href="#workflow-selector">Workflow Finder</a>
-        <a class="suite-nav-link" href="#neuro-suite">13-App Clinical &amp; AI Suite</a>
+        <a class="suite-nav-link" href="#neuro-suite">13-App Suite</a>
         <a class="suite-nav-link" href="#radiogenomics">GBM Radiogenomics</a>
+        <a class="suite-nav-link" href="#publications">Publications</a>
         <a class="suite-nav-link" href="#nepal-observatory">Nepal Observatory</a>
         <a class="suite-nav-link" href="#cite-export">Cite &amp; Export</a>
       </div>
@@ -186,8 +187,12 @@
           </div>
 
           <!-- Verified Academic & Social Channels -->
-          <div class="profile-social-strip" aria-label="Verified social and media profiles">
+          <div class="profile-social-strip" aria-label="Verified scholarly and social profiles">
             <span>Verified Channels:</span>
+            <a class="profile-social-link" href="https://scholar.google.com/citations?user=rugEagoAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            <a class="profile-social-link" href="https://www.researchgate.net/profile/Prajwal-Ghimire" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+            <a class="profile-social-link" href="https://arxiv.org/search/?searchtype=author&amp;query=Ghimire%2C+Prajwal" target="_blank" rel="noopener noreferrer">arXiv</a>
+            <a class="profile-social-link" href="https://orcid.org/0000-0003-2884-956X" target="_blank" rel="noopener noreferrer">ORCID</a>
             <a class="profile-social-link" href="https://linkedin.com/in/neuroPraz" target="_blank" rel="noopener noreferrer">LinkedIn (@neuroPraz)</a>
             <a class="profile-social-link" href="https://twitter.com/prazNeuro" target="_blank" rel="noopener noreferrer">X / Twitter (@prazNeuro)</a>
             <a class="profile-social-link" href="https://youtube.com/Dr.Prajwal.Ghimire" target="_blank" rel="noopener noreferrer">YouTube</a>
@@ -571,12 +576,185 @@
       </div>
     </section>
 
-    <!-- Section 04: Independent Nepal Open-Science, LMIC Research & Multi-Hazard Observatory -->
+    <!-- Section 04: Auto-Refreshed Research Publications & Preprints -->
+    <section id="publications" class="portal-section" aria-labelledby="publications-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">04 / Peer-Reviewed Research, Preprints &amp; Citations</div>
+            <h2 id="publications-heading" class="section-title">
+              Research Publications &amp; arXiv Preprints
+            </h2>
+            <p class="section-subtitle">
+              Auto-synchronized monthly via GitHub Actions across OpenAlex, arXiv, Europe PMC, and ORCID, cross-referenced directly with Google Scholar and ResearchGate.
+            </p>
+          </div>
+        </div>
+
+        <div class="pub-header-meta">
+          <div class="pub-profile-bar" aria-label="External publication indices">
+            <a class="pub-profile-pill" href="https://scholar.google.com/citations?user=rugEagoAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">
+              <span>Google Scholar</span><span aria-hidden="true">↗</span>
+            </a>
+            <a class="pub-profile-pill" href="https://www.researchgate.net/profile/Prajwal-Ghimire" target="_blank" rel="noopener noreferrer">
+              <span>ResearchGate</span><span aria-hidden="true">↗</span>
+            </a>
+            <a class="pub-profile-pill" href="https://arxiv.org/search/?searchtype=author&amp;query=Ghimire%2C+Prajwal" target="_blank" rel="noopener noreferrer">
+              <span>arXiv</span><span aria-hidden="true">↗</span>
+            </a>
+            <a class="pub-profile-pill" href="https://orcid.org/0000-0003-2884-956X" target="_blank" rel="noopener noreferrer">
+              <span>ORCID · 0000-0003-2884-956X</span><span aria-hidden="true">↗</span>
+            </a>
+            <a class="pub-profile-pill" href="https://kclpure.kcl.ac.uk/portal/en/persons/prajwal-ghimire/" target="_blank" rel="noopener noreferrer">
+              <span>KCL Pure</span><span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <span id="pub-sync-status" class="pub-sync-pill" aria-live="polite">
+            Monthly Auto-Sync · OpenAlex · arXiv · Europe PMC · ORCID
+          </span>
+        </div>
+
+        <!-- Bibliometric Metrics Strip (hydrated dynamically from js/publicationsData.js) -->
+        <div id="pub-metrics-grid" class="pub-metrics-grid" role="region" aria-label="Publication bibliometrics">
+          <div class="pub-metric-card" data-accent="cyan">
+            <div class="pub-metric-value">132</div>
+            <div class="pub-metric-label">Total Indexed Works</div>
+            <div class="pub-metric-detail">44 Journal Articles · 2012–2026</div>
+          </div>
+          <div class="pub-metric-card" data-accent="amber">
+            <div class="pub-metric-value">611</div>
+            <div class="pub-metric-label">Indexed Citations</div>
+            <div class="pub-metric-detail">OpenAlex &amp; Europe PMC (Monthly Sync)</div>
+          </div>
+          <div class="pub-metric-card" data-accent="emerald">
+            <div class="pub-metric-value">13 / 14</div>
+            <div class="pub-metric-label">h-index / i10-index</div>
+            <div class="pub-metric-detail">Cross-Referenced Citation Impact</div>
+          </div>
+          <div class="pub-metric-card" data-accent="rose">
+            <div class="pub-metric-value">5</div>
+            <div class="pub-metric-label">arXiv Preprints &amp; Mirrors</div>
+            <div class="pub-metric-detail">Direct PDF, DOI, Scholar &amp; RG Links</div>
+          </div>
+        </div>
+
+        <!-- Publications Search, Filter & Sort Toolbar -->
+        <div class="explorer-toolbar" role="search" aria-label="Search and filter research publications">
+          <div class="pub-controls-row">
+            <div class="search-input-wrap">
+              <label for="pub-search" class="sr-only">
+                Search publications by title, journal, co-author, DOI, PMID, or arXiv ID
+              </label>
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7.5" />
+                <line x1="20.5" y1="20.5" x2="16.4" y2="16.4" />
+              </svg>
+              <input
+                id="pub-search"
+                class="search-input"
+                type="search"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Search publications by title, journal, co-author, glioblastoma, arXiv, DOI, PMID…"
+              />
+              <div class="search-shortcut-hint">
+                <button type="button" id="pub-clear-search-btn" class="clear-search-btn" hidden>
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <div class="pub-select-wrap">
+              <label for="pub-year-select" class="pub-select-label">Year</label>
+              <select id="pub-year-select" class="pub-select">
+                <option value="all">All Years</option>
+              </select>
+            </div>
+
+            <div class="pub-select-wrap">
+              <label for="pub-sort-select" class="pub-select-label">Sort</label>
+              <select id="pub-sort-select" class="pub-select">
+                <option value="newest">Newest First</option>
+                <option value="cited">Most Cited</option>
+                <option value="oldest">Oldest First</option>
+              </select>
+            </div>
+
+            <button type="button" id="pub-export-bib-btn" class="btn-download-secondary">
+              Download .bib
+            </button>
+          </div>
+
+          <div class="filter-rows" style="margin-top: 0.75rem;">
+            <div class="filter-row">
+              <span class="filter-row-label" id="pub-category-label">Type</span>
+              <div
+                id="pub-category-group"
+                class="filter-row"
+                role="group"
+                aria-labelledby="pub-category-label"
+              >
+                <!-- Populated dynamically by js/app.js -->
+              </div>
+            </div>
+
+            <div class="results-meta" style="margin-left: auto;">
+              <span id="pub-results-count" aria-live="polite">Loading publications…</span>
+              <button type="button" id="pub-reset-btn" class="reset-filters-btn" hidden>
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Publications List (static accessibility preview; upgraded by js/app.js) -->
+        <div id="publications-list" class="pub-list">
+          <article class="pub-card" data-category="journal">
+            <div class="pub-meta-row">
+              <span class="pub-year-badge">2026</span>
+              <span class="pub-venue">British Journal of Neurosurgery</span>
+              <span class="pub-arxiv-badge">arXiv:2611.12385</span>
+            </div>
+            <h3 class="pub-title">
+              <a href="https://doi.org/10.1080/02688697.2026.2759623" target="_blank" rel="noopener noreferrer">
+                Clinical predictions using artificial intelligence in neurosurgery and its subspecialties: a systematic review and meta-analysis
+              </a>
+            </h3>
+            <p class="pub-authors"><strong>Prajwal Ghimire</strong>, Aswin Chari, Jonathan Shapey, Keyoumars Ashkan</p>
+            <div class="pub-links-row">
+              <a class="pub-link-pill pub-link-pill--primary" href="https://doi.org/10.1080/02688697.2026.2759623" target="_blank" rel="noopener noreferrer">DOI ↗</a>
+              <a class="pub-link-pill" href="https://arxiv.org/abs/2611.12385" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
+              <a class="pub-link-pill" href="https://scholar.google.com/citations?user=rugEagoAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+              <a class="pub-link-pill" href="https://www.researchgate.net/profile/Prajwal-Ghimire" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div id="pub-empty-state" class="empty-state" hidden>
+          <h3>No matching publications found</h3>
+          <p>Try clearing the search query or selecting a broader publication type or year.</p>
+          <button type="button" id="pub-empty-reset-btn" class="btn-copy-primary">
+            Reset Publication Filters
+          </button>
+        </div>
+
+        <div id="pub-pagination" class="pub-pagination" hidden>
+          <button type="button" id="pub-load-more-btn" class="btn-copy-primary">
+            Load More Publications
+          </button>
+          <button type="button" id="pub-show-all-btn" class="btn-download-secondary">
+            Show All
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Independent Nepal Open-Science, LMIC Research & Multi-Hazard Observatory -->
     <section id="nepal-observatory" class="portal-section" aria-labelledby="nepal-heading">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-kicker">04 / Public-Interest Earth Observation, LMIC Research &amp; Digital Heritage</div>
+            <div class="section-kicker">05 / Public-Interest Earth Observation, LMIC Research &amp; Digital Heritage</div>
             <h2 id="nepal-heading" class="section-title">
               Independent Nepal Open-Science, LMIC Research &amp; Multi-Hazard Observatory
             </h2>
@@ -651,12 +829,12 @@
       </div>
     </section>
 
-    <!-- Section 05: 1-Click Suite Citation & Markdown Directory Exporter -->
+    <!-- Section 06: 1-Click Suite Citation & Markdown Directory Exporter -->
     <section id="cite-export" class="portal-section" aria-labelledby="cite-export-heading">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-kicker">05 / Reproducible Open Science &amp; Attribution</div>
+            <div class="section-kicker">06 / Reproducible Open Science &amp; Attribution</div>
             <h2 id="cite-export-heading" class="section-title">
               1-Click Suite Citation &amp; Markdown Directory Exporter
             </h2>
@@ -754,6 +932,10 @@
         <div>
           <h3 class="footer-heading">Academic &amp; Research Profiles</h3>
           <ul class="footer-links">
+            <li><a href="https://scholar.google.com/citations?user=rugEagoAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+            <li><a href="https://www.researchgate.net/profile/Prajwal-Ghimire" target="_blank" rel="noopener noreferrer">ResearchGate</a></li>
+            <li><a href="https://arxiv.org/search/?searchtype=author&amp;query=Ghimire%2C+Prajwal" target="_blank" rel="noopener noreferrer">arXiv Author Index</a></li>
+            <li><a href="https://orcid.org/0000-0003-2884-956X" target="_blank" rel="noopener noreferrer">ORCID (0000-0003-2884-956X)</a></li>
             <li><a href="https://kclpure.kcl.ac.uk/portal/en/persons/prajwal-ghimire/" target="_blank" rel="noopener noreferrer">KCL Pure Research Portal</a></li>
             <li><a href="https://kclpure.kcl.ac.uk/ws/portalfiles/portal/cv/b47f89d3-9947-4de3-957f-7c086e01768b?locale=en_GB" target="_blank" rel="noopener noreferrer">Curriculum Vitae (KCL Pure)</a></li>
             <li><a href="https://github.com/prazg" target="_blank" rel="noopener noreferrer">GitHub (@prazg)</a></li>

@@ -15,6 +15,7 @@
 - **13 Live Clinical & AI Web Apps** across global neurosurgery, neuroimaging, thoracic radiology, neuro-oncology, and computational pathology (**19 live portals total** including 6 Nepal open-science portals)
 - **132 Curated Open Foundation Models** (*28 Brain Radiology · 33 Lung & Thoracic Radiology · 55 Clinical/Preclinical Histology · 16 Rodent/GEMM Animal Pathology*)
 - **101 Indexed Open Datasets & Benchmarks** (*44 Neuro via OpenNeuroAtlas · 18 Thoracic via Lung Radiology FM Portal · 39 Oncology WSI via Histology FM Portal*)
+- **Auto-Refreshed Research Publications Observatory:** Synchronized automatically on the **1st of every month** via GitHub Actions across **OpenAlex**, **arXiv**, **Europe PMC**, and **ORCID (`0000-0003-2884-956X`)**, cross-referenced with **Google Scholar** and **ResearchGate**
 - **100% Self-Contained Architecture:** Zero external CDN `<script>`/`<link>`/font/image dependencies, zero analytics trackers, seamless Dark & Light themes, keyboard-accessible search (`/` & `Escape`), interactive 6-workflow decision router, and 1-click Markdown/BibTeX directory export
 
 ---
@@ -62,6 +63,10 @@
 
 ## 4. Verified Academic & Outreach Links
 
+- **Google Scholar:** [https://scholar.google.com/citations?user=rugEagoAAAAJ&hl=en](https://scholar.google.com/citations?user=rugEagoAAAAJ&hl=en)
+- **ResearchGate:** [https://www.researchgate.net/profile/Prajwal-Ghimire](https://www.researchgate.net/profile/Prajwal-Ghimire)
+- **arXiv Author Index:** [https://arxiv.org/search/?searchtype=author&query=Ghimire%2C+Prajwal](https://arxiv.org/search/?searchtype=author&query=Ghimire%2C+Prajwal)
+- **ORCID:** [https://orcid.org/0000-0003-2884-956X](https://orcid.org/0000-0003-2884-956X)
 - **KCL Pure Academic Portal:** [https://kclpure.kcl.ac.uk/portal/en/persons/prajwal-ghimire/](https://kclpure.kcl.ac.uk/portal/en/persons/prajwal-ghimire/)
 - **Curriculum Vitae (KCL Pure):** [https://kclpure.kcl.ac.uk/ws/portalfiles/portal/cv/b47f89d3-9947-4de3-957f-7c086e01768b?locale=en_GB](https://kclpure.kcl.ac.uk/ws/portalfiles/portal/cv/b47f89d3-9947-4de3-957f-7c086e01768b?locale=en_GB)
 - **Articles & Linktree:** [https://linktr.ee/prazneuro](https://linktr.ee/prazneuro)
@@ -73,35 +78,44 @@
 
 ---
 
-## 5. Repository Structure & Verification Gate
+## 5. Repository Structure, Monthly Publications Sync & Verification Gate
 
 ```text
 prazg.github.io/
-├── index.html                  # Semantic WCAG 2.1 AA Observatory Masthead & Explorer
+├── index.html                           # Semantic WCAG 2.1 AA Observatory Masthead, Suite & Publications Explorer
 ├── css/
-│   └── styles.css              # Editorial Dark/Light design system (zero external fonts/CDNs)
+│   └── styles.css                       # Editorial Dark/Light design system (zero external fonts/CDNs)
+├── data/
+│   └── publications.json                # Auto-refreshed deduplicated bibliography & bibliometrics
 ├── js/
-│   ├── portalData.js           # Canonical verified apps, repos, workflows & Markdown/BibTeX builders
-│   └── app.js                  # Stereotactic canvas, workflow router, search/filters & exporter
+│   ├── portalData.js                    # Canonical verified apps, repos, workflows & Markdown/BibTeX builders
+│   ├── publicationsData.js              # Auto-generated ES module mirror of data/publications.json
+│   └── app.js                           # Stereotactic canvas, workflow router, suite & publications explorers
+├── scripts/
+│   └── refresh_publications.py          # Zero-dependency monthly harvester (OpenAlex, arXiv, Europe PMC, ORCID)
 ├── tests/
-│   └── verify_portal.py        # Python 3.12 stdlib verification gate (HTML/CSS/JS/URLs/DOM/WCAG)
+│   └── verify_portal.py                 # Python 3.12 stdlib verification gate (HTML/CSS/JS/URLs/DOM/WCAG)
 ├── .github/workflows/
-│   └── pages.yml               # CI verification gate + GitHub Pages deployment
+│   ├── pages.yml                        # CI verification gate + GitHub Pages deployment on push
+│   └── refresh-publications.yml         # Monthly cron (1st of month, 04:00 UTC) refresh, verify, commit & deploy
 ├── .nojekyll
 ├── .gitignore
-├── LICENSE                     # MIT License (2026)
+├── LICENSE                              # MIT License (2026)
 └── README.md
 ```
 
-### Local Preview & Verification
+### Local Preview, Refresh & Verification
 
 No build step or package manager is required:
 
 ```bash
-# 1. Run the full verification gate (Python 3.12 stdlib only)
+# 1. Refresh publications manually from OpenAlex, arXiv, Europe PMC & ORCID
+python scripts/refresh_publications.py
+
+# 2. Run the full verification gate (Python 3.12 stdlib only)
 python tests/verify_portal.py
 
-# 2. Serve locally over HTTP for ES modules
+# 3. Serve locally over HTTP for ES modules
 python -m http.server 8000
 ```
 

@@ -17,6 +17,7 @@ Checks:
 
 from __future__ import annotations
 
+import json
 import math
 import re
 import sys
@@ -48,6 +49,10 @@ VERIFIED_PROFILE_URLS = [
     "https://prazg.github.io/",
     "https://kclpure.kcl.ac.uk/portal/en/persons/prajwal-ghimire/",
     "https://kclpure.kcl.ac.uk/ws/portalfiles/portal/cv/b47f89d3-9947-4de3-957f-7c086e01768b?locale=en_GB",
+    "https://scholar.google.com/citations?user=rugEagoAAAAJ&hl=en",
+    "https://www.researchgate.net/profile/Prajwal-Ghimire",
+    "https://arxiv.org/search/?searchtype=author&query=Ghimire%2C+Prajwal",
+    "https://orcid.org/0000-0003-2884-956X",
     "https://linktr.ee/prazneuro",
     "https://github.com/prazg",
     "https://linkedin.com/in/neuroPraz",
@@ -474,9 +479,13 @@ def main() -> int:
         "index.html",
         "css/styles.css",
         "js/portalData.js",
+        "js/publicationsData.js",
         "js/app.js",
+        "data/publications.json",
+        "scripts/refresh_publications.py",
         "tests/verify_portal.py",
         ".github/workflows/pages.yml",
+        ".github/workflows/refresh-publications.yml",
         ".gitignore",
         "LICENSE",
         "README.md",
@@ -510,6 +519,16 @@ def main() -> int:
         and "deploy-pages" in workflow_yml,
         "GitHub Pages workflow runs verify_portal.py, touches .nojekyll, and deploys artifact",
         "GitHub Pages workflow (.github/workflows/pages.yml) is incomplete",
+    )
+
+    refresh_yml = (ROOT / ".github/workflows/refresh-publications.yml").read_text(encoding="utf-8")
+    record(
+        'cron: "0 4 1 * *"' in refresh_yml
+        and "python scripts/refresh_publications.py" in refresh_yml
+        and "python tests/verify_portal.py" in refresh_yml
+        and "deploy-pages" in refresh_yml,
+        "Monthly publications refresh workflow schedules cron '0 4 1 * *', runs harvester, verifies & deploys",
+        "Monthly publications refresh workflow (.github/workflows/refresh-publications.yml) is incomplete",
     )
 
     # 2. HTML5 Parsing, Landmarks & Zero-External-CDN Check
@@ -692,14 +711,23 @@ def main() -> int:
     # 4. JS Syntax, ES Module Contract & DOM ID Contract
     print("\n4. Checking JavaScript Syntax, ES Module Exports/Imports & DOM IDs...")
     portal_data_js = (ROOT / "js/portalData.js").read_text(encoding="utf-8")
+    publications_data_js = (ROOT / "js/publicationsData.js").read_text(encoding="utf-8")
     app_js = (ROOT / "js/app.js").read_text(encoding="utf-8")
 
     data_js_errors = check_js_balanced_syntax(portal_data_js, "js/portalData.js")
+    pubs_js_errors = check_js_balanced_syntax(publications_data_js, "js/publicationsData.js")
     app_js_errors = check_js_balanced_syntax(app_js, "js/app.js")
     record(
-        not data_js_errors and not app_js_errors,
-        "js/portalData.js and js/app.js pass balanced bracket, string & template-literal syntax checks",
-        f"JS syntax errors: {data_js_errors + app_js_errors}",
+        not data_js_errors and not pubs_js_errors and not app_js_errors,
+        "js/portalData.js, js/publicationsData.js & js/app.js pass balanced bracket, string & template-literal checks",
+        f"JS syntax errors: {data_js_errors + pubs_js_errors + app_js_errors}",
+    )
+
+    record(
+        "export const PUBLICATIONS_DATA" in publications_data_js
+        and "import { PUBLICATIONS_DATA } from './publicationsData.js'" in app_js,
+        "PUBLICATIONS_DATA export/import contract between js/publicationsData.js and js/app.js verified",
+        "Missing PUBLICATIONS_DATA export or import in js/publicationsData.js / js/app.js",
     )
 
     exported_symbols = set(
@@ -746,7 +774,9 @@ def main() -> int:
     readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
 
     missing_profile_urls = [
-        u for u in VERIFIED_PROFILE_URLS if u not in portal_data_js or u not in html_text
+        u
+        for u in VERIFIED_PROFILE_URLS
+        if u not in portal_data_js or (u not in html_text and u.replace("&", "&amp;") not in html_text)
     ]
     record(
         not missing_profile_urls
@@ -754,6 +784,20 @@ def main() -> int:
         and "prajwal.ghimire@crick.ac.uk" in html_text,
         f"All {len(VERIFIED_PROFILE_URLS)} verified academic/social URLs + Crick email present in portalData.js & index.html",
         f"Missing profile URLs or email: {missing_profile_urls}",
+    )
+
+    pubs_json = json.loads((ROOT / "data/publications.json").read_text(encoding="utf-8"))
+    pub_list = pubs_json.get("publications", [])
+    pub_meta = pubs_json.get("metadata", {})
+    pub_metrics = pubs_json.get("metrics", {})
+    record(
+        len(pub_list) >= 50
+        and pub_meta.get("orcid") == "0000-0003-2884-956X"
+        and pub_meta.get("openalexId") == "A5038763964"
+        and pub_metrics.get("arxivWorks", 0) >= 4
+        and all("googleScholar" in p.get("links", {}) and "researchGate" in p.get("links", {}) for p in pub_list),
+        f"Publications dataset verified ({len(pub_list)} works, {pub_metrics.get('arxivWorks')} arXiv, {pub_metrics.get('totalCitations')} citations, Google Scholar & ResearchGate links on all entries)",
+        "Publications dataset (data/publications.json) failed integrity or profile-link verification",
     )
 
     missing_neuro = []

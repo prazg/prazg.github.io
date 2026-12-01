@@ -1,0 +1,79 @@
+name: Monthly Publications Refresh & Deploy
+
+on:
+  schedule:
+    # Runs automatically on the 1st of every month at 04:00 UTC
+    - cron: "0 4 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  refresh-and-verify:
+    name: Refresh Publications (OpenAlex, arXiv, Europe PMC, ORCID) & Verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Fetch & deduplicate latest research publications
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python scripts/refresh_publications.py
+
+      - name: Run Portal Verification Gate (Python 3.12)
+        run: python tests/verify_portal.py
+
+      - name: Commit updated publication datasets if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/publications.json js/publicationsData.js
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(publications): automated monthly refresh ($(date -u +'%Y-%m-%d'))"
+            git push origin HEAD:main
+          else
+            echo "No publication changes to commit."
+          fi
+
+  deploy:
+    name: Deploy Updated Observatory to GitHub Pages
+    needs: refresh-and-verify
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Ensure .nojekyll exists at root
+        run: touch .nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload root static artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

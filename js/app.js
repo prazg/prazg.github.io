@@ -23,8 +23,17 @@ import {
   buildMarkdownDirectory,
   buildPlainTextCitation
 } from './portalData.js';
+import { PUBLICATIONS_DATA } from './publicationsData.js';
 
 const THEME_STORAGE_KEY = 'prazg-portal-theme';
+const PUB_PAGE_SIZE = 12;
+
+const PUB_CATEGORY_LABELS = Object.freeze({
+  journal: 'Journal Article',
+  preprint: 'Preprint',
+  'book-chapter': 'Book Chapter / Ref',
+  'abstract-letter': 'Abstract / Letter'
+});
 
 const state = {
   theme: 'dark',
@@ -32,7 +41,12 @@ const state = {
   selectedCategory: 'all',
   selectedRuntime: 'all',
   activeWorkflowGoalId: null,
-  exportFormat: 'markdown'
+  exportFormat: 'markdown',
+  pubSearch: '',
+  pubCategory: 'all',
+  pubYear: 'all',
+  pubSort: 'newest',
+  pubLimit: PUB_PAGE_SIZE
 };
 
 function escapeHtml(value) {
@@ -481,6 +495,334 @@ function renderNepalGrid() {
 }
 
 /* ==========================================================================
+   Section 04: Auto-Refreshed Research Publications & Preprints Explorer
+   ========================================================================== */
+function formatAuthorsHtml(authorsText) {
+  const escaped = escapeHtml(authorsText || 'Prajwal Ghimire');
+  return escaped.replace(
+    /\b(Prajwal\s+Ghimire|P\.?\s*Ghimire|Ghimire,?\s*P\.?(?:\s*G\.)?|Ghimire\s+Prajwal)\b/gi,
+    '<strong>$1</strong>'
+  );
+}
+
+function buildPaperBibtex(pub) {
+  const firstWord = (pub.title || 'work')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .find((w) => w.length > 3) || 'paper';
+  const citeKey = `ghimire${pub.year || 'nd'}_${firstWord}`;
+  const entryType =
+    pub.category === 'book-chapter'
+      ? 'incollection'
+      : pub.category === 'preprint'
+        ? 'misc'
+        : 'article';
+  const venueField =
+    pub.category === 'book-chapter'
+      ? 'booktitle'
+      : pub.category === 'preprint'
+        ? 'howpublished'
+        : 'journal';
+
+  const lines = [
+    `@${entryType}{${citeKey},`,
+    `  author  = {${pub.authors || 'Ghimire, Prajwal'}},`,
+    `  title   = {{${pub.title || ''}}},`,
+    `  ${venueField} = {${pub.venue || ''}},`,
+    `  year    = {${pub.year || ''}}`
+  ];
+  if (pub.doi) lines.push(`  doi     = {${pub.doi}}`);
+  if (pub.arxivId) lines.push(`  eprint  = {${pub.arxivId}},\n  archivePrefix = {arXiv}`);
+  if (pub.links?.primary) lines.push(`  url     = {${pub.links.primary}}`);
+
+  const body = lines.slice(1).join(',\n');
+  return `${lines[0]}\n${body}\n}`;
+}
+
+function renderPublicationsHeader() {
+  const syncEl = document.getElementById('pub-sync-status');
+  const metricsEl = document.getElementById('pub-metrics-grid');
+  const meta = PUBLICATIONS_DATA?.metadata || {};
+  const metrics = PUBLICATIONS_DATA?.metrics || {};
+
+  if (syncEl) {
+    const updated = meta.lastUpdatedDisplay || 'Recently';
+    syncEl.textContent = `Synced ${updated} · Monthly Auto-Refresh · OpenAlex · arXiv · Europe PMC · ORCID`;
+  }
+
+  if (metricsEl) {
+    const cards = [
+      {
+        accent: 'cyan',
+        value: String(metrics.totalWorks || 0),
+        label: 'Total Indexed Works',
+        detail: `${metrics.journalArticles || 0} Journal Articles · ${metrics.yearSpan || '2012–2026'}`
+      },
+      {
+        accent: 'amber',
+        value: String(metrics.totalCitations || 0),
+        label: 'Indexed Citations',
+        detail: 'OpenAlex & Europe PMC (Monthly Sync)'
+      },
+      {
+        accent: 'emerald',
+        value: `${metrics.hIndex || 0} / ${metrics.i10Index || 0}`,
+        label: 'h-index / i10-index',
+        detail: 'Cross-Referenced Scholarly Impact'
+      },
+      {
+        accent: 'rose',
+        value: `${metrics.arxivWorks || 0} arXiv · ${metrics.openAccessCount || 0} OA`,
+        label: 'arXiv & Open Access',
+        detail: 'Direct PDF, DOI, Scholar & RG Links'
+      }
+    ];
+
+    metricsEl.innerHTML = cards
+      .map(
+        (c) => `
+          <div class="pub-metric-card" data-accent="${escapeHtml(c.accent)}">
+            <div class="pub-metric-value">${escapeHtml(c.value)}</div>
+            <div class="pub-metric-label">${escapeHtml(c.label)}</div>
+            <div class="pub-metric-detail">${escapeHtml(c.detail)}</div>
+          </div>
+        `
+      )
+      .join('');
+  }
+}
+
+function populatePublicationYears() {
+  const select = document.getElementById('pub-year-select');
+  if (!select) return;
+  const years = PUBLICATIONS_DATA?.years || [];
+  select.innerHTML =
+    '<option value="all">All Years</option>' +
+    years.map((y) => `<option value="${escapeHtml(String(y))}">${escapeHtml(String(y))}</option>`).join('');
+}
+
+function renderPublicationCategoryPills() {
+  const group = document.getElementById('pub-category-group');
+  if (!group) return;
+  const counts = PUBLICATIONS_DATA?.counts || {};
+  const filters = [
+    { id: 'all', label: 'All Works', count: counts.all || 0 },
+    { id: 'journal', label: 'Journal Articles', count: counts.journal || 0 },
+    { id: 'arxiv', label: 'arXiv', count: counts.arxiv || 0 },
+    { id: 'preprint', label: 'Preprints', count: counts.preprint || 0 },
+    { id: 'abstract-letter', label: 'Abstracts & Letters', count: counts['abstract-letter'] || 0 },
+    { id: 'book-chapter', label: 'Book Chapters & Ref', count: counts['book-chapter'] || 0 }
+  ];
+
+  group.innerHTML = filters
+    .map((f) => {
+      const active = state.pubCategory === f.id;
+      return `
+        <button
+          type="button"
+          class="filter-pill"
+          data-pub-category="${escapeHtml(f.id)}"
+          aria-pressed="${String(active)}"
+        >
+          <span>${escapeHtml(f.label)}</span>
+          <span class="filter-count">(${escapeHtml(String(f.count))})</span>
+        </button>
+      `;
+    })
+    .join('');
+}
+
+function getFilteredPublications() {
+  const all = PUBLICATIONS_DATA?.publications || [];
+  const q = state.pubSearch.trim().toLowerCase();
+
+  const filtered = all.filter((pub) => {
+    if (state.pubCategory === 'arxiv') {
+      if (!pub.arxivId) return false;
+    } else if (state.pubCategory !== 'all' && pub.category !== state.pubCategory) {
+      return false;
+    }
+
+    if (state.pubYear !== 'all' && String(pub.year) !== state.pubYear) {
+      return false;
+    }
+
+    if (q) {
+      const hay = [
+        pub.title,
+        pub.venue,
+        pub.authors,
+        String(pub.year || ''),
+        pub.doi,
+        pub.pmid,
+        pub.arxivId,
+        ...(pub.sources || [])
+      ]
+        .join(' ')
+        .toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const sorted = [...filtered];
+  if (state.pubSort === 'cited') {
+    sorted.sort((a, b) => (b.citations || 0) - (a.citations || 0) || (b.year || 0) - (a.year || 0));
+  } else if (state.pubSort === 'oldest') {
+    sorted.sort((a, b) => (a.year || 9999) - (b.year || 9999) || (b.citations || 0) - (a.citations || 0));
+  } else {
+    sorted.sort(
+      (a, b) =>
+        (b.year || 0) - (a.year || 0) ||
+        String(b.date || '').localeCompare(String(a.date || '')) ||
+        (b.citations || 0) - (a.citations || 0)
+    );
+  }
+  return sorted;
+}
+
+function hasActivePubFilters() {
+  return (
+    state.pubSearch.trim() !== '' ||
+    state.pubCategory !== 'all' ||
+    state.pubYear !== 'all' ||
+    state.pubSort !== 'newest'
+  );
+}
+
+function renderPublicationsList() {
+  const listEl = document.getElementById('publications-list');
+  const emptyEl = document.getElementById('pub-empty-state');
+  const countEl = document.getElementById('pub-results-count');
+  const clearBtn = document.getElementById('pub-clear-search-btn');
+  const resetBtn = document.getElementById('pub-reset-btn');
+  const paginationEl = document.getElementById('pub-pagination');
+  const loadMoreBtn = document.getElementById('pub-load-more-btn');
+  const showAllBtn = document.getElementById('pub-show-all-btn');
+
+  if (!listEl) return;
+
+  const filtered = getFilteredPublications();
+  const totalAll = (PUBLICATIONS_DATA?.publications || []).length;
+  const visible = filtered.slice(0, state.pubLimit);
+
+  if (clearBtn) clearBtn.hidden = state.pubSearch.trim().length === 0;
+  if (resetBtn) resetBtn.hidden = !hasActivePubFilters();
+
+  if (countEl) {
+    countEl.textContent =
+      filtered.length === totalAll
+        ? `Showing ${visible.length} of ${totalAll} publications`
+        : `Showing ${visible.length} of ${filtered.length} matching (${totalAll} total)`;
+  }
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = '';
+    if (emptyEl) emptyEl.hidden = false;
+    if (paginationEl) paginationEl.hidden = true;
+    return;
+  }
+
+  if (emptyEl) emptyEl.hidden = true;
+
+  listEl.innerHTML = visible
+    .map((pub) => {
+      const catLabel = PUB_CATEGORY_LABELS[pub.category] || 'Publication';
+      const links = pub.links || {};
+      const linkItems = [];
+
+      if (links.doi) {
+        linkItems.push(
+          `<a class="pub-link-pill pub-link-pill--primary" href="${escapeHtml(links.doi)}" target="_blank" rel="noopener noreferrer">DOI <span aria-hidden="true">↗</span></a>`
+        );
+      }
+      if (links.pubmed) {
+        linkItems.push(
+          `<a class="pub-link-pill" href="${escapeHtml(links.pubmed)}" target="_blank" rel="noopener noreferrer">PubMed <span aria-hidden="true">↗</span></a>`
+        );
+      }
+      if (links.arxiv) {
+        linkItems.push(
+          `<a class="pub-link-pill pub-link-pill--primary" href="${escapeHtml(links.arxiv)}" target="_blank" rel="noopener noreferrer">arXiv <span aria-hidden="true">↗</span></a>`
+        );
+      }
+      if (links.pdf) {
+        linkItems.push(
+          `<a class="pub-link-pill" href="${escapeHtml(links.pdf)}" target="_blank" rel="noopener noreferrer">PDF <span aria-hidden="true">↗</span></a>`
+        );
+      }
+      if (links.googleScholar) {
+        linkItems.push(
+          `<a class="pub-link-pill" href="${escapeHtml(links.googleScholar)}" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>`
+        );
+      }
+      if (links.researchGate) {
+        const rgCls = pub.isResearchGateDoi ? 'pub-link-pill pub-link-pill--primary' : 'pub-link-pill';
+        linkItems.push(
+          `<a class="${rgCls}" href="${escapeHtml(links.researchGate)}" target="_blank" rel="noopener noreferrer">ResearchGate <span aria-hidden="true">↗</span></a>`
+        );
+      }
+      linkItems.push(
+        `<button type="button" class="pub-bibtex-btn" data-pub-bibtex="${escapeHtml(pub.id)}">Copy BibTeX</button>`
+      );
+
+      return `
+        <article class="pub-card" data-category="${escapeHtml(pub.category)}">
+          <div class="pub-meta-row">
+            <span class="pub-year-badge">${escapeHtml(String(pub.year || '—'))}</span>
+            <span class="runtime-badge">${escapeHtml(catLabel)}</span>
+            <span class="pub-venue">${escapeHtml(pub.venue || '')}</span>
+            ${pub.citations > 0 ? `<span class="pub-cite-badge">Cited by ${escapeHtml(String(pub.citations))}</span>` : ''}
+            ${pub.isOpenAccess ? `<span class="pub-oa-badge">Open Access</span>` : ''}
+            ${pub.arxivId ? `<span class="pub-arxiv-badge">arXiv:${escapeHtml(pub.arxivId)}</span>` : ''}
+          </div>
+          <h3 class="pub-title">
+            <a href="${escapeHtml(links.primary || '#publications')}" target="_blank" rel="noopener noreferrer">${escapeHtml(pub.title)}</a>
+          </h3>
+          <p class="pub-authors">${formatAuthorsHtml(pub.authors)}</p>
+          <div class="pub-links-row">${linkItems.join('')}</div>
+        </article>
+      `;
+    })
+    .join('');
+
+  if (paginationEl) {
+    const remaining = filtered.length - visible.length;
+    if (remaining > 0) {
+      paginationEl.hidden = false;
+      if (loadMoreBtn) {
+        loadMoreBtn.textContent = `Load More (${Math.min(20, remaining)} more)`;
+      }
+      if (showAllBtn) {
+        showAllBtn.textContent = `Show All ${filtered.length}`;
+      }
+    } else {
+      paginationEl.hidden = true;
+    }
+  }
+}
+
+function resetPublicationFilters() {
+  state.pubSearch = '';
+  state.pubCategory = 'all';
+  state.pubYear = 'all';
+  state.pubSort = 'newest';
+  state.pubLimit = PUB_PAGE_SIZE;
+
+  const searchInput = document.getElementById('pub-search');
+  const yearSelect = document.getElementById('pub-year-select');
+  const sortSelect = document.getElementById('pub-sort-select');
+  if (searchInput) searchInput.value = '';
+  if (yearSelect) yearSelect.value = 'all';
+  if (sortSelect) sortSelect.value = 'newest';
+
+  renderPublicationCategoryPills();
+  renderPublicationsList();
+}
+
+/* ==========================================================================
    1-Click Suite Citation & Markdown Directory Exporter
    ========================================================================== */
 function getExportPayload(format) {
@@ -813,6 +1155,10 @@ function initPortal() {
   renderFilterPills();
   renderAppsGrid();
   renderRadiogenomicsGrid();
+  renderPublicationsHeader();
+  populatePublicationYears();
+  renderPublicationCategoryPills();
+  renderPublicationsList();
   renderNepalGrid();
   renderExporterPreview();
 
@@ -983,6 +1329,117 @@ function initPortal() {
   const emptyResetBtn = document.getElementById('empty-reset-btn');
   if (emptyResetBtn) {
     emptyResetBtn.addEventListener('click', resetAllFilters);
+  }
+
+  // Publications Explorer Event Wiring
+  const pubSearchInput = document.getElementById('pub-search');
+  if (pubSearchInput) {
+    pubSearchInput.addEventListener('input', (event) => {
+      state.pubSearch = event.target.value || '';
+      state.pubLimit = PUB_PAGE_SIZE;
+      renderPublicationsList();
+    });
+  }
+
+  const pubClearSearchBtn = document.getElementById('pub-clear-search-btn');
+  if (pubClearSearchBtn && pubSearchInput) {
+    pubClearSearchBtn.addEventListener('click', () => {
+      state.pubSearch = '';
+      pubSearchInput.value = '';
+      state.pubLimit = PUB_PAGE_SIZE;
+      renderPublicationsList();
+      pubSearchInput.focus();
+    });
+  }
+
+  const pubYearSelect = document.getElementById('pub-year-select');
+  if (pubYearSelect) {
+    pubYearSelect.addEventListener('change', (event) => {
+      state.pubYear = event.target.value || 'all';
+      state.pubLimit = PUB_PAGE_SIZE;
+      renderPublicationsList();
+    });
+  }
+
+  const pubSortSelect = document.getElementById('pub-sort-select');
+  if (pubSortSelect) {
+    pubSortSelect.addEventListener('change', (event) => {
+      state.pubSort = event.target.value || 'newest';
+      state.pubLimit = PUB_PAGE_SIZE;
+      renderPublicationsList();
+    });
+  }
+
+  const pubCategoryGroup = document.getElementById('pub-category-group');
+  if (pubCategoryGroup) {
+    pubCategoryGroup.addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-pub-category]');
+      if (!btn) return;
+      const cat = btn.getAttribute('data-pub-category') || 'all';
+      state.pubCategory = state.pubCategory === cat && cat !== 'all' ? 'all' : cat;
+      state.pubLimit = PUB_PAGE_SIZE;
+      renderPublicationCategoryPills();
+      renderPublicationsList();
+    });
+  }
+
+  const pubResetBtn = document.getElementById('pub-reset-btn');
+  if (pubResetBtn) {
+    pubResetBtn.addEventListener('click', resetPublicationFilters);
+  }
+
+  const pubEmptyResetBtn = document.getElementById('pub-empty-reset-btn');
+  if (pubEmptyResetBtn) {
+    pubEmptyResetBtn.addEventListener('click', resetPublicationFilters);
+  }
+
+  const pubLoadMoreBtn = document.getElementById('pub-load-more-btn');
+  if (pubLoadMoreBtn) {
+    pubLoadMoreBtn.addEventListener('click', () => {
+      state.pubLimit += 20;
+      renderPublicationsList();
+    });
+  }
+
+  const pubShowAllBtn = document.getElementById('pub-show-all-btn');
+  if (pubShowAllBtn) {
+    pubShowAllBtn.addEventListener('click', () => {
+      state.pubLimit = (PUBLICATIONS_DATA?.publications || []).length + 100;
+      renderPublicationsList();
+    });
+  }
+
+  const pubListEl = document.getElementById('publications-list');
+  if (pubListEl) {
+    pubListEl.addEventListener('click', async (event) => {
+      const btn = event.target.closest('[data-pub-bibtex]');
+      if (!btn) return;
+      const pubId = btn.getAttribute('data-pub-bibtex');
+      const pub = (PUBLICATIONS_DATA?.publications || []).find((p) => p.id === pubId);
+      if (!pub) return;
+      const ok = await copyTextToClipboard(buildPaperBibtex(pub));
+      btn.textContent = ok ? 'Copied ✓' : 'BibTeX Ready';
+      window.setTimeout(() => {
+        btn.textContent = 'Copy BibTeX';
+      }, 1800);
+    });
+  }
+
+  const pubExportBibBtn = document.getElementById('pub-export-bib-btn');
+  if (pubExportBibBtn) {
+    pubExportBibBtn.addEventListener('click', () => {
+      const items = getFilteredPublications();
+      const bibText = items.map(buildPaperBibtex).join('\n\n') + '\n';
+      const blob = new Blob([bibText], { type: 'application/x-bibtex;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = 'prazg-publications.bib';
+      document.body.appendChild(anchor);
+      anchor.click();
+      document.body.removeChild(anchor);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
   }
 
   // Exporter Format Tabs (Click + Left/Right Arrow Key Navigation)
