@@ -57,7 +57,7 @@ export const RESEARCHER_PROFILE = Object.freeze({
 export const ECOSYSTEM_KPIS = Object.freeze([
   {
     id: 'kpi-live-apps',
-    value: '16',
+    value: '26',
     label: 'Live Clinical & AI Web Apps',
     detail: 'Global Neurosurgery, Neuropathology, Genomics & Radiology',
     accent: 'cyan'
@@ -86,7 +86,7 @@ export const ECOSYSTEM_KPIS = Object.freeze([
 ]);
 
 export const CATEGORY_FILTERS = Object.freeze([
-  { id: 'all', label: 'All 16 Apps' },
+  { id: 'all', label: 'All 26 Apps' },
   { id: 'neurosurgery-anatomy', label: 'Neurosurgery & 3D Anatomy' },
   { id: 'neuropathology-genomics', label: 'Neuropathology & Genomics' },
   { id: 'imaging-response', label: 'Imaging & Clinical Response' },
@@ -110,9 +110,9 @@ export const WORKFLOW_GOALS = Object.freeze([
     domainLabel: 'Volumetrics & Radiological Response',
     accent: 'cyan',
     iconId: 'mri-calipers',
-    recommendedIds: ['neuroscope-rano', 'remote-dicom-viewer'],
+    recommendedIds: ['neuroscope-rano', 'remote-dicom-viewer', 'open-neuroonc', 'open-neuroir-stroke'],
     workflowTip:
-      'Open NIfTI-1 segmentations directly in NeuroScope-RANO (100% browser-local, zero upload) for BraTS sub-compartment volumetrics, automated 2D RANO calipers, RANO-Resect (Karschnia 2023) EOR grading, longitudinal RANO 2.0 tracking, and Dice/HD95/ASSD QA — or inspect raw .dcm series in the Remote DICOM Viewer local sandbox.'
+      'Open NIfTI-1 segmentations directly in NeuroScope-RANO (100% browser-local, zero upload) for BraTS sub-compartment volumetrics, automated 2D RANO calipers, RANO-Resect (Karschnia 2023) EOR grading, longitudinal RANO 2.0 tracking, and Dice/HD95/ASSD QA; plan delayed-contrast TRAMs, SRS V12Gy & 5-ALA margins in OpenNeuroOnc; triage acute LVO ASPECTS/NWU & EVT catheters in OpenNeuroIR-Stroke; or inspect raw .dcm series in Remote DICOM Viewer.'
   },
   {
     id: 'goal-foundation-models',
@@ -140,11 +140,18 @@ export const WORKFLOW_GOALS = Object.freeze([
     recommendedIds: [
       'open-cranio-plan',
       'open-awake-map',
+      'open-neurophys',
+      'open-skullbase',
+      'open-pedineuro',
+      'open-functional-neuro',
+      'open-neurotrauma-icu',
+      'open-spine-suite',
+      'open-neurovascular',
       'neurocorridor-3d',
       '3d-neurosurgical-atlas'
     ],
     workflowTip:
-      'Use OpenCranioPlan for zero-PHI ruler-guided EVD/cranial trajectory planning, 50–80 HU trauma volumetry, BOOTStraP triage, and 3D-printable STL burr-hole guides; OpenAwakeMap for offline 52-language DuLIP & cognitive awake cortical mapping; NeuroCorridor-3D for 60fps MNI-152 stereotactic DTI tract planning; and the 3D Neurosurgical Atlas for 29 GLB craniospinal specimens and 102 Rhoton stereo plates.'
+      'Run end-to-end offline surgical co-pilots from acute EVD/craniometrics (OpenCranioPlan) and PRx/CPPopt + STL cranioplasty (OpenNeuroTrauma-ICU) to 52-language awake mapping (OpenAwakeMap), IONM/CST tracking (OpenNeuroPhys), skull-base EEA/CPA corridors (OpenSkullBase), pediatric morphometry/ETVSS (OpenPediNeuro), AC-PC DBS/SEEG EDF (OpenFunctionalNeuro), spinal osteotomy/Pott TB (OpenSpineSuite), cerebrovascular AVM/FD/bypass sizing (OpenNeuroVascular), MNI-152 tractography (NeuroCorridor-3D), and 3D Rhoton anatomy (3D Neurosurgical Atlas).'
   },
   {
     id: 'goal-datasets-benchmarks',
@@ -164,9 +171,15 @@ export const WORKFLOW_GOALS = Object.freeze([
     domainLabel: 'WHO CNS5 WSI-Genomics, Brain VUS/Mosaicism & CLAIM 2024',
     accent: 'cyan',
     iconId: 'audit-shield',
-    recommendedIds: ['slide-to-variant', 'neuro-vus-explorer', 'neuropath-signout-sim', 'cns5-audit'],
+    recommendedIds: [
+      'slide-to-variant',
+      'neuro-vus-explorer',
+      'neuropath-signout-sim',
+      'cns5-audit',
+      'open-neuroscores'
+    ],
     workflowTip:
-      'Synchronize virtual H&E/IHC whole-slide microscopy with chromosome CNV, structural fusions, somatic VAF lollipops, and SQL survival cohorts in Slide-to-Variant; triage neurogenetic and brain-mosaic variants across 14 anatomical brain regions and 9 BrainSpan stages in NeuroVUS-Explorer; practice HIC vs. LMIC AOSNP-ADAPTR diagnostic stewardship in NeuroPath Sign-Out Sim; and classify WHO CNS5 tumors or audit AI studies (36-item CLAIM 2024 + TRIPOD+AI) in CNS5-Audit.'
+      'Synchronize virtual H&E/IHC whole-slide microscopy with chromosome CNV, structural fusions, somatic VAF lollipops, and SQL survival cohorts in Slide-to-Variant; triage neurogenetic and brain-mosaic variants across 14 anatomical brain regions and 9 BrainSpan stages in NeuroVUS-Explorer; practice HIC vs. LMIC AOSNP-ADAPTR diagnostic stewardship in NeuroPath Sign-Out Sim; classify WHO CNS5 tumors or audit AI studies (CLAIM 2024 + TRIPOD+AI) in CNS5-Audit; or calculate all 42 neurosurgical & ICU clinical scores in OpenNeuroScores.'
   },
   {
     id: 'goal-clinical-trials',
@@ -227,8 +240,228 @@ export const NEURO_AI_APPS = Object.freeze([
     ]
   },
   {
-    id: 'slide-to-variant',
+    id: 'open-neurophys',
     order: 3,
+    name: 'OpenNeuroPhys',
+    liveUrl: 'https://prazg.github.io/open-neurophys/',
+    repoUrl: 'https://github.com/prazg/open-neurophys',
+    category: 'Neurosurgery & 3D Anatomy',
+    categoryId: 'neurosurgery-anatomy',
+    runtimeGroup: 'browser-local',
+    privacyRuntime: 'Offline-First PWA (Web Audio · Zero-PHI EDF)',
+    accent: 'emerald',
+    iconId: 'seismo-wave',
+    summary:
+      'Zero-install offline intraoperative neurophysiology (IONM) co-pilot featuring 12 surgical montage & TIVA presets, subcortical CST 1 mA ≈ 1 mm To5 mapper, N20/P20 phase reversal, Lenke pedicle t-EMG, 60fps multimodal TcMEP/SSEP/D-Wave/BAEP & Web Audio acoustic EMG simulator, Sala/Vitale crisis router, and zero-PHI browser .EDF caliper bench.',
+    capabilities: [
+      '12 Surgical IONM Montages',
+      'Subcortical CST 1 mA ≈ 1 mm',
+      '60fps Scope + Web Audio EMG',
+      'Sala TcMEP × D-Wave Router',
+      'Zero-PHI .EDF Caliper Bench'
+    ]
+  },
+  {
+    id: 'open-neuroonc',
+    order: 4,
+    name: 'OpenNeuroOnc',
+    liveUrl: 'https://prazg.github.io/open-neuroonc/',
+    repoUrl: 'https://github.com/prazg/open-neuroonc',
+    category: 'Imaging & Clinical Response',
+    categoryId: 'imaging-response',
+    runtimeGroup: 'browser-local',
+    privacyRuntime: 'Offline-First PWA (Zero Upload · Zero PHI)',
+    accent: 'cyan',
+    iconId: 'mri-calipers',
+    summary:
+      'Zero-install offline neuro-oncology MDT & OR PWA uniting delayed-contrast TRAMs T1 subtraction (viable tumor washout vs. radiation necrosis pooling) with stereotactic biopsy targeting, Updated Molecular DS-GPA, Brain Metastasis Velocity, multi-target SRS cumulative V12Gy dose-bridging planner, and 405 nm 5-ALA PpIX ratiometric margin + RANO-Resect Class 1–4 grading.',
+    capabilities: [
+      'TRAMs Washout vs Radionecrosis',
+      'Molecular DS-GPA & BMV',
+      'Multi-Target SRS V12Gy Planner',
+      '5-ALA PpIX R/B Margin Ratio',
+      'WHO CNS5 & RANO-Resect 1–4'
+    ]
+  },
+  {
+    id: 'open-skullbase',
+    order: 5,
+    name: 'OpenSkullBase',
+    liveUrl: 'https://prazg.github.io/open-skullbase/',
+    repoUrl: 'https://github.com/prazg/open-skullbase',
+    category: 'Neurosurgery & 3D Anatomy',
+    categoryId: 'neurosurgery-anatomy',
+    runtimeGroup: 'browser-local',
+    privacyRuntime: 'Offline-First PWA (Zero Upload · Zero PHI)',
+    accent: 'emerald',
+    iconId: 'cranial-mesh',
+    summary:
+      'Zero-install offline skull-base & pituitary surgery co-pilot pairing an endoscopic endonasal (EEA) inter-carotid corridor, Keros I–III, Hadad-Bassagasteguy nasoseptal flap reach & Esposito CSF-leak planner with a lateral CPA Tübingen-line labyrinth-sparing IAC & Kawase/Trautmann caliper, Koos/Gardner-Robertson/House-Brackmann grading, Knosp mapper, and triphasic DI-SIADH-cortisol console.',
+    capabilities: [
+      'EEA ICA Corridor & NSF Reach',
+      'Tübingen Line IAC & Kawase',
+      'Koos · G-R · House-Brackmann',
+      'Knosp 0–4 Sellar Canvas',
+      'Triphasic DI-SIADH-Cortisol'
+    ]
+  },
+  {
+    id: 'open-pedineuro',
+    order: 6,
+    name: 'OpenPediNeuro',
+    liveUrl: 'https://prazg.github.io/open-pedineuro/',
+    repoUrl: 'https://github.com/prazg/open-pedineuro',
+    category: 'Neurosurgery & 3D Anatomy',
+    categoryId: 'neurosurgery-anatomy',
+    runtimeGroup: 'browser-local',
+    privacyRuntime: 'Offline-First PWA (Zero Upload · Zero PHI)',
+    accent: 'emerald',
+    iconId: 'cranio-plan',
+    summary:
+      'Zero-install offline pediatric neurosurgery PWA uniting radiation-free top-down craniosynostosis morphometry (CI, CVAI ≥ 3.5%, metopic IFA), FOHR hydrocephalus index, Kulkarni ETVSS (0–90%) + CPC safety, WHO 0–36m head-circumference Z-scores & weight-banded EBV dosing with spina bifida L1–S4 Hoffer/Chiari II CCA/Vaquero syrinx/CIC renal tracking and Rotterdam pCMS prediction.',
+    capabilities: [
+      'Craniosynostosis CI / CVAI / IFA',
+      'FOHR & Kulkarni ETVSS 0–90%',
+      'WHO 0–36m HC Z-Score & EBV',
+      'Spina Bifida Hoffer & Chiari II',
+      'Rotterdam pCMS Predictor'
+    ]
+  },
+  {
+    id: 'open-functional-neuro',
+    order: 7,
+    name: 'OpenFunctionalNeuro',
+    liveUrl: 'https://prazg.github.io/open-functional-neuro/',
+    repoUrl: 'https://github.com/prazg/open-functional-neuro',
+    category: 'Neurosurgery & 3D Anatomy',
+    categoryId: 'neurosurgery-anatomy',
+    runtimeGroup: 'browser-local',
+    privacyRuntime: 'Offline-First PWA (Web Audio MER · Zero-PHI EDF)',
+    accent: 'emerald',
+    iconId: 'stereotactic-arc',
+    summary:
+      'Zero-install offline stereotactic, functional & epilepsy neurosurgery co-pilot featuring 3D AC-PC Leksell G / CRW target conversion (STN, GPi, VIM, CM-Pf, ANT), directional 1-3-3-1 DBS VTA / Shannon safety vs. LMIC 60–80 °C RF thermolesion simulation, Web Audio MER spike synthesizer, ictal semiology & zero-PHI binary .EDF Bartolomei Epileptogenicity Index (EI), and Sindou TN MVD/SCS/ITB console.',
+    capabilities: [
+      'AC-PC Leksell G & CRW Solver',
+      'Directional DBS VTA vs RF Lesion',
+      'Web Audio MER Spike Synth',
+      'Zero-PHI .EDF Bartolomei EI',
+      'Sindou TN MVD · SCS · ITB'
+    ]
+  },
+  {
+    id: 'open-neurotrauma-icu',
+    order: 8,
+    name: 'OpenNeuroTrauma-ICU',
+    liveUrl: 'https://prazg.github.io/open-neurotrauma-icu/',
+    repoUrl: 'https://github.com/prazg/open-neurotrauma-icu',
+    category: 'Neurosurgery & 3D Anatomy',
+    categoryId: 'neurosurgery-anatomy',
+    runtimeGroup: 'browser-local',
+    privacyRuntime: 'Offline-First PWA (Binary .STL · Zero PHI)',
+    accent: 'amber',
+    iconId: 'hazard-radar',
+    summary:
+      'Zero-install offline neurocritical care & cranial reconstruction PWA complementing OpenCranioPlan with sliding Pearson PRx cerebral autoregulation & U-curve CPPopt identification, bedside ocular ONSD & TCD PI nICP/nCPP triage, SIBICC (ICP × PbtO2) vs. BEST-TRIP/CREVICE LMIC protocols, watertight IEEE-754 binary .STL PMMA cranioplasty press-mold generation, and cSDH Nakaguchi / 2024 NEJM EMBOLISE planning.',
+    capabilities: [
+      'PRx & Quadratic CPPopt Curve',
+      'ONSD & TCD Non-Invasive ICP',
+      'SIBICC vs BEST-TRIP / CREVICE',
+      'Watertight Binary .STL PMMA Mold',
+      'cSDH Nakaguchi & EMBOLISE'
+    ]
+  },
+  {
+    id: 'open-spine-suite',
+    order: 9,
+    name: 'OpenSpineSuite',
+    liveUrl: 'https://prazg.github.io/open-spine-suite/',
+    repoUrl: 'https://github.com/prazg/open-spine-suite',
+    category: 'Neurosurgery & 3D Anatomy',
+    categoryId: 'neurosurgery-anatomy',
+    runtimeGroup: 'browser-local',
+    privacyRuntime: 'Offline-First PWA (Zero Upload · Zero PHI)',
+    accent: 'emerald',
+    iconId: 'stereotactic-arc',
+    summary:
+      "Zero-install offline spine deformity, myelopathy & spinal infection PWA featuring a zero-upload lateral radiograph PI/PT/SS/LL/SVA/TPA caliper, live geometric PSO/SPO osteotomy hinge simulator, SRS-Schwab, AO/TLICS & SINS/Bilsky ESCC scorers, sagittal C2–C7 OPLL K-line (+/-) & MSCC/mJOA/Nurick bench, and Pott's spinal tuberculosis VBL gibbus predictor, Rajasekaran 4 Spine-at-Risk signs & SITE score.",
+    capabilities: [
+      'PI = PT + SS & SVA / TPA Caliper',
+      'Live PSO / SPO Osteotomy Sim',
+      'SRS-Schwab · TLICS · SINS',
+      'Cervical OPLL K-Line & mJOA',
+      "Pott's TB VBL & Spine-at-Risk"
+    ]
+  },
+  {
+    id: 'open-neurovascular',
+    order: 10,
+    name: 'OpenNeuroVascular',
+    liveUrl: 'https://prazg.github.io/open-neurovascular/',
+    repoUrl: 'https://github.com/prazg/open-neurovascular',
+    category: 'Neurosurgery & 3D Anatomy',
+    categoryId: 'neurosurgery-anatomy',
+    runtimeGroup: 'browser-local',
+    privacyRuntime: 'Offline-First PWA (Zero Upload · Zero PHI)',
+    accent: 'rose',
+    iconId: 'proms-heart',
+    summary:
+      'Zero-install offline cerebrovascular microsurgery & endovascular sizing PWA combining calibrated aneurysm D/N, AR, SR & daughter-sac volumetry, helical braided flow-diverter tapered foreshortening, WEB +1/-1 & Sluzewski ≥ 24% coil packing density, PHASES & mFisher/PRU guards, simultaneous 4-score AVM (Spetzler-Martin, Lawton-Young, Buffalo, RBAS) + Borden/Cognard dAVF topology, and Moyamoya Suzuki/Berlin + STA-MCA Poiseuille/CFI bypass modeling.',
+    capabilities: [
+      'Braided FD Foreshortening Sim',
+      'WEB +1/-1 & Coil Packing ≥24%',
+      '4-Score AVM & Borden/Cognard',
+      'Moyamoya Suzuki & Berlin Grade',
+      'STA-MCA Poiseuille & Cut-Flow'
+    ]
+  },
+  {
+    id: 'open-neuroir-stroke',
+    order: 11,
+    name: 'OpenNeuroIR-Stroke',
+    liveUrl: 'https://prazg.github.io/open-neuroir-stroke/',
+    repoUrl: 'https://github.com/prazg/open-neuroir-stroke',
+    category: 'Imaging & Clinical Response',
+    categoryId: 'imaging-response',
+    runtimeGroup: 'browser-local',
+    privacyRuntime: 'Offline-First PWA (Zero Upload · Zero PHI)',
+    accent: 'cyan',
+    iconId: 'dicom-sandbox',
+    summary:
+      'Zero-install offline acute LVO stroke & interventional neuroradiology console integrating interactive 10-region ASPECTS & pc-ASPECTS SVG maps, NCCT Net Water Uptake (NWU %) edema risk, SELECT2 large-core / DAWN / CTP-free LMIC CLEAR thrombectomy routing, CTA Tan collaterals & Clot Burden Score, Type I–III arch TFA/TRA access & Hagen-Poiseuille r^4 aspiration catheter matcher, angio stopwatch, eTICI grader, and Tenecteplase/Alteplase dosing.',
+    capabilities: [
+      'ASPECTS / pc-ASPECTS & NWU %',
+      'SELECT2 · DAWN · CTP-Free CLEAR',
+      'CTA Collaterals & Clot Burden',
+      'Arch Access & Catheter r^4 Flow',
+      'Angio Timer · eTICI · TNK Dose'
+    ]
+  },
+  {
+    id: 'open-neuroscores',
+    order: 12,
+    name: 'OpenNeuroScores',
+    liveUrl: 'https://prazg.github.io/open-neuroscores/',
+    repoUrl: 'https://github.com/prazg/open-neuroscores',
+    category: 'Classification & AI Rigor',
+    categoryId: 'classification-rigor',
+    runtimeGroup: 'browser-local',
+    privacyRuntime: 'Offline-First PWA (42 Calculators · Zero PHI)',
+    accent: 'amber',
+    iconId: 'audit-shield',
+    summary:
+      'Zero-install offline neurosurgical reference PWA unifying 42 deterministic clinical, radiographic, and prognostic scoring calculators across 8 subspecialties (GCS-P, Marshall, Rotterdam, FOUR, IMPACT, Hunt-Hess, WFNS, mFisher, ICH, FUNC, PHASES, NIHSS, ASPECTS, eTICI, DS-GPA, RANO-Resect, Simpson, Knosp, House-Brackmann, ASIA/ISNCSCI, mJOA, TLICS, SINS, ETVSS, Engel/ILAE) with 6 on-call presets and Markdown/CSV/JSON/Print case-bundle handover export.',
+    capabilities: [
+      '42 Validated Neuro Calculators',
+      '8 Subspecialty Filter Domains',
+      '6 One-Click On-Call Presets',
+      'Zero-PHI Case Bundle Pinning',
+      'MD · TXT · CSV · JSON · Print'
+    ]
+  },
+  {
+    id: 'slide-to-variant',
+    order: 13,
     name: 'Slide-to-Variant',
     liveUrl: 'https://prazg.github.io/slide-to-variant/',
     repoUrl: 'https://github.com/prazg/slide-to-variant',
@@ -250,7 +483,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: 'neuro-vus-explorer',
-    order: 4,
+    order: 14,
     name: 'NeuroVUS-Explorer',
     liveUrl: 'https://prazg.github.io/neuro-vus-explorer/',
     repoUrl: 'https://github.com/prazg/neuro-vus-explorer',
@@ -272,7 +505,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: 'neuropath-signout-sim',
-    order: 5,
+    order: 15,
     name: 'NeuroPath Sign-Out Sim',
     liveUrl: 'https://prazg.github.io/neuropath-signout-sim/',
     repoUrl: 'https://github.com/prazg/neuropath-signout-sim',
@@ -294,7 +527,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: 'neuroscope-rano',
-    order: 6,
+    order: 16,
     name: 'NeuroScope-RANO',
     liveUrl: 'https://prazg.github.io/neuroscope-rano/',
     repoUrl: 'https://github.com/prazg/neuroscope-rano',
@@ -316,7 +549,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: 'openneuroatlas',
-    order: 7,
+    order: 17,
     name: 'OpenNeuroAtlas',
     liveUrl: 'https://prazg.github.io/openneuroatlas/',
     repoUrl: 'https://github.com/prazg/openneuroatlas',
@@ -338,7 +571,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: 'cns5-audit',
-    order: 8,
+    order: 18,
     name: 'CNS5-Audit',
     liveUrl: 'https://prazg.github.io/cns5-audit/',
     repoUrl: 'https://github.com/prazg/cns5-audit',
@@ -360,7 +593,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: 'neurocorridor-3d',
-    order: 9,
+    order: 19,
     name: 'NeuroCorridor-3D',
     liveUrl: 'https://prazg.github.io/neurocorridor-3d/',
     repoUrl: 'https://github.com/prazg/neurocorridor-3d',
@@ -382,7 +615,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: '3d-neurosurgical-atlas',
-    order: 10,
+    order: 20,
     name: '3D Neurosurgical Atlas',
     liveUrl: 'https://prazg.github.io/3D_Neurosurgical_Atlas/',
     repoUrl: 'https://github.com/prazg/3D_Neurosurgical_Atlas',
@@ -404,7 +637,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: 'brain-trials-finder',
-    order: 11,
+    order: 21,
     name: 'Brain Trials Finder',
     liveUrl: 'https://prazg.github.io/brain_trials_finder/',
     repoUrl: 'https://github.com/prazg/brain_trials_finder',
@@ -426,7 +659,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: 'brain-radiology-fm-portal',
-    order: 12,
+    order: 22,
     name: 'Brain Radiology FM Portal',
     liveUrl: 'https://prazg.github.io/Brain_Radiology_FM_Portal/',
     repoUrl: 'https://github.com/prazg/Brain_Radiology_FM_Portal',
@@ -448,7 +681,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: 'lung-radiology-fm-portal',
-    order: 13,
+    order: 23,
     name: 'Lung Radiology FM Portal',
     liveUrl: 'https://prazg.github.io/Lung_Radiology_FM_Portal/',
     repoUrl: 'https://github.com/prazg/Lung_Radiology_FM_Portal',
@@ -470,7 +703,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: 'histology-fm-portal',
-    order: 14,
+    order: 24,
     name: 'Histology FM Portal',
     liveUrl: 'https://prazg.github.io/Histology_FM_Portal/',
     repoUrl: 'https://github.com/prazg/Histology_FM_Portal',
@@ -492,7 +725,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: 'animal-pathology-fm-portal',
-    order: 15,
+    order: 25,
     name: 'Animal Pathology FM Portal',
     liveUrl: 'https://prazg.github.io/Animal_Pathology_FM_Portal/',
     repoUrl: 'https://github.com/prazg/Animal_Pathology_FM_Portal',
@@ -514,7 +747,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: 'remote-dicom-viewer',
-    order: 16,
+    order: 26,
     name: 'Remote DICOM Viewer',
     liveUrl: 'https://prazg.github.io/Remote_Dicom_Viewer/',
     repoUrl: 'https://github.com/prazg/Remote_Dicom_Viewer',
@@ -712,7 +945,7 @@ export function buildMarkdownDirectory() {
     `> **Affiliations:** ${RESEARCHER_PROFILE.affiliationsSummary}`,
     `> **Academic Profiles:** [Google Scholar](${RESEARCHER_PROFILE.links.googleScholar}) | [ResearchGate](${RESEARCHER_PROFILE.links.researchGate}) | [arXiv](${RESEARCHER_PROFILE.links.arxiv}) | [ORCID](${RESEARCHER_PROFILE.links.orcid}) | [KCL Pure](${RESEARCHER_PROFILE.links.kclPure}) | [GitHub](${RESEARCHER_PROFILE.links.github})`,
     '',
-    '## 1. Live Open Neuro, Radiology, Genomics & Pathology AI Web Applications (16 Apps)',
+    '## 1. Live Open Neuro, Radiology, Genomics & Pathology AI Web Applications (26 Apps)',
     ''
   ];
 
@@ -781,5 +1014,5 @@ export function buildBibtexCitation() {
  * Generates an APA/Nature-style plain-text software reference.
  */
 export function buildPlainTextCitation() {
-  return `Ghimire, P. (2026). Central Open-Science & Clinical AI Observatory: 16 Live Open Neuro, Radiology, Genomics & Pathology AI Web Applications, Radiogenomics Frameworks & 6 Nepal Open-Science Portals [Open-source software]. The Francis Crick Institute & King's College London. https://prazg.github.io/`;
+  return `Ghimire, P. (2026). Central Open-Science & Clinical AI Observatory: 26 Live Open Neuro, Radiology, Genomics & Pathology AI Web Applications, Radiogenomics Frameworks & 6 Nepal Open-Science Portals [Open-source software]. The Francis Crick Institute & King's College London. https://prazg.github.io/`;
 }

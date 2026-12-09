@@ -12,7 +12,7 @@
 `prazg.github.io` is the zero-build, 100% self-contained, WCAG 2.1 AA accessible central observatory indexing Dr Prajwal Ghimire's open-source clinical research web applications, offline global-neurosurgery PWAs, brain/thoracic radiology & pathology foundation model portals, translational glioblastoma radiogenomics frameworks, and public-interest Nepal open-science & multi-hazard observatories.
 
 ### Ecosystem Highlights
-- **16 Live Clinical & AI Web Apps** across global neurosurgery, neuropathology, neurogenomics, neuroimaging, thoracic radiology, and computational pathology (**22 live portals total** including 6 Nepal open-science portals)
+- **26 Live Clinical & AI Web Apps** across global neurosurgery, intraoperative neurophysiology (IONM), subspecialty surgical planning (oncology, skull-base, pediatrics, functional/epilepsy, neuro-ICU, spine, vascular, neuro-IR), neuropathology, neurogenomics, neuroimaging, thoracic radiology, and computational pathology (**32 live portals total** including 6 Nepal open-science portals)
 - **132 Curated Open Foundation Models** (*28 Brain Radiology · 33 Lung & Thoracic Radiology · 55 Clinical/Preclinical Histology · 16 Rodent/GEMM Animal Pathology*)
 - **101 Indexed Open Datasets & Benchmarks** (*44 Neuro via OpenNeuroAtlas · 18 Thoracic via Lung Radiology FM Portal · 39 Oncology WSI via Histology FM Portal*)
 - **Auto-Refreshed Research Publications Observatory:** Synchronized automatically on the **1st of every month** via GitHub Actions across **OpenAlex**, **arXiv**, **Europe PMC**, and **ORCID (`0000-0003-2884-956X`)**, cross-referenced with **Google Scholar** and **ResearchGate**
@@ -20,26 +20,36 @@
 
 ---
 
-## 1. Live Open Neuro, Radiology, Genomics & Pathology AI Web Applications (16 Apps)
+## 1. Live Open Neuro, Radiology, Genomics & Pathology AI Web Applications (26 Apps)
 
 | # | Application | Category | Privacy / Runtime | Live App | Source |
 | :-: | :--- | :--- | :--- | :--- | :--- |
 | 1 | **OpenCranioPlan** | Neurosurgery & 3D Anatomy | Offline-First PWA (Zero Upload · Zero PHI) | [Launch](https://prazg.github.io/open-cranio-plan/) | [Repo](https://github.com/prazg/open-cranio-plan) |
 | 2 | **OpenAwakeMap** | Neurosurgery & 3D Anatomy | Offline-First PWA (52 Languages · Zero PHI) | [Launch](https://prazg.github.io/open-awake-map/) | [Repo](https://github.com/prazg/open-awake-map) |
-| 3 | **Slide-to-Variant** | Neuropathology & Genomics | Offline-First PWA (Zero Upload · Zero PHI) | [Launch](https://prazg.github.io/slide-to-variant/) | [Repo](https://github.com/prazg/slide-to-variant) |
-| 4 | **NeuroVUS-Explorer** | Neuropathology & Genomics | Offline-First PWA (Monthly ClinVar Sync · Zero PHI) | [Launch](https://prazg.github.io/neuro-vus-explorer/) | [Repo](https://github.com/prazg/neuro-vus-explorer) |
-| 5 | **NeuroPath Sign-Out Sim** | Neuropathology & Genomics | Offline-First PWA (PR Case Bank · Zero PHI) | [Launch](https://prazg.github.io/neuropath-signout-sim/) | [Repo](https://github.com/prazg/neuropath-signout-sim) |
-| 6 | **NeuroScope-RANO** | Imaging & Clinical Response | 100% Browser-Local (Zero Upload) | [Launch](https://prazg.github.io/neuroscope-rano/) | [Repo](https://github.com/prazg/neuroscope-rano) |
-| 7 | **OpenNeuroAtlas** | Datasets & Benchmarks | Static Open Registry (PR-Extensible) | [Launch](https://prazg.github.io/openneuroatlas/) | [Repo](https://github.com/prazg/openneuroatlas) |
-| 8 | **CNS5-Audit** | Classification & AI Rigor | 100% Browser-Local (Zero PHI) | [Launch](https://prazg.github.io/cns5-audit/) | [Repo](https://github.com/prazg/cns5-audit) |
-| 9 | **NeuroCorridor-3D** | Neurosurgery & 3D Anatomy | 100% Browser-Local (60fps MNI-152) | [Launch](https://prazg.github.io/neurocorridor-3d/) | [Repo](https://github.com/prazg/neurocorridor-3d) |
-| 10 | **3D Neurosurgical Atlas** | Neurosurgery & 3D Anatomy | WebGL2 Desktop & Mobile Viewers | [Launch](https://prazg.github.io/3D_Neurosurgical_Atlas/) | [Repo](https://github.com/prazg/3D_Neurosurgical_Atlas) |
-| 11 | **Brain Trials Finder** | Clinical Trials & Oncology | Daily Refreshed Multi-Registry Web App | [Launch](https://prazg.github.io/brain_trials_finder/) | [Repo](https://github.com/prazg/brain_trials_finder) |
-| 12 | **Brain Radiology FM Portal** | Foundation Models | Static PACS Bench + Self-Hosted GPU Runner | [Launch](https://prazg.github.io/Brain_Radiology_FM_Portal/) | [Repo](https://github.com/prazg/Brain_Radiology_FM_Portal) |
-| 13 | **Lung Radiology FM Portal** | Foundation Models | Static Thoracic PACS + Self-Hosted GPU Runner | [Launch](https://prazg.github.io/Lung_Radiology_FM_Portal/) | [Repo](https://github.com/prazg/Lung_Radiology_FM_Portal) |
-| 14 | **Histology FM Portal** | Foundation Models | Static Slide Bench + Self-Hosted GPU Runner | [Launch](https://prazg.github.io/Histology_FM_Portal/) | [Repo](https://github.com/prazg/Histology_FM_Portal) |
-| 15 | **Animal Pathology FM Portal** | Foundation Models | Static Slide Bench + Local GPU Runner | [Launch](https://prazg.github.io/Animal_Pathology_FM_Portal/) | [Repo](https://github.com/prazg/Animal_Pathology_FM_Portal) |
-| 16 | **Remote DICOM Viewer** | Imaging & Clinical Response | Authenticated TOTP Reporting + Zero-Upload Local DICOM Sandbox | [Launch](https://prazg.github.io/Remote_Dicom_Viewer/) | [Repo](https://github.com/prazg/Remote_Dicom_Viewer) |
+| 3 | **OpenNeuroPhys** | Neurosurgery & 3D Anatomy | Offline-First PWA (Web Audio · Zero-PHI EDF) | [Launch](https://prazg.github.io/open-neurophys/) | [Repo](https://github.com/prazg/open-neurophys) |
+| 4 | **OpenNeuroOnc** | Imaging & Clinical Response | Offline-First PWA (Zero Upload · Zero PHI) | [Launch](https://prazg.github.io/open-neuroonc/) | [Repo](https://github.com/prazg/open-neuroonc) |
+| 5 | **OpenSkullBase** | Neurosurgery & 3D Anatomy | Offline-First PWA (Zero Upload · Zero PHI) | [Launch](https://prazg.github.io/open-skullbase/) | [Repo](https://github.com/prazg/open-skullbase) |
+| 6 | **OpenPediNeuro** | Neurosurgery & 3D Anatomy | Offline-First PWA (Zero Upload · Zero PHI) | [Launch](https://prazg.github.io/open-pedineuro/) | [Repo](https://github.com/prazg/open-pedineuro) |
+| 7 | **OpenFunctionalNeuro** | Neurosurgery & 3D Anatomy | Offline-First PWA (Web Audio MER · Zero-PHI EDF) | [Launch](https://prazg.github.io/open-functional-neuro/) | [Repo](https://github.com/prazg/open-functional-neuro) |
+| 8 | **OpenNeuroTrauma-ICU** | Neurosurgery & 3D Anatomy | Offline-First PWA (Binary .STL · Zero PHI) | [Launch](https://prazg.github.io/open-neurotrauma-icu/) | [Repo](https://github.com/prazg/open-neurotrauma-icu) |
+| 9 | **OpenSpineSuite** | Neurosurgery & 3D Anatomy | Offline-First PWA (Zero Upload · Zero PHI) | [Launch](https://prazg.github.io/open-spine-suite/) | [Repo](https://github.com/prazg/open-spine-suite) |
+| 10 | **OpenNeuroVascular** | Neurosurgery & 3D Anatomy | Offline-First PWA (Zero Upload · Zero PHI) | [Launch](https://prazg.github.io/open-neurovascular/) | [Repo](https://github.com/prazg/open-neurovascular) |
+| 11 | **OpenNeuroIR-Stroke** | Imaging & Clinical Response | Offline-First PWA (Zero Upload · Zero PHI) | [Launch](https://prazg.github.io/open-neuroir-stroke/) | [Repo](https://github.com/prazg/open-neuroir-stroke) |
+| 12 | **OpenNeuroScores** | Classification & AI Rigor | Offline-First PWA (42 Calculators · Zero PHI) | [Launch](https://prazg.github.io/open-neuroscores/) | [Repo](https://github.com/prazg/open-neuroscores) |
+| 13 | **Slide-to-Variant** | Neuropathology & Genomics | Offline-First PWA (Zero Upload · Zero PHI) | [Launch](https://prazg.github.io/slide-to-variant/) | [Repo](https://github.com/prazg/slide-to-variant) |
+| 14 | **NeuroVUS-Explorer** | Neuropathology & Genomics | Offline-First PWA (Monthly ClinVar Sync · Zero PHI) | [Launch](https://prazg.github.io/neuro-vus-explorer/) | [Repo](https://github.com/prazg/neuro-vus-explorer) |
+| 15 | **NeuroPath Sign-Out Sim** | Neuropathology & Genomics | Offline-First PWA (PR Case Bank · Zero PHI) | [Launch](https://prazg.github.io/neuropath-signout-sim/) | [Repo](https://github.com/prazg/neuropath-signout-sim) |
+| 16 | **NeuroScope-RANO** | Imaging & Clinical Response | 100% Browser-Local (Zero Upload) | [Launch](https://prazg.github.io/neuroscope-rano/) | [Repo](https://github.com/prazg/neuroscope-rano) |
+| 17 | **OpenNeuroAtlas** | Datasets & Benchmarks | Static Open Registry (PR-Extensible) | [Launch](https://prazg.github.io/openneuroatlas/) | [Repo](https://github.com/prazg/openneuroatlas) |
+| 18 | **CNS5-Audit** | Classification & AI Rigor | 100% Browser-Local (Zero PHI) | [Launch](https://prazg.github.io/cns5-audit/) | [Repo](https://github.com/prazg/cns5-audit) |
+| 19 | **NeuroCorridor-3D** | Neurosurgery & 3D Anatomy | 100% Browser-Local (60fps MNI-152) | [Launch](https://prazg.github.io/neurocorridor-3d/) | [Repo](https://github.com/prazg/neurocorridor-3d) |
+| 20 | **3D Neurosurgical Atlas** | Neurosurgery & 3D Anatomy | WebGL2 Desktop & Mobile Viewers | [Launch](https://prazg.github.io/3D_Neurosurgical_Atlas/) | [Repo](https://github.com/prazg/3D_Neurosurgical_Atlas) |
+| 21 | **Brain Trials Finder** | Clinical Trials & Oncology | Daily Refreshed Multi-Registry Web App | [Launch](https://prazg.github.io/brain_trials_finder/) | [Repo](https://github.com/prazg/brain_trials_finder) |
+| 22 | **Brain Radiology FM Portal** | Foundation Models | Static PACS Bench + Self-Hosted GPU Runner | [Launch](https://prazg.github.io/Brain_Radiology_FM_Portal/) | [Repo](https://github.com/prazg/Brain_Radiology_FM_Portal) |
+| 23 | **Lung Radiology FM Portal** | Foundation Models | Static Thoracic PACS + Self-Hosted GPU Runner | [Launch](https://prazg.github.io/Lung_Radiology_FM_Portal/) | [Repo](https://github.com/prazg/Lung_Radiology_FM_Portal) |
+| 24 | **Histology FM Portal** | Foundation Models | Static Slide Bench + Self-Hosted GPU Runner | [Launch](https://prazg.github.io/Histology_FM_Portal/) | [Repo](https://github.com/prazg/Histology_FM_Portal) |
+| 25 | **Animal Pathology FM Portal** | Foundation Models | Static Slide Bench + Local GPU Runner | [Launch](https://prazg.github.io/Animal_Pathology_FM_Portal/) | [Repo](https://github.com/prazg/Animal_Pathology_FM_Portal) |
+| 26 | **Remote DICOM Viewer** | Imaging & Clinical Response | Authenticated TOTP Reporting + Zero-Upload Local DICOM Sandbox | [Launch](https://prazg.github.io/Remote_Dicom_Viewer/) | [Repo](https://github.com/prazg/Remote_Dicom_Viewer) |
 
 ---
 

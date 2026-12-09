@@ -11,7 +11,7 @@ Checks:
   4. CSS syntax balance, theme blocks, .prazg-suite-bar, :focus-visible & reduced-motion rules
   5. JS delimiter/string/template balance & ES module export/import symbol contract
   6. Exact DOM ID contract between js/app.js getElementById(...) calls and index.html
-  7. Exact URL accuracy across all 16 neuro/radiology/genomics/pathology apps, 5 GBM repos, 6 Nepal portals & profile links
+  7. Exact URL accuracy across all 26 neuro/radiology/genomics/pathology apps, 5 GBM repos, 6 Nepal portals & profile links
   8. Mathematical WCAG 2.1 AA contrast verification (>= 4.5:1) across Dark & Light themes
 """
 
@@ -71,6 +71,56 @@ VERIFIED_NEURO_APPS = [
         "OpenAwakeMap",
         "https://prazg.github.io/open-awake-map/",
         "https://github.com/prazg/open-awake-map",
+    ),
+    (
+        "OpenNeuroPhys",
+        "https://prazg.github.io/open-neurophys/",
+        "https://github.com/prazg/open-neurophys",
+    ),
+    (
+        "OpenNeuroOnc",
+        "https://prazg.github.io/open-neuroonc/",
+        "https://github.com/prazg/open-neuroonc",
+    ),
+    (
+        "OpenSkullBase",
+        "https://prazg.github.io/open-skullbase/",
+        "https://github.com/prazg/open-skullbase",
+    ),
+    (
+        "OpenPediNeuro",
+        "https://prazg.github.io/open-pedineuro/",
+        "https://github.com/prazg/open-pedineuro",
+    ),
+    (
+        "OpenFunctionalNeuro",
+        "https://prazg.github.io/open-functional-neuro/",
+        "https://github.com/prazg/open-functional-neuro",
+    ),
+    (
+        "OpenNeuroTrauma-ICU",
+        "https://prazg.github.io/open-neurotrauma-icu/",
+        "https://github.com/prazg/open-neurotrauma-icu",
+    ),
+    (
+        "OpenSpineSuite",
+        "https://prazg.github.io/open-spine-suite/",
+        "https://github.com/prazg/open-spine-suite",
+    ),
+    (
+        "OpenNeuroVascular",
+        "https://prazg.github.io/open-neurovascular/",
+        "https://github.com/prazg/open-neurovascular",
+    ),
+    (
+        "OpenNeuroIR-Stroke",
+        "https://prazg.github.io/open-neuroir-stroke/",
+        "https://github.com/prazg/open-neuroir-stroke",
+    ),
+    (
+        "OpenNeuroScores",
+        "https://prazg.github.io/open-neuroscores/",
+        "https://github.com/prazg/open-neuroscores",
     ),
     (
         "Slide-to-Variant",
@@ -815,7 +865,7 @@ def main() -> int:
     )
 
     # 5. Exact URL & Ecosystem Data Accuracy Check
-    print("\n5. Verifying Exact URLs Across 16 Neuro/Radiology/Genomics Apps, 5 GBM Repos, 6 Nepal Portals & Profile...")
+    print("\n5. Verifying Exact URLs Across 26 Neuro/Radiology/Genomics Apps, 5 GBM Repos, 6 Nepal Portals & Profile...")
     readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
     og_card_svg = (ROOT / "assets/og-card.svg").read_text(encoding="utf-8")
 
@@ -872,25 +922,25 @@ def main() -> int:
             if name not in content or live_url not in content or repo_url not in content:
                 missing_neuro.append(f"{name} in {target_name}")
     record(
-        len(VERIFIED_NEURO_APPS) == 16 and not missing_neuro,
-        "All 16 Neuro, Radiology, Genomics & Pathology AI Web Apps (Live + Repo URLs) verified across data, HTML & README",
-        f"Missing/mismatched Neuro/Radiology/Genomics/Pathology app entries ({len(VERIFIED_NEURO_APPS)} expected 16): {missing_neuro}",
+        len(VERIFIED_NEURO_APPS) == 26 and not missing_neuro,
+        "All 26 Neuro, Radiology, Genomics & Pathology AI Web Apps (Live + Repo URLs) verified across data, HTML & README",
+        f"Missing/mismatched Neuro/Radiology/Genomics/Pathology app entries ({len(VERIFIED_NEURO_APPS)} expected 26): {missing_neuro}",
     )
 
     stale_patterns = [
-        "13-App",
-        "All 13 Apps",
-        "Show All 13",
-        "all 13 ",
-        "the 13 ",
-        "13 live",
-        "13 Live",
-        "(13 Apps)",
-        "(13)",
-        "Portals (19)",
-        "All Live Portals (19)",
-        "19 live portals",
-        "13 Clinical AI",
+        "16-App",
+        "All 16 Apps",
+        "Show All 16",
+        "all 16 ",
+        "the 16 ",
+        "16 live",
+        "16 Live",
+        "(16 Apps)",
+        "AI (16)",
+        "Portals (22)",
+        "All Live Portals (22)",
+        "22 live portals",
+        "16 Clinical AI",
     ]
     stale_hits = []
     for target_name, content in [
@@ -904,9 +954,9 @@ def main() -> int:
             if pat in content:
                 stale_hits.append(f"'{pat}' in {target_name}")
     record(
-        not stale_hits and '22</text>' in og_card_svg and 'All Live Portals (22)' in html_text,
-        "Zero stale 13-app or 19-portal counts across HTML, JS, README & Open Graph card (updated to 16 apps / 22 portals)",
-        f"Stale count references detected or missing 22-portal totals: {stale_hits}",
+        not stale_hits and '32</text>' in og_card_svg and 'All Live Portals (32)' in html_text,
+        "Zero stale 16-app or 22-portal counts across HTML, JS, README & Open Graph card (updated to 26 apps / 32 portals)",
+        f"Stale count references detected or missing 32-portal totals: {stale_hits}",
     )
 
     missing_gbm = []
