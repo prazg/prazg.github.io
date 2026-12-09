@@ -11,7 +11,7 @@ Checks:
   4. CSS syntax balance, theme blocks, .prazg-suite-bar, :focus-visible & reduced-motion rules
   5. JS delimiter/string/template balance & ES module export/import symbol contract
   6. Exact DOM ID contract between js/app.js getElementById(...) calls and index.html
-  7. Exact URL accuracy across all 13 neuro/radiology/pathology apps, 5 GBM repos, 6 Nepal portals & profile links
+  7. Exact URL accuracy across all 16 neuro/radiology/genomics/pathology apps, 5 GBM repos, 6 Nepal portals & profile links
   8. Mathematical WCAG 2.1 AA contrast verification (>= 4.5:1) across Dark & Light themes
 """
 
@@ -71,6 +71,21 @@ VERIFIED_NEURO_APPS = [
         "OpenAwakeMap",
         "https://prazg.github.io/open-awake-map/",
         "https://github.com/prazg/open-awake-map",
+    ),
+    (
+        "Slide-to-Variant",
+        "https://prazg.github.io/slide-to-variant/",
+        "https://github.com/prazg/slide-to-variant",
+    ),
+    (
+        "NeuroVUS-Explorer",
+        "https://prazg.github.io/neuro-vus-explorer/",
+        "https://github.com/prazg/neuro-vus-explorer",
+    ),
+    (
+        "NeuroPath Sign-Out Sim",
+        "https://prazg.github.io/neuropath-signout-sim/",
+        "https://github.com/prazg/neuropath-signout-sim",
     ),
     (
         "NeuroScope-RANO",
@@ -800,8 +815,9 @@ def main() -> int:
     )
 
     # 5. Exact URL & Ecosystem Data Accuracy Check
-    print("\n5. Verifying Exact URLs Across 13 Neuro/Radiology Apps, 5 GBM Repos, 6 Nepal Portals & Profile...")
+    print("\n5. Verifying Exact URLs Across 16 Neuro/Radiology/Genomics Apps, 5 GBM Repos, 6 Nepal Portals & Profile...")
     readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
+    og_card_svg = (ROOT / "assets/og-card.svg").read_text(encoding="utf-8")
 
     missing_profile_urls = [
         u
@@ -856,9 +872,41 @@ def main() -> int:
             if name not in content or live_url not in content or repo_url not in content:
                 missing_neuro.append(f"{name} in {target_name}")
     record(
-        not missing_neuro,
-        "All 13 Neuro, Radiology & Pathology AI Web Apps (Live + Repo URLs) verified across data, HTML & README",
-        f"Missing/mismatched Neuro/Radiology/Pathology app entries: {missing_neuro}",
+        len(VERIFIED_NEURO_APPS) == 16 and not missing_neuro,
+        "All 16 Neuro, Radiology, Genomics & Pathology AI Web Apps (Live + Repo URLs) verified across data, HTML & README",
+        f"Missing/mismatched Neuro/Radiology/Genomics/Pathology app entries ({len(VERIFIED_NEURO_APPS)} expected 16): {missing_neuro}",
+    )
+
+    stale_patterns = [
+        "13-App",
+        "All 13 Apps",
+        "Show All 13",
+        "all 13 ",
+        "the 13 ",
+        "13 live",
+        "13 Live",
+        "(13 Apps)",
+        "(13)",
+        "Portals (19)",
+        "All Live Portals (19)",
+        "19 live portals",
+        "13 Clinical AI",
+    ]
+    stale_hits = []
+    for target_name, content in [
+        ("index.html", html_text),
+        ("js/portalData.js", portal_data_js),
+        ("js/app.js", app_js),
+        ("README.md", readme_text),
+        ("assets/og-card.svg", og_card_svg),
+    ]:
+        for pat in stale_patterns:
+            if pat in content:
+                stale_hits.append(f"'{pat}' in {target_name}")
+    record(
+        not stale_hits and '22</text>' in og_card_svg and 'All Live Portals (22)' in html_text,
+        "Zero stale 13-app or 19-portal counts across HTML, JS, README & Open Graph card (updated to 16 apps / 22 portals)",
+        f"Stale count references detected or missing 22-portal totals: {stale_hits}",
     )
 
     missing_gbm = []

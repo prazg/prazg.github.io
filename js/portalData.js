@@ -57,9 +57,9 @@ export const RESEARCHER_PROFILE = Object.freeze({
 export const ECOSYSTEM_KPIS = Object.freeze([
   {
     id: 'kpi-live-apps',
-    value: '13',
+    value: '16',
     label: 'Live Clinical & AI Web Apps',
-    detail: 'Global Neurosurgery, Neuroimaging, Thoracic & Pathology',
+    detail: 'Global Neurosurgery, Neuropathology, Genomics & Radiology',
     accent: 'cyan'
   },
   {
@@ -86,8 +86,9 @@ export const ECOSYSTEM_KPIS = Object.freeze([
 ]);
 
 export const CATEGORY_FILTERS = Object.freeze([
-  { id: 'all', label: 'All 13 Apps' },
+  { id: 'all', label: 'All 16 Apps' },
   { id: 'neurosurgery-anatomy', label: 'Neurosurgery & 3D Anatomy' },
+  { id: 'neuropathology-genomics', label: 'Neuropathology & Genomics' },
   { id: 'imaging-response', label: 'Imaging & Clinical Response' },
   { id: 'foundation-models', label: 'Foundation Models' },
   { id: 'classification-rigor', label: 'Classification & AI Rigor' },
@@ -159,13 +160,13 @@ export const WORKFLOW_GOALS = Object.freeze([
   {
     id: 'goal-cns5-audit',
     step: '05',
-    title: 'Classify CNS5 Tumors & Audit AI Papers for Leakage',
-    domainLabel: 'WHO CNS5 (2021) + CLAIM 2024 / TRIPOD+AI',
+    title: 'Sign Out CNS5 Histogenomics, Triage VUS & Audit AI',
+    domainLabel: 'WHO CNS5 WSI-Genomics, Brain VUS/Mosaicism & CLAIM 2024',
     accent: 'cyan',
     iconId: 'audit-shield',
-    recommendedIds: ['cns5-audit'],
+    recommendedIds: ['slide-to-variant', 'neuro-vus-explorer', 'neuropath-signout-sim', 'cns5-audit'],
     workflowTip:
-      'Run integrated molecular-histological WHO CNS5 (2021) tumor classification across 7 CNS tumor families alongside RANO 2.0 / RANO-BM / RANO-Resect calculators, and audit neuroimaging AI studies with the 36-item CLAIM 2024 + TRIPOD+AI leakage checklist with instant Markdown, LaTeX, or PDF export.'
+      'Synchronize virtual H&E/IHC whole-slide microscopy with chromosome CNV, structural fusions, somatic VAF lollipops, and SQL survival cohorts in Slide-to-Variant; triage neurogenetic and brain-mosaic variants across 14 anatomical brain regions and 9 BrainSpan stages in NeuroVUS-Explorer; practice HIC vs. LMIC AOSNP-ADAPTR diagnostic stewardship in NeuroPath Sign-Out Sim; and classify WHO CNS5 tumors or audit AI studies (36-item CLAIM 2024 + TRIPOD+AI) in CNS5-Audit.'
   },
   {
     id: 'goal-clinical-trials',
@@ -226,8 +227,74 @@ export const NEURO_AI_APPS = Object.freeze([
     ]
   },
   {
-    id: 'neuroscope-rano',
+    id: 'slide-to-variant',
     order: 3,
+    name: 'Slide-to-Variant',
+    liveUrl: 'https://prazg.github.io/slide-to-variant/',
+    repoUrl: 'https://github.com/prazg/slide-to-variant',
+    category: 'Neuropathology & Genomics',
+    categoryId: 'neuropathology-genomics',
+    runtimeGroup: 'browser-local',
+    privacyRuntime: 'Offline-First PWA (Zero Upload · Zero PHI)',
+    accent: 'rose',
+    iconId: 'slide-variant',
+    summary:
+      'Zero-build, zero-PHI histogenomic explorer synchronizing virtual H&E and 10 DAB IHC whole-slide stains across 15 rare & pediatric WHO CNS5 brain tumor specimens (ZFTA/YAP1 ependymoma, H3 K27-altered DMG, HGAP, medulloblastoma groups, KIAA1549::BRAF, FGFR1 ITD, MYB::QKI) with genome-wide Log2 CNV, structural fusions, VAF lollipops, Kaplan–Meier survival, and SQL cohort filtering.',
+    capabilities: [
+      '15 WHO CNS5 Rare Specimens',
+      'Virtual H&E + 10 IHC Stains',
+      'Log2 CNV · Fusions · VAF Tracks',
+      'Kaplan–Meier Log-Rank Survival',
+      'Zero-Eval SQL Cohort Engine'
+    ]
+  },
+  {
+    id: 'neuro-vus-explorer',
+    order: 4,
+    name: 'NeuroVUS-Explorer',
+    liveUrl: 'https://prazg.github.io/neuro-vus-explorer/',
+    repoUrl: 'https://github.com/prazg/neuro-vus-explorer',
+    category: 'Neuropathology & Genomics',
+    categoryId: 'neuropathology-genomics',
+    runtimeGroup: 'browser-local',
+    privacyRuntime: 'Offline-First PWA (Monthly ClinVar Sync · Zero PHI)',
+    accent: 'cyan',
+    iconId: 'neuro-vus',
+    summary:
+      'Brain-region & developmental variant triage PWA (Neuro-VUS) uniting a 14-region sagittal/striatal human brain SVG heatmap (13 GTEx v8 regions + HPA/BrainSpan Thalamus), 9 BrainSpan prenatal-to-adult stages, gnomAD v4 constraint, brain eQTL/sQTL colocalization, somatic-mosaicism & pseudodeficiency pitfall alerts across 14 neurogenetic genes and 18 benchmark variants, and monthly ClinVar sync.',
+    capabilities: [
+      '14-Region GTEx + HPA Brain SVG',
+      '9 BrainSpan Fetal-to-Adult Stages',
+      'gnomAD v4 & Brain eQTL / sQTL',
+      'FCD Mosaicism & Splicing Traps',
+      'Monthly ClinVar Auto-Sync'
+    ]
+  },
+  {
+    id: 'neuropath-signout-sim',
+    order: 5,
+    name: 'NeuroPath Sign-Out Sim',
+    liveUrl: 'https://prazg.github.io/neuropath-signout-sim/',
+    repoUrl: 'https://github.com/prazg/neuropath-signout-sim',
+    category: 'Neuropathology & Genomics',
+    categoryId: 'neuropathology-genomics',
+    runtimeGroup: 'browser-local',
+    privacyRuntime: 'Offline-First PWA (PR Case Bank · Zero PHI)',
+    accent: 'amber',
+    iconId: 'signout-sim',
+    summary:
+      'Gamified WHO CNS5 (2021) integrated molecular neuropathology sign-out & AOSNP-ADAPTR (HIC vs. LMIC) diagnostic stewardship simulator featuring zoomable virtual H&E, 11 IHC stains, and 2 FISH probes, cost/turnaround/FFPE tissue consumption telemetry, raw VAF vs. tumor purity germline/somatic pitfall analysis, DKFZ methylation bar, 100-point rubric grading, and a PR-extensible JSON case bank.',
+    capabilities: [
+      'Virtual H&E + 11 IHC + 2 FISH',
+      'HIC vs. LMIC AOSNP-ADAPTR Meter',
+      'VAF / Purity & Germline Pitfalls',
+      '100-Pt WHO CNS5 Rubric Grader',
+      'PR-Extensible 8-Case Bank'
+    ]
+  },
+  {
+    id: 'neuroscope-rano',
+    order: 6,
     name: 'NeuroScope-RANO',
     liveUrl: 'https://prazg.github.io/neuroscope-rano/',
     repoUrl: 'https://github.com/prazg/neuroscope-rano',
@@ -249,7 +316,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: 'openneuroatlas',
-    order: 4,
+    order: 7,
     name: 'OpenNeuroAtlas',
     liveUrl: 'https://prazg.github.io/openneuroatlas/',
     repoUrl: 'https://github.com/prazg/openneuroatlas',
@@ -271,7 +338,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: 'cns5-audit',
-    order: 5,
+    order: 8,
     name: 'CNS5-Audit',
     liveUrl: 'https://prazg.github.io/cns5-audit/',
     repoUrl: 'https://github.com/prazg/cns5-audit',
@@ -293,7 +360,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: 'neurocorridor-3d',
-    order: 6,
+    order: 9,
     name: 'NeuroCorridor-3D',
     liveUrl: 'https://prazg.github.io/neurocorridor-3d/',
     repoUrl: 'https://github.com/prazg/neurocorridor-3d',
@@ -315,7 +382,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: '3d-neurosurgical-atlas',
-    order: 7,
+    order: 10,
     name: '3D Neurosurgical Atlas',
     liveUrl: 'https://prazg.github.io/3D_Neurosurgical_Atlas/',
     repoUrl: 'https://github.com/prazg/3D_Neurosurgical_Atlas',
@@ -337,7 +404,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: 'brain-trials-finder',
-    order: 8,
+    order: 11,
     name: 'Brain Trials Finder',
     liveUrl: 'https://prazg.github.io/brain_trials_finder/',
     repoUrl: 'https://github.com/prazg/brain_trials_finder',
@@ -359,7 +426,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: 'brain-radiology-fm-portal',
-    order: 9,
+    order: 12,
     name: 'Brain Radiology FM Portal',
     liveUrl: 'https://prazg.github.io/Brain_Radiology_FM_Portal/',
     repoUrl: 'https://github.com/prazg/Brain_Radiology_FM_Portal',
@@ -381,7 +448,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: 'lung-radiology-fm-portal',
-    order: 10,
+    order: 13,
     name: 'Lung Radiology FM Portal',
     liveUrl: 'https://prazg.github.io/Lung_Radiology_FM_Portal/',
     repoUrl: 'https://github.com/prazg/Lung_Radiology_FM_Portal',
@@ -403,7 +470,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: 'histology-fm-portal',
-    order: 11,
+    order: 14,
     name: 'Histology FM Portal',
     liveUrl: 'https://prazg.github.io/Histology_FM_Portal/',
     repoUrl: 'https://github.com/prazg/Histology_FM_Portal',
@@ -425,7 +492,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: 'animal-pathology-fm-portal',
-    order: 12,
+    order: 15,
     name: 'Animal Pathology FM Portal',
     liveUrl: 'https://prazg.github.io/Animal_Pathology_FM_Portal/',
     repoUrl: 'https://github.com/prazg/Animal_Pathology_FM_Portal',
@@ -447,7 +514,7 @@ export const NEURO_AI_APPS = Object.freeze([
   },
   {
     id: 'remote-dicom-viewer',
-    order: 13,
+    order: 16,
     name: 'Remote DICOM Viewer',
     liveUrl: 'https://prazg.github.io/Remote_Dicom_Viewer/',
     repoUrl: 'https://github.com/prazg/Remote_Dicom_Viewer',
@@ -602,6 +669,9 @@ export const NEPAL_PORTALS = Object.freeze([
 ]);
 
 export const DOMAIN_ICONS = Object.freeze({
+  'slide-variant': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="9.2" cy="12" r="2.7"/><path d="M14.5 9.2V14.8M17.5 9.6L14.5 12L17.5 14.4"/></svg>`,
+  'neuro-vus': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.2 5C6.4 5 4.3 7.2 4.3 10C4.3 12 5.4 13.7 7 14.6V19H12.5V15.5H14.5C17.4 15.5 19.7 13.2 19.7 10.2C19.7 7.3 17.4 5 14.5 5H9.2Z"/><circle cx="10.2" cy="10" r="1.4" fill="currentColor"/><circle cx="15" cy="9.2" r="1.2"/><line x1="10.2" y1="10" x2="15" y2="9.2"/></svg>`,
+  'signout-sim': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="16.5" rx="2"/><path d="M9 4V6.5H15V4"/><path d="M8.5 11.5L10.8 13.8L15.5 9.2"/><line x1="8.5" y1="16.8" x2="15.5" y2="16.8"/></svg>`,
   'cranio-plan': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><line x1="12" y1="2.5" x2="12" y2="6.2"/><line x1="12" y1="17.8" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="6.2" y2="12"/><line x1="17.8" y1="12" x2="21.5" y2="12"/><line x1="18.2" y1="5.8" x2="13.6" y2="10.4"/></svg>`,
   'awake-map': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 4.5C6.8 4.5 4.8 6.6 4.8 9.2C3.8 10 3.3 11.3 3.5 12.7C3.8 14.8 5.6 16.3 7.7 16.3H14.5C17.8 16.3 20.5 13.7 20.5 10.4C20.5 7.1 17.8 4.5 14.5 4.5H9.5Z"/><polyline points="7,11.2 9.4,11.2 10.7,8.5 12.5,13.6 14,11.2 16.8,11.2"/><line x1="12" y1="16.3" x2="12" y2="20"/><line x1="9" y1="20" x2="15" y2="20"/></svg>`,
   'mri-calipers': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="5" ry="6.2"/><line x1="3.5" y1="12" x2="20.5" y2="12"/><line x1="12" y1="3.5" x2="12" y2="20.5"/><circle cx="14.2" cy="9.8" r="1.8"/></svg>`,
@@ -642,7 +712,7 @@ export function buildMarkdownDirectory() {
     `> **Affiliations:** ${RESEARCHER_PROFILE.affiliationsSummary}`,
     `> **Academic Profiles:** [Google Scholar](${RESEARCHER_PROFILE.links.googleScholar}) | [ResearchGate](${RESEARCHER_PROFILE.links.researchGate}) | [arXiv](${RESEARCHER_PROFILE.links.arxiv}) | [ORCID](${RESEARCHER_PROFILE.links.orcid}) | [KCL Pure](${RESEARCHER_PROFILE.links.kclPure}) | [GitHub](${RESEARCHER_PROFILE.links.github})`,
     '',
-    '## 1. Live Open Neuro, Radiology & Pathology AI Web Applications (13 Apps)',
+    '## 1. Live Open Neuro, Radiology, Genomics & Pathology AI Web Applications (16 Apps)',
     ''
   ];
 
@@ -711,5 +781,5 @@ export function buildBibtexCitation() {
  * Generates an APA/Nature-style plain-text software reference.
  */
 export function buildPlainTextCitation() {
-  return `Ghimire, P. (2026). Central Open-Science & Clinical AI Observatory: 13 Live Open Neuro, Radiology & Pathology AI Web Applications, Radiogenomics Frameworks & 6 Nepal Open-Science Portals [Open-source software]. The Francis Crick Institute & King's College London. https://prazg.github.io/`;
+  return `Ghimire, P. (2026). Central Open-Science & Clinical AI Observatory: 16 Live Open Neuro, Radiology, Genomics & Pathology AI Web Applications, Radiogenomics Frameworks & 6 Nepal Open-Science Portals [Open-source software]. The Francis Crick Institute & King's College London. https://prazg.github.io/`;
 }

@@ -39,9 +39,9 @@
   <g transform="translate(72, 430)">
     <rect x="0" y="0" width="248" height="122" rx="12" fill="#0e192d" stroke="#1b2d48" stroke-width="1.5" />
     <rect x="0" y="0" width="248" height="4" rx="2" fill="#38bdf8" />
-    <text x="22" y="52" fill="#f1f5f9" font-family="Georgia, serif" font-size="38" font-weight="700">19</text>
+    <text x="22" y="52" fill="#f1f5f9" font-family="Georgia, serif" font-size="38" font-weight="700">22</text>
     <text x="22" y="82" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Live Open Portals</text>
-    <text x="22" y="104" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">13 Clinical AI · 6 Nepal</text>
+    <text x="22" y="104" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">16 Clinical AI · 6 Nepal</text>
 
     <rect x="268" y="0" width="248" height="122" rx="12" fill="#0e192d" stroke="#1b2d48" stroke-width="1.5" />
     <rect x="268" y="0" width="248" height="4" rx="2" fill="#f472b6" />
