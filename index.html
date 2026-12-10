@@ -93,6 +93,17 @@
       </div>
 
       <div class="suite-bar-actions">
+        <button
+          type="button"
+          id="cmd-palette-trigger"
+          class="cmd-trigger-btn"
+          aria-haspopup="dialog"
+          aria-controls="cmd-palette-modal"
+          aria-label="Open global command palette (Ctrl+K)"
+        >
+          <span>Search All Tools &amp; Scores</span>
+          <kbd class="cmd-kbd">Ctrl+K</kbd>
+        </button>
         <details id="suite-apps-dropdown" class="suite-dropdown">
           <summary class="suite-dropdown-summary">
             <span class="suite-dropdown-label-full">All Live Portals (32)</span>
@@ -1154,6 +1165,31 @@
       </div>
     </div>
   </footer>
+
+  <!-- Global Cross-Suite Command Palette (Ctrl+K / Cmd+K) -->
+  <div id="cmd-palette-modal" class="cmd-palette-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmd-palette-title" hidden>
+    <div class="cmd-palette-dialog">
+      <div class="cmd-palette-head">
+        <h2 id="cmd-palette-title" class="visually-hidden">Global Command Palette — Search 26 Apps, 42 Clinical Scores &amp; 6 Nepal Portals</h2>
+        <label for="cmd-palette-input" class="visually-hidden">Search apps, clinical calculators, radiogenomics repos, and Nepal portals</label>
+        <input
+          id="cmd-palette-input"
+          class="cmd-palette-input"
+          type="search"
+          placeholder="Jump to any app or score (e.g. IMPACT, DS-GPA, Spetzler, EVD, TLICS, Awake, TRAYA)…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="button" id="cmd-palette-close" class="cmd-palette-close" aria-label="Close command palette">Esc</button>
+      </div>
+      <div id="cmd-palette-meta" class="cmd-palette-meta" aria-live="polite"></div>
+      <div id="cmd-palette-results" class="cmd-palette-results" role="listbox" aria-label="Matching tools and clinical scores"></div>
+      <div class="cmd-palette-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate · <kbd>Enter</kbd> Open · <kbd>Esc</kbd> Close</span>
+        <span>79 Instant Targets (26 Apps · 42 Scores · 6 Nepal · 5 GBM)</span>
+      </div>
+    </div>
+  </div>
 
   <script type="module" src="js/app.js"></script>
 </body>

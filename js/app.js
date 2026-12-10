@@ -1560,6 +1560,227 @@ function initPortal() {
       }
     });
   }
+
+  initGlobalCommandPalette();
+}
+
+/* ==========================================================================
+   Global Cross-Suite Command Palette (Ctrl+K / Cmd+K)
+   Indexes all 26 Apps, 42 OpenNeuroScores Deep-Links, 6 Nepal Portals & 5 GBM Repos
+   ========================================================================== */
+const CLINICAL_SCORE_SHORTCUTS = Object.freeze([
+  ['gcs-p', 'GCS & GCS-Pupils (GCS-P)', 'Trauma & Neuro-ICU', 'glasgow coma pupils tbi'],
+  ['marshall-ct', 'Marshall CT Classification', 'Trauma & Neuro-ICU', 'diffuse injury cisterns shift tbi'],
+  ['rotterdam-ct', 'Rotterdam CT Score', 'Trauma & Neuro-ICU', 'tbi mortality cisterns edh tsah'],
+  ['four-coma', 'FOUR Coma Score', 'Trauma & Neuro-ICU', 'wijdicks intubated brainstem'],
+  ['impact-core', 'IMPACT Core TBI Model (0–15)', 'Trauma & Neuro-ICU', 'steyerberg 6-month mortality tbi'],
+  ['denver-bcvi', 'Denver / Biffl BCVI Grade', 'Trauma & Neuro-ICU', 'carotid vertebral dissection trauma'],
+  ['oslo-csdh', 'Oslo cSDH Recurrence Score', 'Trauma & Neuro-ICU', 'chronic subdural hematoma'],
+  ['hunt-hess', 'Hunt & Hess SAH Grade', 'Cerebrovascular', 'aneurysmal subarachnoid hemorrhage'],
+  ['wfns-sah', 'WFNS SAH Grade', 'Cerebrovascular', 'subarachnoid gcs motor deficit'],
+  ['fisher-mfisher', 'Modified & Original Fisher Scale', 'Cerebrovascular', 'vasospasm dci sah ivh'],
+  ['ich-score', 'ICH Score (Hemphill)', 'Cerebrovascular', 'intracerebral hemorrhage 30-day mortality'],
+  ['func-score', 'FUNC Score (Rost)', 'Cerebrovascular', 'ich 90-day independence'],
+  ['phases-aneurysm', 'PHASES Aneurysm Rupture Score', 'Cerebrovascular', 'greving 5-year unruptured'],
+  ['sm-lawton-young', 'Spetzler-Martin & Lawton-Young AVM', 'Cerebrovascular', 'avm supplementary grading resection'],
+  ['borden-cognard', 'Borden & Cognard dAVF Classification', 'Cerebrovascular', 'dural arteriovenous fistula cvd'],
+  ['nihss', 'NIH Stroke Scale (NIHSS)', 'Neuro-IR & Stroke', 'acute ischemic stroke severity'],
+  ['mrs', 'Modified Rankin Scale (mRS)', 'Neuro-IR & Stroke', 'functional disability outcome'],
+  ['aspects', 'ASPECTS & pc-ASPECTS', 'Neuro-IR & Stroke', 'lvo ncct thrombectomy select2'],
+  ['etici', 'eTICI Reperfusion Scale', 'Neuro-IR & Stroke', 'thrombectomy angio reperfusion'],
+  ['abcd2', 'ABCD2 TIA Stroke Risk', 'Neuro-IR & Stroke', 'transient ischemic attack'],
+  ['kps-ecog', 'KPS & ECOG Performance Status', 'Neuro-Oncology & SRS', 'karnofsky functional oncology'],
+  ['rano-resect', 'RANO-Resect (Karschnia 2023)', 'Neuro-Oncology & SRS', 'supramaximal gbm extent resection'],
+  ['ds-gpa', 'Molecular DS-GPA (Sperduto 2020)', 'Neuro-Oncology & SRS', 'brain metastases lung breast melanoma rcc gi'],
+  ['rpa-glioma', 'RPA Class (Gaspar / Curran)', 'Neuro-Oncology & SRS', 'rtog brain met glioma'],
+  ['simpson-grade', 'Simpson Meningioma Grade (I–V)', 'Neuro-Oncology & SRS', 'meningioma dural resection'],
+  ['pollock-flickinger', 'Pollock-Flickinger Modified RBAS', 'Neuro-Oncology & SRS', 'avm radiosurgery gamma knife srs'],
+  ['house-brackmann', 'House-Brackmann Facial Nerve (I–VI)', 'Skull-Base & CN', 'cn7 facial palsy vestibular schwannoma'],
+  ['gardner-robertson', 'Gardner-Robertson Hearing (I–V)', 'Skull-Base & CN', 'pta sds hearing preservation'],
+  ['koos-vs', 'Koos Vestibular Schwannoma Grade', 'Skull-Base & CN', 'acoustic neuroma cpa iac'],
+  ['knosp-cavernous', 'Knosp Pituitary Cavernous Grade', 'Skull-Base & CN', 'ica tangent adenoma sellar'],
+  ['keros-esposito', 'Keros Olfactory & Esposito CSF Leak', 'Skull-Base & CN', 'eea skull base cribiform'],
+  ['asia-isncsci', 'ASIA / ISNCSCI Impairment Scale', 'Spine Surgery', 'spinal cord injury sensory motor'],
+  ['mjoa-nurick', 'mJOA & Nurick Cervical Myelopathy', 'Spine Surgery', 'csm opll degenerative cervical'],
+  ['tlics', 'TLICS Thoracolumbar Trauma Score', 'Spine Surgery', 'vaccaro plc burst fracture'],
+  ['slic', 'SLIC Subaxial Cervical Trauma', 'Spine Surgery', 'cervical facet dislocation'],
+  ['sins-bilsky', 'SINS Instability & Bilsky ESCC', 'Spine Surgery', 'spine metastases noms epidural'],
+  ['srs-schwab', 'SRS-Schwab Sagittal Deformity', 'Spine Surgery', 'pi-ll sva pt osteotomy'],
+  ['kulkarni-etvss', 'Kulkarni ETV Success Score (ETVSS)', 'Pediatric Neurosurgery', 'hydrocephalus endoscopy cpc'],
+  ['evans-fohr', 'Evans Index & FOHR Ratio', 'Pediatric Neurosurgery', 'ventriculomegaly hydrocephalus nph'],
+  ['rotterdam-pcms', 'Rotterdam pCMS Risk Model (0–145)', 'Pediatric Neurosurgery', 'cerebellar mutism posterior fossa medulloblastoma'],
+  ['engel-ilae', 'Engel & ILAE Epilepsy Outcome', 'Functional & Epilepsy', 'seizure freedom surgery'],
+  ['bni-facial', 'BNI Trigeminal Pain & Numbness', 'Functional & Epilepsy', 'trigeminal neuralgia mvd srs']
+]);
+
+function buildCommandIndex() {
+  const items = [];
+  for (const a of NEURO_AI_APPS) {
+    items.push({
+      title: a.name,
+      sub: `${a.subtitle} · ${a.runtimeLabel}`,
+      tag: 'App',
+      url: a.liveUrl,
+      haystack: `${a.name} ${a.subtitle} ${a.description} ${(a.tags || []).join(' ')}`.toLowerCase()
+    });
+  }
+  for (const [id, title, domain, kw] of CLINICAL_SCORE_SHORTCUTS) {
+    items.push({
+      title,
+      sub: `OpenNeuroScores · ${domain}`,
+      tag: 'Score',
+      url: `https://prazg.github.io/open-neuroscores/?score=${encodeURIComponent(id)}`,
+      haystack: `${id} ${title} ${domain} ${kw}`.toLowerCase()
+    });
+  }
+  for (const n of NEPAL_PORTALS) {
+    items.push({
+      title: n.name,
+      sub: `Nepal Open-Science · ${n.subtitle}`,
+      tag: 'Nepal',
+      url: n.liveUrl,
+      haystack: `${n.name} ${n.subtitle} ${n.description}`.toLowerCase()
+    });
+  }
+  for (const r of RADIOGENOMICS_REPOS) {
+    items.push({
+      title: r.name,
+      sub: `GBM Radiogenomics · ${r.subtitle}`,
+      tag: 'GBM Repo',
+      url: r.repoUrl,
+      haystack: `${r.name} ${r.subtitle} ${r.description}`.toLowerCase()
+    });
+  }
+  return items;
+}
+
+function initGlobalCommandPalette() {
+  const modal = document.getElementById('cmd-palette-modal');
+  const trigger = document.getElementById('cmd-palette-trigger');
+  const closeBtn = document.getElementById('cmd-palette-close');
+  const input = document.getElementById('cmd-palette-input');
+  const resultsEl = document.getElementById('cmd-palette-results');
+  const metaEl = document.getElementById('cmd-palette-meta');
+  if (!modal || !input || !resultsEl) return;
+
+  const index = buildCommandIndex();
+  let filtered = index.slice(0, 14);
+  let activeIdx = 0;
+
+  const renderResults = () => {
+    const q = input.value.trim().toLowerCase();
+    const tokens = q ? q.split(/\s+/) : [];
+    filtered = tokens.length
+      ? index.filter((item) => tokens.every((t) => item.haystack.includes(t))).slice(0, 24)
+      : index.slice(0, 14);
+    activeIdx = Math.min(activeIdx, Math.max(0, filtered.length - 1));
+    if (metaEl) {
+      metaEl.textContent = q
+        ? `${filtered.length} match(es) across 79 apps, clinical calculators & portals`
+        : 'Showing featured apps — type any tool, tumor, or score name (e.g. IMPACT, DS-GPA, EVD, TLICS)';
+    }
+    resultsEl.textContent = '';
+    if (!filtered.length) {
+      const empty = document.createElement('div');
+      empty.className = 'cmd-item-sub';
+      empty.style.padding = '1rem 0.75rem';
+      empty.textContent = 'No matching apps or scores found.';
+      resultsEl.appendChild(empty);
+      return;
+    }
+    filtered.forEach((item, i) => {
+      const a = document.createElement('a');
+      a.className = `cmd-item${i === activeIdx ? ' is-selected' : ''}`;
+      a.href = item.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.setAttribute('role', 'option');
+      a.setAttribute('aria-selected', String(i === activeIdx));
+
+      const left = document.createElement('div');
+      const titleDiv = document.createElement('div');
+      titleDiv.className = 'cmd-item-title';
+      titleDiv.textContent = item.title;
+      const subDiv = document.createElement('div');
+      subDiv.className = 'cmd-item-sub';
+      subDiv.textContent = item.sub;
+      left.append(titleDiv, subDiv);
+
+      const tag = document.createElement('span');
+      tag.className = 'cmd-item-tag';
+      tag.textContent = item.tag;
+
+      a.append(left, tag);
+      a.addEventListener('mouseenter', () => {
+        activeIdx = i;
+        resultsEl.querySelectorAll('.cmd-item').forEach((el, idx) => {
+          el.classList.toggle('is-selected', idx === activeIdx);
+          el.setAttribute('aria-selected', String(idx === activeIdx));
+        });
+      });
+      resultsEl.appendChild(a);
+    });
+  };
+
+  const openPalette = () => {
+    modal.hidden = false;
+    input.value = '';
+    activeIdx = 0;
+    renderResults();
+    window.setTimeout(() => input.focus(), 10);
+  };
+
+  const closePalette = () => {
+    modal.hidden = true;
+    trigger?.focus();
+  };
+
+  trigger?.addEventListener('click', openPalette);
+  closeBtn?.addEventListener('click', closePalette);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closePalette();
+  });
+
+  input.addEventListener('input', () => {
+    activeIdx = 0;
+    renderResults();
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (filtered.length) {
+        activeIdx = (activeIdx + 1) % filtered.length;
+        renderResults();
+        resultsEl.children[activeIdx]?.scrollIntoView({ block: 'nearest' });
+      }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (filtered.length) {
+        activeIdx = (activeIdx - 1 + filtered.length) % filtered.length;
+        renderResults();
+        resultsEl.children[activeIdx]?.scrollIntoView({ block: 'nearest' });
+      }
+    } else if (e.key === 'Enter' && filtered[activeIdx]) {
+      e.preventDefault();
+      window.open(filtered[activeIdx].url, '_blank', 'noopener,noreferrer');
+      closePalette();
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      closePalette();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (modal.hidden) openPalette();
+      else closePalette();
+    } else if (e.key === 'Escape' && !modal.hidden) {
+      e.preventDefault();
+      closePalette();
+    }
+  });
 }
 
 if (document.readyState === 'loading') {
