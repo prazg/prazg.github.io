@@ -1566,7 +1566,7 @@ function initPortal() {
 
 /* ==========================================================================
    Global Cross-Suite Command Palette (Ctrl+K / Cmd+K)
-   Indexes all 26 Apps, 42 OpenNeuroScores Deep-Links, 6 Nepal Portals & 5 GBM Repos
+   Indexes all 26 Apps, 42 OpenNeuroScores Deep-Links, 7 Nepal Portals & 5 GBM Repos
    ========================================================================== */
 const CLINICAL_SCORE_SHORTCUTS = Object.freeze([
   ['gcs-p', 'GCS & GCS-Pupils (GCS-P)', 'Trauma & Neuro-ICU', 'glasgow coma pupils tbi'],
@@ -1636,10 +1636,10 @@ function buildCommandIndex() {
   for (const n of NEPAL_PORTALS) {
     items.push({
       title: n.name,
-      sub: `Nepal Open-Science · ${n.subtitle}`,
+      sub: `Nepal Open-Science · ${n.domain || n.subtitle || ''}`,
       tag: 'Nepal',
       url: n.liveUrl,
-      haystack: `${n.name} ${n.subtitle} ${n.description}`.toLowerCase()
+      haystack: `${n.name} ${n.domain || n.subtitle || ''} ${n.summary || n.description || ''} ${(n.tags || []).join(' ')}`.toLowerCase()
     });
   }
   for (const r of RADIOGENOMICS_REPOS) {
@@ -1676,7 +1676,7 @@ function initGlobalCommandPalette() {
     activeIdx = Math.min(activeIdx, Math.max(0, filtered.length - 1));
     if (metaEl) {
       metaEl.textContent = q
-        ? `${filtered.length} match(es) across 79 apps, clinical calculators & portals`
+        ? `${filtered.length} match(es) across 80 apps, clinical calculators & portals`
         : 'Showing featured apps — type any tool, tumor, or score name (e.g. IMPACT, DS-GPA, EVD, TLICS)';
     }
     resultsEl.textContent = '';

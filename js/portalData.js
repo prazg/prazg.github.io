@@ -828,6 +828,18 @@ export const RADIOGENOMICS_REPOS = Object.freeze([
 
 export const NEPAL_PORTALS = Object.freeze([
   {
+    id: 'nepal-open-observatory',
+    name: 'Nepal Open Observatory',
+    liveUrl: 'https://prazg.github.io/Nepal_Open_Observatory/',
+    repoUrl: 'https://github.com/prazg/Nepal_Open_Observatory',
+    domain: 'Agriculture, Monsoon, Biodiversity & Himalayan Commons',
+    accent: 'emerald',
+    iconId: 'nepal-observatory',
+    summary:
+      'Flagship zero-build offline-first Himalayan observatory (60 m–8,848.86 m) uniting 753-palika Bikram Sambat crop calendars, Kalimati market analytics, monsoon & Dahal–Hasegawa landslide watch, 695+ butterflies, 892 birds, vertical transect warming simulator, springsheds, pollinators & 7-language ethnobiology.',
+    tags: ['753-Palika BS Agriculture', 'Monsoon & Landslide Watch', '695+ Butterflies · 892 Birds']
+  },
+  {
     id: 'nepal-traya',
     name: 'Nepal TRAYA',
     liveUrl: 'https://prazg.github.io/Nepal_TRAYA/',
@@ -929,7 +941,8 @@ export const DOMAIN_ICONS = Object.freeze({
   'glacier-peak': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="3,19 10,6.5 14.5,13.5 17.5,9.5 21,19"/><polyline points="7.7,10.6 10,12 12.2,10.2"/></svg>`,
   'heritage-arch': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19.5H19"/><path d="M6.5 19.5V10.5L12 5.5L17.5 10.5V19.5"/><path d="M10 19.5V14C10 12.9 10.9 12 12 12C13.1 12 14 12.9 14 14V19.5"/><line x1="12" y1="3" x2="12" y2="5.5"/></svg>`,
   'glof-basin': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="3,14.5 8.5,6.5 13,12.5 17,8 21,14.5"/><path d="M3.5 17.5C6 16 8.5 19 11 17.5C13.5 16 16 19 18.5 17.5C19.5 16.9 20.3 17 21 17.5"/></svg>`,
-  'grant-radar': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/><line x1="8" y1="3" x2="8" y2="6.5"/><line x1="16" y1="3" x2="16" y2="6.5"/><path d="M8.5 14.5L10.8 16.8L15.6 12"/></svg>`
+  'grant-radar': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/><line x1="8" y1="3" x2="8" y2="6.5"/><line x1="16" y1="3" x2="16" y2="6.5"/><path d="M8.5 14.5L10.8 16.8L15.6 12"/></svg>`,
+  'nepal-observatory': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="2.5,19 9.5,6.5 14,13.5 17.5,9 21.5,19"/><path d="M7.4,10.5L9.5,12L11.6,10.2"/><circle cx="17.5" cy="5.5" r="2"/></svg>`
 });
 
 /**
@@ -961,7 +974,7 @@ export function buildMarkdownDirectory() {
     lines.push(`- **[${repo.name}](${repo.repoUrl})** (*${repo.domain}*): ${repo.summary}`);
   }
 
-  lines.push('', '## 3. Independent Nepal Open-Science, LMIC Research & Multi-Hazard Portals (6 Portals)', '');
+  lines.push('', '## 3. Independent Nepal Open-Science, LMIC Research & Multi-Hazard Portals (7 Portals)', '');
   for (const portal of NEPAL_PORTALS) {
     lines.push(
       `- **[${portal.name}](${portal.liveUrl})** ([GitHub Repo](${portal.repoUrl})): ${portal.summary}`
@@ -1014,5 +1027,5 @@ export function buildBibtexCitation() {
  * Generates an APA/Nature-style plain-text software reference.
  */
 export function buildPlainTextCitation() {
-  return `Ghimire, P. (2026). Central Open-Science & Clinical AI Observatory: 26 Live Open Neuro, Radiology, Genomics & Pathology AI Web Applications, Radiogenomics Frameworks & 6 Nepal Open-Science Portals [Open-source software]. The Francis Crick Institute & King's College London. https://prazg.github.io/`;
+  return `Ghimire, P. (2026). Central Open-Science & Clinical AI Observatory: 26 Live Open Neuro, Radiology, Genomics & Pathology AI Web Applications, Radiogenomics Frameworks & 7 Nepal Open-Science Portals [Open-source software]. The Francis Crick Institute & King's College London. https://prazg.github.io/`;
 }

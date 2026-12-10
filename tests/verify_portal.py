@@ -11,7 +11,7 @@ Checks:
   4. CSS syntax balance, theme blocks, .prazg-suite-bar, :focus-visible & reduced-motion rules
   5. JS delimiter/string/template balance & ES module export/import symbol contract
   6. Exact DOM ID contract between js/app.js getElementById(...) calls and index.html
-  7. Exact URL accuracy across all 26 neuro/radiology/genomics/pathology apps, 5 GBM repos, 6 Nepal portals & profile links
+  7. Exact URL accuracy across all 26 neuro/radiology/genomics/pathology apps, 5 GBM repos, 7 Nepal portals & profile links
   8. Mathematical WCAG 2.1 AA contrast verification (>= 4.5:1) across Dark & Light themes
 """
 
@@ -206,6 +206,11 @@ VERIFIED_RADIOGENOMICS_REPOS = [
 ]
 
 VERIFIED_NEPAL_PORTALS = [
+    (
+        "Nepal Open Observatory",
+        "https://prazg.github.io/Nepal_Open_Observatory/",
+        "https://github.com/prazg/Nepal_Open_Observatory",
+    ),
     (
         "Nepal TRAYA",
         "https://prazg.github.io/Nepal_TRAYA/",
@@ -865,7 +870,7 @@ def main() -> int:
     )
 
     # 5. Exact URL & Ecosystem Data Accuracy Check
-    print("\n5. Verifying Exact URLs Across 26 Neuro/Radiology/Genomics Apps, 5 GBM Repos, 6 Nepal Portals & Profile...")
+    print("\n5. Verifying Exact URLs Across 26 Neuro/Radiology/Genomics Apps, 5 GBM Repos, 7 Nepal Portals & Profile...")
     readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
     og_card_svg = (ROOT / "assets/og-card.svg").read_text(encoding="utf-8")
 
@@ -940,6 +945,9 @@ def main() -> int:
         "Portals (22)",
         "All Live Portals (22)",
         "22 live portals",
+        "All Live Portals (32)",
+        "Portals (32)",
+        "32 live portals",
         "16 Clinical AI",
     ]
     stale_hits = []
@@ -954,9 +962,9 @@ def main() -> int:
             if pat in content:
                 stale_hits.append(f"'{pat}' in {target_name}")
     record(
-        not stale_hits and '32</text>' in og_card_svg and 'All Live Portals (32)' in html_text,
-        "Zero stale 16-app or 22-portal counts across HTML, JS, README & Open Graph card (updated to 26 apps / 32 portals)",
-        f"Stale count references detected or missing 32-portal totals: {stale_hits}",
+        not stale_hits and '33</text>' in og_card_svg and 'All Live Portals (33)' in html_text,
+        "Zero stale 16-app, 22-portal, or 32-portal counts across HTML, JS, README & Open Graph card (updated to 26 apps / 33 portals)",
+        f"Stale count references detected or missing 33-portal totals: {stale_hits}",
     )
 
     missing_gbm = []
@@ -986,8 +994,8 @@ def main() -> int:
             if expected_name not in content or live_url not in content or repo_url not in content:
                 missing_nepal.append(f"{name} in {target_name}")
     record(
-        not missing_nepal,
-        "All 6 Independent Nepal Open-Science, LMIC Research & Multi-Hazard portals (Live + Repo URLs) verified across data, HTML & README",
+        len(VERIFIED_NEPAL_PORTALS) == 7 and not missing_nepal,
+        "All 7 Independent Nepal Open-Science, LMIC Research & Multi-Hazard portals (Live + Repo URLs) verified across data, HTML & README",
         f"Missing/mismatched Nepal portal entries: {missing_nepal}",
     )
 
