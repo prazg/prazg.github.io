@@ -12,7 +12,7 @@
 `prazg.github.io` is the zero-build, 100% self-contained, WCAG 2.1 AA accessible central observatory indexing Dr Prajwal Ghimire's open-source clinical research web applications, offline global-neurosurgery PWAs, brain/thoracic radiology & pathology foundation model portals, translational glioblastoma radiogenomics frameworks, and public-interest Nepal open-science & multi-hazard observatories.
 
 ### Ecosystem Highlights
-- **26 Live Clinical & AI Web Apps** across global neurosurgery, intraoperative neurophysiology (IONM), subspecialty surgical planning (oncology, skull-base, pediatrics, functional/epilepsy, neuro-ICU, spine, vascular, neuro-IR), neuropathology, neurogenomics, neuroimaging, thoracic radiology, and computational pathology (**33 live portals total** including 7 Nepal open-science portals)
+- **26 Live Clinical & AI Web Apps** across global neurosurgery, intraoperative neurophysiology (IONM), subspecialty surgical planning (oncology, skull-base, pediatrics, functional/epilepsy, neuro-ICU, spine, vascular, neuro-IR), neuropathology, neurogenomics, neuroimaging, thoracic radiology, and computational pathology (**34 live portals total** including 8 Nepal open-science portals)
 - **132 Curated Open Foundation Models** (*28 Brain Radiology · 33 Lung & Thoracic Radiology · 55 Clinical/Preclinical Histology · 16 Rodent/GEMM Animal Pathology*)
 - **101 Indexed Open Datasets & Benchmarks** (*44 Neuro via OpenNeuroAtlas · 18 Thoracic via Lung Radiology FM Portal · 39 Oncology WSI via Histology FM Portal*)
 - **Auto-Refreshed Research Publications Observatory:** Synchronized automatically on the **1st of every month** via GitHub Actions across **OpenAlex**, **arXiv**, **Europe PMC**, and **ORCID (`0000-0003-2884-956X`)**, cross-referenced with **Google Scholar** and **ResearchGate**
@@ -63,8 +63,9 @@
 
 ---
 
-## 3. Independent Nepal Open-Science, LMIC Research & Multi-Hazard Portals (7 Portals)
+## 3. Independent Nepal Open-Science, LMIC Research & Multi-Hazard Portals (8 Portals)
 
+- **[Nepal Living Heritage](https://prazg.github.io/Nepal_Living_Heritage/)** ([Repo](https://github.com/prazg/Nepal_Living_Heritage)): Flagship zero-build offline-first observatory of living cultural heritage inside Nepal (Dharohar Nepal) across all 7 provinces: 573 Hitis & Rajkulo hydraulics, UNESCO & 15 Tentative sites, 2,300-yr epigraphy, 14 scripts, 124 languages, Nepal Sambat & 18 festivals, 12 crafts, Baja sound lab, indigenous commons & repatriated deities in-situ.
 - **[Nepal Open Observatory](https://prazg.github.io/Nepal_Open_Observatory/)** ([Repo](https://github.com/prazg/Nepal_Open_Observatory)): Flagship zero-build offline-first Himalayan observatory (60 m–8,848.86 m) uniting 753-palika Bikram Sambat crop calendars, Kalimati market analytics, monsoon & Dahal–Hasegawa landslide watch, 695+ butterflies, 892 birds, vertical transect warming simulator, springsheds, pollinators & 7-language ethnobiology.
 - **[Nepal TRAYA](https://prazg.github.io/Nepal_TRAYA/)** ([Repo](https://github.com/prazg/Nepal_TRAYA)): Multi-Hazard Early Warning System for earthquakes, floods, and landslides across Nepal.
 - **[Nepal Quake Watch](https://prazg.github.io/Nepal_Quake_Watch/)** ([Repo](https://github.com/prazg/Nepal_Quake_Watch)): Live earthquake monitoring integrating USGS + NEMRC catalogues, ShakeMap intensity, and ward-level population/hospital exposure.

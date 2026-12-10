@@ -1566,7 +1566,7 @@ function initPortal() {
 
 /* ==========================================================================
    Global Cross-Suite Command Palette (Ctrl+K / Cmd+K)
-   Indexes all 26 Apps, 42 OpenNeuroScores Deep-Links, 7 Nepal Portals & 5 GBM Repos
+   Indexes all 26 Apps, 42 OpenNeuroScores Deep-Links, 8 Nepal Portals & 5 GBM Repos
    ========================================================================== */
 const CLINICAL_SCORE_SHORTCUTS = Object.freeze([
   ['gcs-p', 'GCS & GCS-Pupils (GCS-P)', 'Trauma & Neuro-ICU', 'glasgow coma pupils tbi'],
@@ -1676,7 +1676,7 @@ function initGlobalCommandPalette() {
     activeIdx = Math.min(activeIdx, Math.max(0, filtered.length - 1));
     if (metaEl) {
       metaEl.textContent = q
-        ? `${filtered.length} match(es) across 80 apps, clinical calculators & portals`
+        ? `${filtered.length} match(es) across 81 apps, clinical calculators & portals`
         : 'Showing featured apps — type any tool, tumor, or score name (e.g. IMPACT, DS-GPA, EVD, TLICS)';
     }
     resultsEl.textContent = '';
