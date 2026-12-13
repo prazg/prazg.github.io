@@ -12,7 +12,7 @@
 `prazg.github.io` is the zero-build, 100% self-contained, WCAG 2.1 AA accessible central observatory indexing Dr Prajwal Ghimire's open-source clinical research web applications, offline global-neurosurgery PWAs, brain/thoracic radiology & pathology foundation model portals, translational glioblastoma radiogenomics frameworks, and public-interest Nepal open-science & multi-hazard observatories.
 
 ### Ecosystem Highlights
-- **26 Live Clinical & AI Web Apps** across global neurosurgery, intraoperative neurophysiology (IONM), subspecialty surgical planning (oncology, skull-base, pediatrics, functional/epilepsy, neuro-ICU, spine, vascular, neuro-IR), neuropathology, neurogenomics, neuroimaging, thoracic radiology, and computational pathology (**34 live portals total** including 8 Nepal open-science portals)
+- **27 Live Clinical & AI Web Apps** across global neurosurgery, intraoperative neurophysiology (IONM), subspecialty surgical planning (oncology, skull-base, pediatrics, functional/epilepsy, neuro-ICU, spine, vascular, neuro-IR), neuropathology, neurogenomics, radiogenomics, neuroimaging, thoracic radiology, and computational pathology (**35 live portals total** including 8 Nepal open-science portals)
 - **132 Curated Open Foundation Models** (*28 Brain Radiology · 33 Lung & Thoracic Radiology · 55 Clinical/Preclinical Histology · 16 Rodent/GEMM Animal Pathology*)
 - **101 Indexed Open Datasets & Benchmarks** (*44 Neuro via OpenNeuroAtlas · 18 Thoracic via Lung Radiology FM Portal · 39 Oncology WSI via Histology FM Portal*)
 - **Auto-Refreshed Research Publications Observatory:** Synchronized automatically on the **1st of every month** via GitHub Actions across **OpenAlex**, **arXiv**, **Europe PMC**, and **ORCID (`0000-0003-2884-956X`)**, cross-referenced with **Google Scholar** and **ResearchGate**
@@ -20,7 +20,7 @@
 
 ---
 
-## 1. Live Open Neuro, Radiology, Genomics & Pathology AI Web Applications (26 Apps)
+## 1. Live Open Neuro, Radiology, Genomics & Pathology AI Web Applications (27 Apps)
 
 | # | Application | Category | Privacy / Runtime | Live App | Source |
 | :-: | :--- | :--- | :--- | :--- | :--- |
@@ -50,6 +50,7 @@
 | 24 | **Histology FM Portal** | Foundation Models | Static Slide Bench + Self-Hosted GPU Runner | [Launch](https://prazg.github.io/Histology_FM_Portal/) | [Repo](https://github.com/prazg/Histology_FM_Portal) |
 | 25 | **Animal Pathology FM Portal** | Foundation Models | Static Slide Bench + Local GPU Runner | [Launch](https://prazg.github.io/Animal_Pathology_FM_Portal/) | [Repo](https://github.com/prazg/Animal_Pathology_FM_Portal) |
 | 26 | **Remote DICOM Viewer** | Imaging & Clinical Response | Authenticated TOTP Reporting + Zero-Upload Local DICOM Sandbox | [Launch](https://prazg.github.io/Remote_Dicom_Viewer/) | [Repo](https://github.com/prazg/Remote_Dicom_Viewer) |
+| 27 | **GBM Radiogenomics Hub** | Neuropathology & Genomics | Zero-Backend Web Hub (3-Plane NIfTI · Zero PHI) | [Launch](https://prazg.github.io/gbm-radiogenomics-hub/) | [Repo](https://github.com/prazg/gbm-radiogenomics-hub) |
 
 ---
 

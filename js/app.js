@@ -6,7 +6,7 @@
  * - Seamless Dark / Light Theme Toggle (WCAG 2.1 AA high-contrast tokens)
  * - Stereotactic Neural-Mesh Canvas Observatory (honors prefers-reduced-motion)
  * - "Find the Right Tool" 6-Goal Clinical & Research Workflow Router
- * - Instant 26-App Suite Search ('/' to focus, 'Escape' to clear) + Category & Runtime Filters
+ * - Instant 27-App Suite Search ('/' to focus, 'Escape' to clear) + Category & Runtime Filters
  * - Radiogenomics & Glioblastoma Frameworks + Nepal Multi-Hazard Observatory Renderers
  * - 1-Click Markdown / BibTeX / Plain-Text Suite Exporter & Local File Downloader
  */
@@ -199,7 +199,7 @@ function updateWorkflowBanner() {
 }
 
 /* ==========================================================================
-   26-App Suite Explorer: Filtering, Search & Rendering
+   27-App Suite Explorer: Filtering, Search & Rendering
    ========================================================================== */
 function getCategoryCount(categoryId) {
   if (categoryId === 'all') return NEURO_AI_APPS.length;
@@ -1566,7 +1566,7 @@ function initPortal() {
 
 /* ==========================================================================
    Global Cross-Suite Command Palette (Ctrl+K / Cmd+K)
-   Indexes all 26 Apps, 42 OpenNeuroScores Deep-Links, 8 Nepal Portals & 5 GBM Repos
+   Indexes all 27 Apps, 42 OpenNeuroScores Deep-Links, 8 Nepal Portals & 5 GBM Repos
    ========================================================================== */
 const CLINICAL_SCORE_SHORTCUTS = Object.freeze([
   ['gcs-p', 'GCS & GCS-Pupils (GCS-P)', 'Trauma & Neuro-ICU', 'glasgow coma pupils tbi'],
@@ -1618,10 +1618,10 @@ function buildCommandIndex() {
   for (const a of NEURO_AI_APPS) {
     items.push({
       title: a.name,
-      sub: `${a.subtitle} · ${a.runtimeLabel}`,
+      sub: `${a.category || a.subtitle || ''} · ${a.privacyRuntime || a.runtimeLabel || ''}`,
       tag: 'App',
       url: a.liveUrl,
-      haystack: `${a.name} ${a.subtitle} ${a.description} ${(a.tags || []).join(' ')}`.toLowerCase()
+      haystack: `${a.name} ${a.category || a.subtitle || ''} ${a.privacyRuntime || ''} ${a.summary || a.description || ''} ${(a.capabilities || a.tags || []).join(' ')}`.toLowerCase()
     });
   }
   for (const [id, title, domain, kw] of CLINICAL_SCORE_SHORTCUTS) {
@@ -1645,10 +1645,10 @@ function buildCommandIndex() {
   for (const r of RADIOGENOMICS_REPOS) {
     items.push({
       title: r.name,
-      sub: `GBM Radiogenomics · ${r.subtitle}`,
+      sub: `GBM Radiogenomics · ${r.domain || r.subtitle || ''}`,
       tag: 'GBM Repo',
       url: r.repoUrl,
-      haystack: `${r.name} ${r.subtitle} ${r.description}`.toLowerCase()
+      haystack: `${r.name} ${r.domain || r.subtitle || ''} ${r.summary || r.description || ''} ${(r.tags || []).join(' ')}`.toLowerCase()
     });
   }
   return items;
@@ -1676,7 +1676,7 @@ function initGlobalCommandPalette() {
     activeIdx = Math.min(activeIdx, Math.max(0, filtered.length - 1));
     if (metaEl) {
       metaEl.textContent = q
-        ? `${filtered.length} match(es) across 81 apps, clinical calculators & portals`
+        ? `${filtered.length} match(es) across 82 apps, clinical calculators & portals`
         : 'Showing featured apps — type any tool, tumor, or score name (e.g. IMPACT, DS-GPA, EVD, TLICS)';
     }
     resultsEl.textContent = '';

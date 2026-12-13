@@ -57,7 +57,7 @@ export const RESEARCHER_PROFILE = Object.freeze({
 export const ECOSYSTEM_KPIS = Object.freeze([
   {
     id: 'kpi-live-apps',
-    value: '26',
+    value: '27',
     label: 'Live Clinical & AI Web Apps',
     detail: 'Global Neurosurgery, Neuropathology, Genomics & Radiology',
     accent: 'cyan'
@@ -86,7 +86,7 @@ export const ECOSYSTEM_KPIS = Object.freeze([
 ]);
 
 export const CATEGORY_FILTERS = Object.freeze([
-  { id: 'all', label: 'All 26 Apps' },
+  { id: 'all', label: 'All 27 Apps' },
   { id: 'neurosurgery-anatomy', label: 'Neurosurgery & 3D Anatomy' },
   { id: 'neuropathology-genomics', label: 'Neuropathology & Genomics' },
   { id: 'imaging-response', label: 'Imaging & Clinical Response' },
@@ -110,9 +110,9 @@ export const WORKFLOW_GOALS = Object.freeze([
     domainLabel: 'Volumetrics & Radiological Response',
     accent: 'cyan',
     iconId: 'mri-calipers',
-    recommendedIds: ['neuroscope-rano', 'remote-dicom-viewer', 'open-neuroonc', 'open-neuroir-stroke'],
+    recommendedIds: ['neuroscope-rano', 'gbm-radiogenomics-hub', 'remote-dicom-viewer', 'open-neuroonc', 'open-neuroir-stroke'],
     workflowTip:
-      'Open NIfTI-1 segmentations directly in NeuroScope-RANO (100% browser-local, zero upload) for BraTS sub-compartment volumetrics, automated 2D RANO calipers, RANO-Resect (Karschnia 2023) EOR grading, longitudinal RANO 2.0 tracking, and Dice/HD95/ASSD QA; plan delayed-contrast TRAMs, SRS V12Gy & 5-ALA margins in OpenNeuroOnc; triage acute LVO ASPECTS/NWU & EVT catheters in OpenNeuroIR-Stroke; or inspect raw .dcm series in Remote DICOM Viewer.'
+      'Open NIfTI-1 segmentations directly in NeuroScope-RANO (100% browser-local, zero upload) for BraTS sub-compartment volumetrics, automated 2D RANO calipers, RANO-Resect (Karschnia 2023) EOR grading, longitudinal RANO 2.0 tracking, and Dice/HD95/ASSD QA; explore multiparametric 3-plane NIfTI habitats, 60/46 Gy RT isodose contours & Ivy-GAP spatial dosiomics in GBM Radiogenomics Hub; plan delayed-contrast TRAMs, SRS V12Gy & 5-ALA margins in OpenNeuroOnc; triage acute LVO ASPECTS/NWU & EVT catheters in OpenNeuroIR-Stroke; or inspect raw .dcm series in Remote DICOM Viewer.'
   },
   {
     id: 'goal-foundation-models',
@@ -160,9 +160,9 @@ export const WORKFLOW_GOALS = Object.freeze([
     domainLabel: 'Cohorts, Gap Heatmaps & BibTeX Registries',
     accent: 'amber',
     iconId: 'atlas-grid',
-    recommendedIds: ['openneuroatlas', 'lung-radiology-fm-portal'],
+    recommendedIds: ['openneuroatlas', 'gbm-radiogenomics-hub', 'lung-radiology-fm-portal'],
     workflowTip:
-      'Explore OpenNeuroAtlas across 44 verified open-access neurosurgery, neuroimaging, and neuro-oncology datasets and MICCAI challenges with Modality × Pathology gap heatmaps, alongside the Lung Radiology FM Portal explorer indexing 18 thoracic cancer datasets (NLST, LIDC-IDRI, CT-RATE, LUNA25) and 8 clinical benchmark leaderboards.'
+      'Explore OpenNeuroAtlas across 44 verified open-access neurosurgery, neuroimaging, and neuro-oncology datasets and MICCAI challenges with Modality × Pathology gap heatmaps; harmonize 7 multi-omic GBM cohorts (UPenn-GBM, TCGA-GBM, CPTAC-GBM, Ivy-GAP, UCSF-PDGM, BraTS-Molecular, GLASS) and audit leakage-free molecular prediction leaderboards in GBM Radiogenomics Hub; alongside the Lung Radiology FM Portal explorer indexing 18 thoracic cancer datasets (NLST, LIDC-IDRI, CT-RATE, LUNA25) and 8 clinical benchmark leaderboards.'
   },
   {
     id: 'goal-cns5-audit',
@@ -172,6 +172,7 @@ export const WORKFLOW_GOALS = Object.freeze([
     accent: 'cyan',
     iconId: 'audit-shield',
     recommendedIds: [
+      'gbm-radiogenomics-hub',
       'slide-to-variant',
       'neuro-vus-explorer',
       'neuropath-signout-sim',
@@ -766,6 +767,28 @@ export const NEURO_AI_APPS = Object.freeze([
       'MPR Reslicing & W/L Presets',
       'TOTP Secure Reporting'
     ]
+  },
+  {
+    id: 'gbm-radiogenomics-hub',
+    order: 27,
+    name: 'GBM Radiogenomics Hub',
+    liveUrl: 'https://prazg.github.io/gbm-radiogenomics-hub/',
+    repoUrl: 'https://github.com/prazg/gbm-radiogenomics-hub',
+    category: 'Neuropathology & Genomics',
+    categoryId: 'neuropathology-genomics',
+    runtimeGroup: 'browser-local',
+    privacyRuntime: 'Zero-Backend Web Hub (3-Plane NIfTI · Zero PHI)',
+    accent: 'cyan',
+    iconId: 'radiogenomics-dna',
+    summary:
+      'Unified WHO CNS5 glioblastoma radiogenomics workstation uniting a zero-upload 3-plane NIfTI-1 MRI & tumor-habitat viewer (60/46 Gy RT isodose & stereotactic biopsy overlays), 6-stage clinical care pathway, 7-cohort TCIA/GDC harmonizer, leakage-audited benchmark leaderboard, Ivy-GAP spatial transcriptomics/BED10 dosiomics, SHAP sensitivity sandbox, and weekly auto-synced observatory.',
+    capabilities: [
+      '3-Plane NIfTI-1 & RT Isodose',
+      '6-Stage GBM Clinical Pathway',
+      '7-Cohort TCIA / GDC Harmonizer',
+      'Leakage-Audited Leaderboard',
+      'Spatial Dosiomics & SHAP Sandbox'
+    ]
   }
 ]);
 
@@ -971,7 +994,7 @@ export function buildMarkdownDirectory() {
     `> **Affiliations:** ${RESEARCHER_PROFILE.affiliationsSummary}`,
     `> **Academic Profiles:** [Google Scholar](${RESEARCHER_PROFILE.links.googleScholar}) | [ResearchGate](${RESEARCHER_PROFILE.links.researchGate}) | [arXiv](${RESEARCHER_PROFILE.links.arxiv}) | [ORCID](${RESEARCHER_PROFILE.links.orcid}) | [KCL Pure](${RESEARCHER_PROFILE.links.kclPure}) | [GitHub](${RESEARCHER_PROFILE.links.github})`,
     '',
-    '## 1. Live Open Neuro, Radiology, Genomics & Pathology AI Web Applications (26 Apps)',
+    '## 1. Live Open Neuro, Radiology, Genomics & Pathology AI Web Applications (27 Apps)',
     ''
   ];
 
@@ -1040,5 +1063,5 @@ export function buildBibtexCitation() {
  * Generates an APA/Nature-style plain-text software reference.
  */
 export function buildPlainTextCitation() {
-  return `Ghimire, P. (2026). Central Open-Science & Clinical AI Observatory: 26 Live Open Neuro, Radiology, Genomics & Pathology AI Web Applications, Radiogenomics Frameworks & 8 Nepal Open-Science Portals [Open-source software]. The Francis Crick Institute & King's College London. https://prazg.github.io/`;
+  return `Ghimire, P. (2026). Central Open-Science & Clinical AI Observatory: 27 Live Open Neuro, Radiology, Genomics & Pathology AI Web Applications, Radiogenomics Frameworks & 8 Nepal Open-Science Portals [Open-source software]. The Francis Crick Institute & King's College London. https://prazg.github.io/`;
 }

@@ -11,7 +11,7 @@ Checks:
   4. CSS syntax balance, theme blocks, .prazg-suite-bar, :focus-visible & reduced-motion rules
   5. JS delimiter/string/template balance & ES module export/import symbol contract
   6. Exact DOM ID contract between js/app.js getElementById(...) calls and index.html
-  7. Exact URL accuracy across all 26 neuro/radiology/genomics/pathology apps, 5 GBM repos, 8 Nepal portals & profile links
+  7. Exact URL accuracy across all 27 neuro/radiology/genomics/pathology apps, 5 GBM repos, 8 Nepal portals & profile links
   8. Mathematical WCAG 2.1 AA contrast verification (>= 4.5:1) across Dark & Light themes
 """
 
@@ -191,6 +191,11 @@ VERIFIED_NEURO_APPS = [
         "Remote DICOM Viewer",
         "https://prazg.github.io/Remote_Dicom_Viewer/",
         "https://github.com/prazg/Remote_Dicom_Viewer",
+    ),
+    (
+        "GBM Radiogenomics Hub",
+        "https://prazg.github.io/gbm-radiogenomics-hub/",
+        "https://github.com/prazg/gbm-radiogenomics-hub",
     ),
 ]
 
@@ -875,7 +880,7 @@ def main() -> int:
     )
 
     # 5. Exact URL & Ecosystem Data Accuracy Check
-    print("\n5. Verifying Exact URLs Across 26 Neuro/Radiology/Genomics Apps, 5 GBM Repos, 8 Nepal Portals & Profile...")
+    print("\n5. Verifying Exact URLs Across 27 Neuro/Radiology/Genomics Apps, 5 GBM Repos, 8 Nepal Portals & Profile...")
     readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
     og_card_svg = (ROOT / "assets/og-card.svg").read_text(encoding="utf-8")
 
@@ -932,9 +937,9 @@ def main() -> int:
             if name not in content or live_url not in content or repo_url not in content:
                 missing_neuro.append(f"{name} in {target_name}")
     record(
-        len(VERIFIED_NEURO_APPS) == 26 and not missing_neuro,
-        "All 26 Neuro, Radiology, Genomics & Pathology AI Web Apps (Live + Repo URLs) verified across data, HTML & README",
-        f"Missing/mismatched Neuro/Radiology/Genomics/Pathology app entries ({len(VERIFIED_NEURO_APPS)} expected 26): {missing_neuro}",
+        len(VERIFIED_NEURO_APPS) == 27 and not missing_neuro,
+        "All 27 Neuro, Radiology, Genomics & Pathology AI Web Apps (Live + Repo URLs) verified across data, HTML & README",
+        f"Missing/mismatched Neuro/Radiology/Genomics/Pathology app entries ({len(VERIFIED_NEURO_APPS)} expected 27): {missing_neuro}",
     )
 
     stale_patterns = [
@@ -947,6 +952,15 @@ def main() -> int:
         "16 Live",
         "(16 Apps)",
         "AI (16)",
+        "26-App",
+        "All 26 Apps",
+        "Show All 26",
+        "all 26 ",
+        "the 26 ",
+        "26 live",
+        "26 Live",
+        "(26 Apps)",
+        "AI (26)",
         "Portals (22)",
         "All Live Portals (22)",
         "22 live portals",
@@ -956,7 +970,11 @@ def main() -> int:
         "All Live Portals (33)",
         "Portals (33)",
         "33 live portals",
+        "All Live Portals (34)",
+        "Portals (34)",
+        "34 live portals",
         "16 Clinical AI",
+        "26 Clinical AI",
     ]
     stale_hits = []
     for target_name, content in [
@@ -970,9 +988,9 @@ def main() -> int:
             if pat in content:
                 stale_hits.append(f"'{pat}' in {target_name}")
     record(
-        not stale_hits and '34</text>' in og_card_svg and 'All Live Portals (34)' in html_text,
-        "Zero stale 16-app, 22-portal, 32-portal, or 33-portal counts across HTML, JS, README & Open Graph card (updated to 26 apps / 34 portals)",
-        f"Stale count references detected or missing 34-portal totals: {stale_hits}",
+        not stale_hits and '35</text>' in og_card_svg and 'All Live Portals (35)' in html_text,
+        "Zero stale 16-app, 26-app, 22-portal, 32-portal, 33-portal, or 34-portal counts across HTML, JS, README & Open Graph card (updated to 27 apps / 35 portals)",
+        f"Stale count references detected or missing 35-portal totals: {stale_hits}",
     )
 
     missing_gbm = []
