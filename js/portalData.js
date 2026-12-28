@@ -64,16 +64,16 @@ export const ECOSYSTEM_KPIS = Object.freeze([
   },
   {
     id: 'kpi-foundation-models',
-    value: '132',
+    value: '138',
     label: 'Curated Open Foundation Models',
-    detail: '28 Brain · 33 Lung · 55 Histology · 16 Animal Pathology',
+    detail: '28 Brain · 33 Lung · 64 Histology · 13 Animal Pathology',
     accent: 'rose'
   },
   {
     id: 'kpi-datasets',
-    value: '101',
+    value: '87',
     label: 'Indexed Open Datasets & Benchmarks',
-    detail: '44 Neuro · 18 Thoracic · 39 Histology Oncology',
+    detail: '30 Neuro · 18 Thoracic · 39 Histology Oncology',
     accent: 'emerald'
   },
   {
@@ -118,7 +118,7 @@ export const WORKFLOW_GOALS = Object.freeze([
     id: 'goal-foundation-models',
     step: '02',
     title: 'Run Open-Weight Brain, Lung & Pathology Foundation Models',
-    domainLabel: '132 Open-Weight Radiology & Pathology FMs',
+    domainLabel: '138 Open-Weight Radiology & Pathology FMs',
     accent: 'rose',
     iconId: 'fm-stack',
     recommendedIds: [
@@ -128,7 +128,7 @@ export const WORKFLOW_GOALS = Object.freeze([
       'animal-pathology-fm-portal'
     ],
     workflowTip:
-      'Benchmark architectures, verified DOIs, and VRAM requirements across 28 Brain MRI/CT/PET/4D fMRI models, 33 Lung & Thoracic CT/CXR models, 55 clinical & preclinical histology encoders/VLMs, and 16 rodent/GEMM toxicologic pathology models, then pair the static frontend with the self-hosted local GPU runner so imaging and WSI slides remain on-premise.'
+      'Benchmark architectures, verified DOIs, and VRAM requirements across 28 Brain MRI/CT/PET/4D fMRI models, 33 Lung & Thoracic CT/CXR models, 64 clinical & preclinical histology encoders/VLMs, and 13 rodent/GEMM toxicologic pathology models, then pair the static frontend with the self-hosted local GPU runner so imaging and WSI slides remain on-premise.'
   },
   {
     id: 'goal-surgical-corridors',
@@ -162,7 +162,7 @@ export const WORKFLOW_GOALS = Object.freeze([
     iconId: 'atlas-grid',
     recommendedIds: ['openneuroatlas', 'gbm-radiogenomics-hub', 'lung-radiology-fm-portal'],
     workflowTip:
-      'Explore OpenNeuroAtlas across 44 verified open-access neurosurgery, neuroimaging, and neuro-oncology datasets and MICCAI challenges with Modality × Pathology gap heatmaps; harmonize 7 multi-omic GBM cohorts (UPenn-GBM, TCGA-GBM, CPTAC-GBM, Ivy-GAP, UCSF-PDGM, BraTS-Molecular, GLASS) and audit leakage-free molecular prediction leaderboards in GBM Radiogenomics Hub; alongside the Lung Radiology FM Portal explorer indexing 18 thoracic cancer datasets (NLST, LIDC-IDRI, CT-RATE, LUNA25) and 8 clinical benchmark leaderboards.'
+      'Explore OpenNeuroAtlas across 22 datasets and 8 benchmarks in neurosurgery, neuroimaging, and neuro-oncology with Modality × Pathology gap heatmaps; harmonize 7 multi-omic GBM cohorts (UPenn-GBM, TCGA-GBM, CPTAC-GBM, Ivy-GAP, UCSF-PDGM, BraTS-Molecular, GLASS) and audit leakage-free molecular prediction leaderboards in GBM Radiogenomics Hub; alongside the Lung Radiology FM Portal explorer indexing 18 thoracic cancer datasets (NLST, LIDC-IDRI, CT-RATE, LUNA25) and 8 clinical benchmark leaderboards.'
   },
   {
     id: 'goal-cns5-audit',
@@ -561,9 +561,9 @@ export const NEURO_AI_APPS = Object.freeze([
     accent: 'amber',
     iconId: 'atlas-grid',
     summary:
-      'Living observatory cataloging 44 verified open-access datasets, foundation models, clinical toolkits, and MICCAI challenges across neurosurgery, neuroimaging, and neuro-oncology, with interactive Modality x Pathology gap heatmaps, comparator, and BibTeX/PR builder.',
+      'Living observatory cataloging 44 verified open-access resources (22 datasets, 14 models and toolkits, 8 benchmarks) across neurosurgery, neuroimaging, and neuro-oncology, with interactive Modality x Pathology gap heatmaps, comparator, and BibTeX/PR builder.',
     capabilities: [
-      '44 Open Datasets',
+      '22 Datasets & 8 Benchmarks',
       'MICCAI Benchmarks',
       'Modality × Pathology Heatmap',
       'Cohort Comparator',
@@ -627,10 +627,10 @@ export const NEURO_AI_APPS = Object.freeze([
     accent: 'emerald',
     iconId: 'cranial-mesh',
     summary:
-      'Interactive browser-based 3D craniospinal anatomy & neuro-oncological pathology teaching atlas featuring 29 GLB specimens (2,031 meshes), 76 step-by-step surgical approaches/syndromes/dissections, 12 MNI layers, and 102 Rhoton stereo plates.',
+      'Interactive browser-based 3D craniospinal anatomy & neuro-oncological pathology teaching atlas featuring 29 GLB specimens, 2,688 named meshes, 87 step-by-step surgical approaches/syndromes/dissections, 12 MNI layers, and 102 Rhoton stereo plates.',
     capabilities: [
-      '29 GLB Specimens (2,031 Meshes)',
-      '76 Surgical Approaches',
+      '29 GLB Specimens, 2,688 Meshes',
+      '87 Step-by-Step Walkthroughs',
       '12 MNI Layers',
       '102 Rhoton Stereo Plates',
       'WebGL2 Desktop & Mobile'
@@ -715,9 +715,9 @@ export const NEURO_AI_APPS = Object.freeze([
     accent: 'rose',
     iconId: 'histology-wsi',
     summary:
-      'Graphical frontend and self-hosted GPU runner for 55 open-weight clinical and preclinical histology foundation models plus 39 oncology datasets — covering patch/slide encoders, zero-shot VLMs, virtual multiplex, spatial transcriptomics, and side-by-side encoder comparison.',
+      'Graphical frontend and self-hosted GPU runner for 64 open-weight clinical and preclinical histology foundation models plus 39 oncology datasets — covering patch/slide encoders, zero-shot VLMs, virtual multiplex, spatial transcriptomics, and side-by-side encoder comparison.',
     capabilities: [
-      '55 Histology Foundation Models',
+      '64 Histology Foundation Models',
       '39 Oncology Datasets',
       'Patch / Slide Encoders & VLMs',
       'Spatial Transcriptomics',
@@ -737,9 +737,9 @@ export const NEURO_AI_APPS = Object.freeze([
     accent: 'rose',
     iconId: 'preclinical-scope',
     summary:
-      'Interactive portal and local runner for 16 preclinical, rodent (mouse/rat), GEMM oncology, and toxicologic pathology foundation models with VRAM hardware profiling, Brightfield/Darkfield viewers, and comparator.',
+      'Interactive portal and local runner for 13 open-weight preclinical, rodent (mouse/rat), GEMM oncology, and toxicologic pathology foundation models, alongside 3 proprietary references, with VRAM hardware profiling, Brightfield/Darkfield viewers, and comparator.',
     capabilities: [
-      '16 Preclinical & GEMM FMs',
+      '13 Open Preclinical & GEMM FMs',
       'Rodent & Toxicologic Pathology',
       'VRAM Hardware Profiling',
       'Brightfield / Darkfield Viewers',

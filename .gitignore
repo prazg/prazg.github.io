@@ -22,3 +22,6 @@ node_modules/
 *.log
 tmp/
 dist/
+
+# Elevation tiles downloaded by scripts/build_stage.py
+.cache/

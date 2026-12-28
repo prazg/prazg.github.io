@@ -37,6 +37,9 @@ jobs:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python scripts/refresh_publications.py
 
+      - name: Update the publications listed in the static HTML
+        run: node scripts/render_static.mjs
+
       - name: Run Portal Verification Gate (Python 3.12)
         run: python tests/verify_portal.py
 
@@ -45,7 +48,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/publications.json js/publicationsData.js
+          git add data/publications.json js/publicationsData.js index.html
           if ! git diff --cached --quiet; then
             git commit -m "chore(publications): automated monthly refresh ($(date -u +'%Y-%m-%d'))"
             git push origin HEAD:main
