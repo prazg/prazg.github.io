@@ -1065,6 +1065,15 @@ def main() -> int:
         f"Presentation gaps: text={presentation_gaps} previews={preview_gaps} static={static_gaps} counts={len(app_ids)}/{len(nepal_ids)}",
     )
 
+    figure = presentation_js.split("export const MODEL_FIGURE", 1)[1]
+    totals = [sum(map(int, re.findall(r"count: (\d+)", part))) for part in figure.split("datasets: [", 1)]
+    kpis = [int(v) for v in re.findall(r"value: '(\d+)',", portal_data_js)[1:3]]
+    record(
+        totals == kpis and all(f"**{n} " in readme_text for n in totals),
+        f"Model and dataset totals agree across the figure, portalData.js & README ({totals[0]} models, {totals[1]} datasets)",
+        f"Model or dataset totals disagree: figure={totals} portalData={kpis}",
+    )
+
     coffee = "https://buymeacoffee.com/PrajwalGhimire"
     funding = (ROOT / ".github/FUNDING.yml").read_text(encoding="utf-8")
     record(

@@ -83,11 +83,11 @@ export const MODEL_FIGURE = Object.freeze({
   models: [
     { label: 'Brain scans', count: 28, app: 'brain-radiology-fm-portal' },
     { label: 'Lung scans', count: 33, app: 'lung-radiology-fm-portal' },
-    { label: 'Tissue slides', count: 55, app: 'histology-fm-portal' },
-    { label: 'Animal pathology', count: 16, app: 'animal-pathology-fm-portal' }
+    { label: 'Tissue slides', count: 64, app: 'histology-fm-portal' },
+    { label: 'Animal pathology', count: 13, app: 'animal-pathology-fm-portal' }
   ],
   datasets: [
-    { label: 'Neuro', count: 44, app: 'openneuroatlas' },
+    { label: 'Neuro', count: 30, app: 'openneuroatlas' },
     { label: 'Thoracic', count: 18, app: 'lung-radiology-fm-portal' },
     { label: 'Cancer histology', count: 39, app: 'histology-fm-portal' }
   ]
