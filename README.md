@@ -1,5 +1,9 @@
 # Central Open-Science & Clinical AI Observatory (`prazg.github.io`)
 
+[![A brain drawn in contour lines under blue light, with a tumour glowing pink in the right frontal lobe](assets/og-card.png)](https://prazg.github.io/)
+
+[**Open the site**](https://prazg.github.io/) | [**Buy me a coffee**](https://buymeacoffee.com/PrajwalGhimire) | [**Report a problem**](https://github.com/prazg/prazg.github.io/issues/new)
+
 **Live Observatory:** [https://prazg.github.io/](https://prazg.github.io/)  
 **Author:** **Dr Prajwal Ghimire** (`@prazg`) — *Neurosurgeon-Scientist · Cancer AI & Radiogenomics Researcher*  
 **Affiliations:** Postdoctoral Researcher @ The Francis Crick Institute · PhD in AI / Cancer Imaging / Radiogenomics @ King's College London (KCL-BMEIS) · Neurosurgery @ King's College Hospital, London · Scientist @ NAAMII Nepal  
@@ -16,7 +20,14 @@
 - **132 Curated Open Foundation Models** (*28 Brain Radiology · 33 Lung & Thoracic Radiology · 55 Clinical/Preclinical Histology · 16 Rodent/GEMM Animal Pathology*)
 - **101 Indexed Open Datasets & Benchmarks** (*44 Neuro via OpenNeuroAtlas · 18 Thoracic via Lung Radiology FM Portal · 39 Oncology WSI via Histology FM Portal*)
 - **Auto-Refreshed Research Publications Observatory:** Synchronized automatically on the **1st of every month** via GitHub Actions across **OpenAlex**, **arXiv**, **Europe PMC**, and **ORCID (`0000-0003-2884-956X`)**, cross-referenced with **Google Scholar** and **ResearchGate**
-- **100% Self-Contained Architecture:** Zero external CDN `<script>`/`<link>`/font/image dependencies, zero analytics trackers, seamless Dark & Light themes, keyboard-accessible search (`/` & `Escape`), interactive 6-workflow decision router, and 1-click Markdown/BibTeX directory export
+- **Self-contained:** no external scripts, fonts, images or trackers. Works by keyboard and by touch, and lists every portal even without JavaScript
+
+### How the page works
+- **Two lights.** The light switch copies the operating microscope. Under *blue light* a glioblastoma fluoresces pink, as it does with 5-ALA. Under *white light* the same tumour is still there and is much harder to see
+- **A map you can turn.** Tools sit on a brain built from the MNI-152 template, near the anatomy they are about. One switch turns the same 25,180 points into the relief of Nepal, with the eight Nepal portals in place. Positions are illustrative
+- **A worklist and a viewer.** Pick a task, search by score or method, and preview each tool before opening it. Link straight to one with `https://prazg.github.io/#app-neuroscope-rano`
+- **One square per publication.** Choose a year or a square to filter the list, then download it as BibTeX
+- **Search everything.** `Ctrl K` or `Cmd K` covers 35 portals, 42 clinical scores and the research code. `/` jumps to the nearest search box
 
 ---
 
@@ -94,46 +105,61 @@
 
 ---
 
-## 5. Repository Structure, Monthly Publications Sync & Verification Gate
+## 5. Repository
 
 ```text
-prazg.github.io/
-├── index.html                           # Semantic WCAG 2.1 AA Observatory Masthead, Suite & Publications Explorer
-├── css/
-│   └── styles.css                       # Editorial Dark/Light design system (zero external fonts/CDNs)
-├── data/
-│   └── publications.json                # Auto-refreshed deduplicated bibliography & bibliometrics
-├── js/
-│   ├── portalData.js                    # Canonical verified apps, repos, workflows & Markdown/BibTeX builders
-│   ├── publicationsData.js              # Auto-generated ES module mirror of data/publications.json
-│   └── app.js                           # Stereotactic canvas, workflow router, suite & publications explorers
-├── scripts/
-│   └── refresh_publications.py          # Zero-dependency monthly harvester (OpenAlex, arXiv, Europe PMC, ORCID)
-├── tests/
-│   └── verify_portal.py                 # Python 3.12 stdlib verification gate (HTML/CSS/JS/URLs/DOM/WCAG)
-├── .github/workflows/
-│   ├── pages.yml                        # CI verification gate + GitHub Pages deployment on push
-│   └── refresh-publications.yml         # Monthly cron (1st of month, 04:00 UTC) refresh, verify, commit & deploy
-├── .nojekyll
-├── .gitignore
-├── LICENSE                              # MIT License (2026)
-└── README.md
+index.html                      The page. Lists between "static:" markers are written by scripts/render_static.mjs
+css/styles.css                  Blue-light and white-light themes, layout
+js/portalData.js                Facts: names, URLs, categories, technical summaries, citation builders
+js/presentation.js              Wording and placement: plain descriptions, positions on the model, support links
+js/render.js                    Markup shared by the page and by the static render script
+js/app.js                       Tools, publications, search, citation and theme behaviour
+js/stage.js                     The 3D brain and relief (WebGL2, no libraries)
+js/theme.js                     Applies a saved light choice before first paint
+js/publicationsData.js          Generated copy of data/publications.json
+data/                           publications.json (monthly refresh), skyline.json (Himalayan skyline)
+assets/                         Stage data, portal previews, fonts, share card
+scripts/refresh_publications.py Monthly harvest from OpenAlex, arXiv, Europe PMC and ORCID
+scripts/render_static.mjs       Rewrites the static lists in index.html
+scripts/capture_previews.py     Re-takes the portal preview images
+scripts/build_stage.py          Rebuilds the brain and relief data
+tests/verify_portal.py          Checks run before every deploy (Python standard library only)
+package.json                    Tells Node the scripts are ES modules. No dependencies
+.github/FUNDING.yml             Sponsor button on GitHub
 ```
 
-### Local Preview, Refresh & Verification
+### Add or change a portal
 
-No build step or package manager is required:
+1. Edit its facts in `js/portalData.js` and its plain description in `js/presentation.js`.
+2. Run `node scripts/render_static.mjs`.
+3. Run `python scripts/capture_previews.py <name>` for a new preview image.
+4. Run `python tests/verify_portal.py`.
+
+### Work on it locally
 
 ```bash
-# 1. Refresh publications manually from OpenAlex, arXiv, Europe PMC & ORCID
-python scripts/refresh_publications.py
-
-# 2. Run the full verification gate (Python 3.12 stdlib only)
-python tests/verify_portal.py
-
-# 3. Serve locally over HTTP for ES modules
-python -m http.server 8000
+python -m http.server 8000        # then open http://localhost:8000
+python tests/verify_portal.py     # the checks that guard every deploy
 ```
+
+There is no build step. A push to `main` runs the checks and deploys to GitHub Pages.
+
+### Data and credits
+
+| Part | Source |
+| :--- | :--- |
+| Brain | ICBM 152 (2009a) template, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University, as shipped with [nilearn](https://nilearn.github.io/) |
+| Relief and skyline | [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/) (SRTM and other sources) |
+| Border of Nepal | © OpenStreetMap contributors, ODbL, from [Nepal Cryosphere Inventory](https://github.com/prazg/Nepal_Cryosphere_Inventory) |
+| Typeface | [Anek](https://github.com/EkType/Anek) by Ek Type, SIL Open Font License (`assets/fonts/OFL.txt`) |
+
+The brain, the tumour and the tool positions are an illustration. They are not patient data and not for navigation.
+
+---
+
+## Support
+
+These portals are free, with no adverts and no tracking. If one has helped you, you can [buy me a coffee](https://buymeacoffee.com/PrajwalGhimire), star a repository, report a problem or cite the work.
 
 ---
 

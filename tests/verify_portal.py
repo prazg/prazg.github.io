@@ -8,11 +8,12 @@ Checks:
   1. Required file manifest, LICENSE (MIT 2026), .nojekyll, .github/workflows/pages.yml
   2. HTML5 structural balance, landmarks, internal #hash targets & rel="noopener"
   3. Zero external CDN <script>/<link>/<img>/fonts/imports across HTML, CSS, and JS
-  4. CSS syntax balance, theme blocks, .prazg-suite-bar, :focus-visible & reduced-motion rules
+  4. CSS syntax balance, both theme blocks, .prazg-suite-bar, :focus-visible & reduced-motion rules
   5. JS delimiter/string/template balance & ES module export/import symbol contract
   6. Exact DOM ID contract between js/app.js getElementById(...) calls and index.html
   7. Exact URL accuracy across all 27 neuro/radiology/genomics/pathology apps, 5 GBM repos, 8 Nepal portals & profile links
-  8. Mathematical WCAG 2.1 AA contrast verification (>= 4.5:1) across Dark & Light themes
+  8. Mathematical WCAG 2.1 AA contrast verification (>= 4.5:1) across blue-light & white-light themes
+  9. Presentation data, preview images, static HTML rows & the Buy Me a Coffee link
 """
 
 from __future__ import annotations
@@ -558,13 +559,29 @@ def main() -> int:
     required_non_empty = [
         "index.html",
         "css/styles.css",
-        "assets/og-card.svg",
+        "assets/og-card.png",
+        "assets/favicon.svg",
+        "assets/stage.bin",
+        "assets/stage-poster.webp",
+        "assets/fonts/anek-latin.woff2",
+        "assets/fonts/anek-latin-ext.woff2",
+        "assets/fonts/anek-devanagari-subset.woff2",
+        "assets/fonts/OFL.txt",
+        "data/skyline.json",
+        "js/theme.js",
+        "js/presentation.js",
+        "js/render.js",
+        "js/stage.js",
         "js/portalData.js",
         "js/publicationsData.js",
         "js/app.js",
         "data/publications.json",
         "scripts/refresh_publications.py",
+        "scripts/render_static.mjs",
+        "scripts/build_stage.py",
+        "scripts/capture_previews.py",
         "tests/verify_portal.py",
+        ".github/FUNDING.yml",
         ".github/workflows/pages.yml",
         ".github/workflows/refresh-publications.yml",
         ".gitignore",
@@ -680,10 +697,10 @@ def main() -> int:
 
     record(
         '<link rel="canonical" href="https://prazg.github.io/"' in html_text
-        and 'property="og:image" content="https://prazg.github.io/assets/og-card.svg"' in html_text
+        and 'property="og:image" content="https://prazg.github.io/assets/og-card.png"' in html_text
         and 'name="twitter:card" content="summary_large_image"' in html_text
         and ld_json_valid,
-        "Canonical URL, local SVG Open Graph / Twitter card & valid Schema.org JSON-LD verified",
+        "Canonical URL, local PNG Open Graph / Twitter card & valid Schema.org JSON-LD verified",
         "Missing or invalid canonical link, og:image, twitter:card, or Schema.org JSON-LD in index.html",
     )
 
@@ -773,15 +790,20 @@ def main() -> int:
     light_vars = extract_css_variables(css_no_comments, '[data-theme="light"]')
 
     record(
-        dark_vars.get("--bg-primary", "").lower() == "#070d18"
-        and dark_vars.get("--accent-cyan", "").lower() == "#38bdf8"
-        and dark_vars.get("--accent-emerald", "").lower() == "#10b981"
-        and dark_vars.get("--accent-amber", "").lower() == "#f59e0b",
-        "Dark theme palette matches exact obsidian-navy (#070d18), cyan (#38bdf8), emerald (#10b981), amber (#f59e0b)",
-        f"Dark theme core palette mismatch: {dark_vars}",
+        dark_vars.get("--bg-primary", "").lower() == "#120c40"
+        and dark_vars.get("--stage-glow", "").lower() == "#ff4f78"
+        and light_vars.get("--bg-primary", "").lower() == "#f3f5fb",
+        "Blue-light (#120c40, 5-ALA glow #ff4f78) and white-light (#f3f5fb) palettes match",
+        f"Core palette mismatch: dark={dark_vars} light={light_vars}",
     )
 
     contrast_pairs = [
+        (f"{theme} {fg} on {bg}", palette[f"--{fg}"], palette[f"--{bg}"])
+        for theme, palette in (("Blue light", dark_vars), ("White light", light_vars))
+        for bg in ("bg-primary", "bg-secondary", "bg-elevated", "bg-subtle")
+        for fg in ("text-primary", "text-secondary", "text-muted", "accent-cyan", "accent-emerald-text", "accent-amber", "accent-rose")
+    ]
+    contrast_pairs += [
         ("Dark primary text on bg-primary", dark_vars["--text-primary"], dark_vars["--bg-primary"]),
         ("Dark secondary text on bg-elevated", dark_vars["--text-secondary"], dark_vars["--bg-elevated"]),
         ("Dark muted text on bg-elevated", dark_vars["--text-muted"], dark_vars["--bg-elevated"]),
@@ -813,7 +835,7 @@ def main() -> int:
 
     record(
         not low_contrast,
-        f"All {len(contrast_pairs)} Dark & Light theme color pairs pass WCAG 2.1 AA >= 4.5:1 (min = {min_ratio:.2f}:1)",
+        f"All {len(contrast_pairs)} blue-light & white-light color pairs pass WCAG 2.1 AA >= 4.5:1 (min = {min_ratio:.2f}:1)",
         f"WCAG 2.1 AA contrast violations: {low_contrast}",
     )
 
@@ -826,9 +848,12 @@ def main() -> int:
     data_js_errors = check_js_balanced_syntax(portal_data_js, "js/portalData.js")
     pubs_js_errors = check_js_balanced_syntax(publications_data_js, "js/publicationsData.js")
     app_js_errors = check_js_balanced_syntax(app_js, "js/app.js")
+    presentation_js = (ROOT / "js/presentation.js").read_text(encoding="utf-8")
+    for extra in ("theme.js", "presentation.js", "render.js", "stage.js"):
+        app_js_errors += check_js_balanced_syntax((ROOT / "js" / extra).read_text(encoding="utf-8"), f"js/{extra}")
     record(
         not data_js_errors and not pubs_js_errors and not app_js_errors,
-        "js/portalData.js, js/publicationsData.js & js/app.js pass balanced bracket, string & template-literal checks",
+        "All JavaScript modules pass balanced bracket, string & template-literal checks",
         f"JS syntax errors: {data_js_errors + pubs_js_errors + app_js_errors}",
     )
 
@@ -882,7 +907,6 @@ def main() -> int:
     # 5. Exact URL & Ecosystem Data Accuracy Check
     print("\n5. Verifying Exact URLs Across 27 Neuro/Radiology/Genomics Apps, 5 GBM Repos, 8 Nepal Portals & Profile...")
     readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
-    og_card_svg = (ROOT / "assets/og-card.svg").read_text(encoding="utf-8")
 
     missing_profile_urls = [
         u
@@ -982,15 +1006,14 @@ def main() -> int:
         ("js/portalData.js", portal_data_js),
         ("js/app.js", app_js),
         ("README.md", readme_text),
-        ("assets/og-card.svg", og_card_svg),
     ]:
         for pat in stale_patterns:
             if pat in content:
                 stale_hits.append(f"'{pat}' in {target_name}")
     record(
-        not stale_hits and '35</text>' in og_card_svg and 'All Live Portals (35)' in html_text,
-        "Zero stale 16-app, 26-app, 22-portal, 32-portal, 33-portal, or 34-portal counts across HTML, JS, README & Open Graph card (updated to 27 apps / 35 portals)",
-        f"Stale count references detected or missing 35-portal totals: {stale_hits}",
+        not stale_hits and "27 tools" in html_text and "8 portals" in html_text and "35 portals" in app_js,
+        "Zero stale app or portal counts across HTML, JS & README (27 tools / 8 Nepal portals / 35 in all)",
+        f"Stale count references detected or missing 27 / 8 / 35 totals: {stale_hits}",
     )
 
     missing_gbm = []
@@ -1023,6 +1046,34 @@ def main() -> int:
         len(VERIFIED_NEPAL_PORTALS) == 8 and not missing_nepal,
         "All 8 Independent Nepal Open-Science, LMIC Research & Multi-Hazard portals (Live + Repo URLs) verified across data, HTML & README",
         f"Missing/mismatched Nepal portal entries: {missing_nepal}",
+    )
+
+    # Presentation layer: every portal has a plain description, a preview image and a row in the static HTML
+    app_ids = re.findall(r"id: '([^']+)',\n    order:", portal_data_js)
+    nepal_block = portal_data_js.split("export const NEPAL_PORTALS", 1)[1].split("export const DOMAIN_ICONS", 1)[0]
+    nepal_ids = re.findall(r"^    id: '([^']+)'", nepal_block, flags=re.M)
+    presentation_gaps = [i for i in app_ids + nepal_ids if f"'{i}': {{ plain: " not in presentation_js]
+    preview_gaps = [
+        live
+        for _, live, _ in VERIFIED_NEURO_APPS + VERIFIED_NEPAL_PORTALS
+        if not (ROOT / "assets/previews" / f"{live.rstrip('/').rsplit('/', 1)[1].lower()}.webp").is_file()
+    ]
+    static_gaps = [i for i in app_ids if f'id="app-{i}"' not in html_text]
+    record(
+        len(app_ids) == 27 and len(nepal_ids) == 8 and not presentation_gaps and not preview_gaps and not static_gaps,
+        "All 35 portals have a plain description, a preview image and static HTML (run scripts/render_static.mjs after edits)",
+        f"Presentation gaps: text={presentation_gaps} previews={preview_gaps} static={static_gaps} counts={len(app_ids)}/{len(nepal_ids)}",
+    )
+
+    coffee = "https://buymeacoffee.com/PrajwalGhimire"
+    funding = (ROOT / ".github/FUNDING.yml").read_text(encoding="utf-8")
+    record(
+        coffee in presentation_js
+        and html_text.count(coffee) >= 3
+        and coffee in readme_text
+        and "buy_me_a_coffee: PrajwalGhimire" in funding,
+        "Buy Me a Coffee link matches in HTML, presentation.js, README & .github/FUNDING.yml",
+        "Buy Me a Coffee link is missing or inconsistent",
     )
 
     workflow_goal_ids = re.findall(r"id:\s*'goal-[^']+'", portal_data_js)
