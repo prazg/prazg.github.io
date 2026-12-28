@@ -18,7 +18,7 @@
 ### Ecosystem Highlights
 - **27 Live Clinical & AI Web Apps** across global neurosurgery, intraoperative neurophysiology (IONM), subspecialty surgical planning (oncology, skull-base, pediatrics, functional/epilepsy, neuro-ICU, spine, vascular, neuro-IR), neuropathology, neurogenomics, radiogenomics, neuroimaging, thoracic radiology, and computational pathology (**35 live portals total** including 8 Nepal open-science portals)
 - **138 Curated Open Foundation Models** (*28 Brain Radiology · 33 Lung & Thoracic Radiology · 64 Clinical/Preclinical Histology · 13 Rodent/GEMM Animal Pathology*)
-- **87 Indexed Open Datasets & Benchmarks** (*30 Neuro via OpenNeuroAtlas (22 datasets, 8 benchmarks) · 18 Thoracic via Lung Radiology FM Portal · 39 Oncology WSI via Histology FM Portal*)
+- **92 Indexed Open Datasets & Benchmarks** (*30 Neuro via OpenNeuroAtlas (22 datasets, 8 benchmarks) · 18 Thoracic via Lung Radiology FM Portal · 44 Oncology WSI via Histology FM Portal*)
 - **Auto-Refreshed Research Publications Observatory:** Synchronized automatically on the **1st of every month** via GitHub Actions across **OpenAlex**, **arXiv**, **Europe PMC**, and **ORCID (`0000-0003-2884-956X`)**, cross-referenced with **Google Scholar** and **ResearchGate**
 - **Self-contained:** no external scripts, fonts, images or trackers. Works by keyboard and by touch, and lists every portal even without JavaScript
 

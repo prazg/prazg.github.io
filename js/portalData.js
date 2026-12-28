@@ -71,9 +71,9 @@ export const ECOSYSTEM_KPIS = Object.freeze([
   },
   {
     id: 'kpi-datasets',
-    value: '87',
+    value: '92',
     label: 'Indexed Open Datasets & Benchmarks',
-    detail: '30 Neuro · 18 Thoracic · 39 Histology Oncology',
+    detail: '30 Neuro · 18 Thoracic · 44 Histology Oncology',
     accent: 'emerald'
   },
   {
@@ -627,11 +627,11 @@ export const NEURO_AI_APPS = Object.freeze([
     accent: 'emerald',
     iconId: 'cranial-mesh',
     summary:
-      'Interactive browser-based 3D craniospinal anatomy & neuro-oncological pathology teaching atlas featuring 29 GLB specimens, 2,688 named meshes, 87 step-by-step surgical approaches/syndromes/dissections, 12 MNI layers, and 102 Rhoton stereo plates.',
+      'Interactive browser-based 3D craniospinal anatomy & neuro-oncological pathology teaching atlas featuring 33 GLB models (2,688 named meshes), 87 step-by-step surgical approaches/syndromes/dissections, 16 MNI layers, and 102 Rhoton stereo plates.',
     capabilities: [
-      '29 GLB Specimens, 2,688 Meshes',
+      '33 GLB Models (2,688 Meshes)',
       '87 Step-by-Step Walkthroughs',
-      '12 MNI Layers',
+      '16 MNI Layers',
       '102 Rhoton Stereo Plates',
       'WebGL2 Desktop & Mobile'
     ]
@@ -715,10 +715,10 @@ export const NEURO_AI_APPS = Object.freeze([
     accent: 'rose',
     iconId: 'histology-wsi',
     summary:
-      'Graphical frontend and self-hosted GPU runner for 64 open-weight clinical and preclinical histology foundation models plus 39 oncology datasets — covering patch/slide encoders, zero-shot VLMs, virtual multiplex, spatial transcriptomics, and side-by-side encoder comparison.',
+      'Graphical frontend and self-hosted GPU runner for 64 open-weight clinical and preclinical histology foundation models plus 44 oncology datasets — covering patch/slide encoders, zero-shot VLMs, virtual multiplex, spatial transcriptomics, and side-by-side encoder comparison.',
     capabilities: [
       '64 Histology Foundation Models',
-      '39 Oncology Datasets',
+      '44 Oncology Datasets',
       'Patch / Slide Encoders & VLMs',
       'Spatial Transcriptomics',
       'Side-by-Side Comparator'
