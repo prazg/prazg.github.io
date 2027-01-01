@@ -14,14 +14,14 @@ export const PUBLICATIONS_DATA = {
     "openalexId": "A5038763964",
     "scopusId": "57203344813",
     "googleScholarId": "rugEagoAAAAJ",
-    "lastUpdated": "2026-12-01T22:01:23Z",
-    "lastUpdatedDisplay": "01 Dec 2026",
-    "nextScheduledRefresh": "2027-01-01T04:00:00Z",
+    "lastUpdated": "2027-01-01T12:18:40Z",
+    "lastUpdatedDisplay": "01 Jan 2027",
+    "nextScheduledRefresh": "2027-02-01T04:00:00Z",
     "refreshSchedule": "Monthly (1st of every month at 04:00 UTC via GitHub Actions)",
     "sourceStatus": {
       "OpenAlex": {
         "ok": true,
-        "fetched": 128
+        "fetched": 127
       },
       "Europe PMC": {
         "ok": true,
@@ -48,20 +48,20 @@ export const PUBLICATIONS_DATA = {
   },
   "metrics": {
     "totalWorks": 130,
-    "journalArticles": 44,
+    "journalArticles": 45,
     "arxivWorks": 5,
     "bookChapters": 54,
     "abstractsAndLetters": 29,
-    "openAccessCount": 58,
-    "totalCitations": 611,
+    "openAccessCount": 55,
+    "totalCitations": 615,
     "hIndex": 13,
-    "i10Index": 14,
+    "i10Index": 13,
     "yearSpan": "2012–2026"
   },
   "counts": {
     "all": 130,
-    "journal": 44,
-    "preprint": 3,
+    "journal": 45,
+    "preprint": 2,
     "arxiv": 5,
     "book-chapter": 54,
     "abstract-letter": 29
@@ -90,12 +90,12 @@ export const PUBLICATIONS_DATA = {
       "date": "2026-11-23",
       "venue": "Neuro-Oncology",
       "category": "abstract-letter",
-      "authors": "Prajwal Ghimire, D Drobny, B Murray, M Modat, Thomas Calvert Booth",
+      "authors": "Prajwal Ghimire, D Drobny, B Murray, Marc Modat, Thomas Calvert Booth",
       "authorList": [
         "Prajwal Ghimire",
         "D Drobny",
         "B Murray",
-        "M Modat",
+        "Marc Modat",
         "Thomas Calvert Booth"
       ],
       "authorCount": 5,
@@ -104,7 +104,7 @@ export const PUBLICATIONS_DATA = {
       "pmid": "",
       "pmcid": "",
       "arxivId": "",
-      "isOpenAccess": true,
+      "isOpenAccess": false,
       "isResearchGateDoi": false,
       "sources": [
         "OpenAlex"
@@ -114,7 +114,7 @@ export const PUBLICATIONS_DATA = {
         "doi": "https://doi.org/10.1093/neuonc/noag245.515",
         "pubmed": "",
         "arxiv": "",
-        "pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13790577/",
+        "pdf": "",
         "googleScholar": "https://scholar.google.com/scholar?q=%22SYNAPSE-GBM%3A%20a%20cross-cohort%20learning%20of%20latent%20immune%20representation%20from%20glioblastoma%20MRI%20under%20heterogenous%20transcriptomic%20supervision%22%20%22Ghimire%22",
         "researchGate": "https://www.researchgate.net/search/publication?q=SYNAPSE-GBM%3A%20a%20cross-cohort%20learning%20of%20latent%20immune%20representation%20from%20glioblastoma%20MRI%20under%20heterogenous%20transcriptomic%20supervision"
       }
@@ -137,7 +137,7 @@ export const PUBLICATIONS_DATA = {
       "pmid": "",
       "pmcid": "",
       "arxivId": "",
-      "isOpenAccess": true,
+      "isOpenAccess": false,
       "isResearchGateDoi": false,
       "sources": [
         "OpenAlex"
@@ -147,7 +147,7 @@ export const PUBLICATIONS_DATA = {
         "doi": "https://doi.org/10.1093/neuonc/noag245.039",
         "pubmed": "",
         "arxiv": "",
-        "pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13790151/",
+        "pdf": "",
         "googleScholar": "https://scholar.google.com/scholar?q=%22OS06.3.A%20Spatial%20heterogeneity%20of%20tumor-associated%20macrophages%20in%20glioblastoma%20and%20the%20reliability%20of%20single-biopsy%20immune%20phenotyping%3A%20MAP-GBM%20study%22%20%22Ghimire%22",
         "researchGate": "https://www.researchgate.net/search/publication?q=OS06.3.A%20Spatial%20heterogeneity%20of%20tumor-associated%20macrophages%20in%20glioblastoma%20and%20the%20reliability%20of%20single-biopsy%20immune%20phenotyping%3A%20MAP-GBM%20study"
       }
@@ -159,11 +159,11 @@ export const PUBLICATIONS_DATA = {
       "date": "2026-11-23",
       "venue": "Neuro-Oncology",
       "category": "abstract-letter",
-      "authors": "Prajwal Ghimire, B Murray, M Modat, Thomas Calvert Booth",
+      "authors": "Prajwal Ghimire, B Murray, Marc Modat, Thomas Calvert Booth",
       "authorList": [
         "Prajwal Ghimire",
         "B Murray",
-        "M Modat",
+        "Marc Modat",
         "Thomas Calvert Booth"
       ],
       "authorCount": 4,
@@ -172,7 +172,7 @@ export const PUBLICATIONS_DATA = {
       "pmid": "",
       "pmcid": "",
       "arxivId": "",
-      "isOpenAccess": true,
+      "isOpenAccess": false,
       "isResearchGateDoi": false,
       "sources": [
         "OpenAlex"
@@ -182,7 +182,7 @@ export const PUBLICATIONS_DATA = {
         "doi": "https://doi.org/10.1093/neuonc/noag245.514",
         "pubmed": "",
         "arxiv": "",
-        "pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13790171/",
+        "pdf": "",
         "googleScholar": "https://scholar.google.com/scholar?q=%22Learning%20glioblastoma%20immune%20phenotypes%20from%20whole-brain%20MRI%20using%20a%20hybrid%20deep%20learning%20radiogenomic%20framework%3A%20DECIPHER-GBM%20study%22%20%22Ghimire%22",
         "researchGate": "https://www.researchgate.net/search/publication?q=Learning%20glioblastoma%20immune%20phenotypes%20from%20whole-brain%20MRI%20using%20a%20hybrid%20deep%20learning%20radiogenomic%20framework%3A%20DECIPHER-GBM%20study"
       }
@@ -233,16 +233,16 @@ export const PUBLICATIONS_DATA = {
       "date": "2026-11-03",
       "venue": "arXiv Preprint",
       "category": "preprint",
-      "authors": "Saurabh Koju, Love Panta, Deepak Thapa, Rudra P. K. Poudel, Prajwal Ghimire, Angus Watson, et al.",
+      "authors": "Saurabh Koju, Love Panta, Deepak Thapa, Rudra P. K. Poudel, Prajwal Ghimire, Angus J. M. Watson, et al.",
       "authorList": [
         "Saurabh Koju",
         "Love Panta",
         "Deepak Thapa",
         "Rudra P. K. Poudel",
         "Prajwal Ghimire",
-        "Angus Watson",
+        "Angus J. M. Watson",
         "Yash Raj Shrestha",
-        "Prashnna Gyawali",
+        "Prashnna Kumar Gyawali",
         "Binod Bhattarai"
       ],
       "authorCount": 9,
@@ -471,7 +471,7 @@ export const PUBLICATIONS_DATA = {
         "Dimitrios Kalaitzoglou",
         "Ayesha Sathali",
         "Yasir A Chowdhury",
-        "Van Sim",
+        "Van Ren Sim",
         "Mark Ibberson Patrick MacDonald",
         "Amoolya Mannava",
         "Christos Soumpasis",
@@ -579,7 +579,7 @@ export const PUBLICATIONS_DATA = {
         "Keyoumars Ashkan"
       ],
       "authorCount": 2,
-      "citations": 2,
+      "citations": 3,
       "doi": "10.1371/journal.pdig.0001109",
       "pmid": "41325353",
       "pmcid": "PMC12668481",
@@ -607,7 +607,7 @@ export const PUBLICATIONS_DATA = {
       "id": "pub-013",
       "title": "P04.14.a ALERT-GBM: outlier-flagging AI model for stratifying immune status in the tumor microenvironment of idh-wildtype glioblastoma",
       "year": 2025,
-      "date": "2025-10-01",
+      "date": "2025-10-03",
       "venue": "Neuro-Oncology",
       "category": "abstract-letter",
       "authors": "Prajwal Ghimire, Marc Modat, Thomas Calvert Booth",
@@ -642,7 +642,7 @@ export const PUBLICATIONS_DATA = {
       "id": "pub-014",
       "title": "P04.02.b predictive radiogenomic AI model for patient stratification in glioblastoma immunotherapy trials",
       "year": 2025,
-      "date": "2025-10-01",
+      "date": "2025-10-03",
       "venue": "Neuro-Oncology",
       "category": "abstract-letter",
       "authors": "Prajwal Ghimire, Marc Modat, Thomas Calvert Booth",
@@ -701,7 +701,7 @@ export const PUBLICATIONS_DATA = {
         "doi": "https://doi.org/10.1016/j.rcro.2024.100234",
         "pubmed": "",
         "arxiv": "",
-        "pdf": "https://doi.org/10.1016/j.rcro.2024.100234",
+        "pdf": "https://www.sciencedirect.com/science/article/pii/S2773066224000858/pdf",
         "googleScholar": "https://scholar.google.com/scholar?q=%22Radiogenomic%20AI%20model%20predicts%20immune%20status%20in%20IDH%20wildtype%20glioblastoma%3A%20PRECISE-GBM%20study%22%20%22Ghimire%22",
         "researchGate": "https://www.researchgate.net/search/publication?q=Radiogenomic%20AI%20model%20predicts%20immune%20status%20in%20IDH%20wildtype%20glioblastoma%3A%20PRECISE-GBM%20study"
       }
@@ -838,51 +838,43 @@ export const PUBLICATIONS_DATA = {
     },
     {
       "id": "pub-019",
-      "title": "MGMT methylation and its prognostic significance in inoperable IDH-wildtype glioblastoma: the MGMT-GBM study",
+      "title": "Os08.6.a machine learning based predictive radiomics for evaluation of cancer immune signature in glioblastoma: the PRECISE-GBM study",
       "year": 2024,
-      "date": "2024-10-05",
-      "venue": "Acta Neurochirurgica",
-      "category": "journal",
-      "authors": "Prajwal Ghimire, Ahmad I. Kamaludin, Berta F Palau, José Pedro Lavrador, Richard W. Gullan, Francesco Vergani, et al.",
+      "date": "2024-10-17",
+      "venue": "Neuro-Oncology",
+      "category": "abstract-letter",
+      "authors": "Prajwal Ghimire, Marc Modat, Thomas Calvert Booth",
       "authorList": [
         "Prajwal Ghimire",
-        "Ahmad I. Kamaludin",
-        "Berta F Palau",
-        "José Pedro Lavrador",
-        "Richard W. Gullan",
-        "Francesco Vergani",
-        "Ranjeev Singh Bhangoo",
-        "Keyoumars Ashkan"
+        "Marc Modat",
+        "Thomas Calvert Booth"
       ],
-      "authorCount": 8,
-      "citations": 12,
-      "doi": "10.1007/s00701-024-06300-x",
-      "pmid": "39367282",
-      "pmcid": "PMC11452407",
+      "authorCount": 3,
+      "citations": 0,
+      "doi": "10.1093/neuonc/noae144.075",
+      "pmid": "",
+      "pmcid": "",
       "arxivId": "",
       "isOpenAccess": true,
       "isResearchGateDoi": false,
       "sources": [
-        "Europe PMC",
-        "ORCID",
-        "OpenAlex",
-        "PubMed"
+        "OpenAlex"
       ],
       "links": {
-        "primary": "https://doi.org/10.1007/s00701-024-06300-x",
-        "doi": "https://doi.org/10.1007/s00701-024-06300-x",
-        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/39367282/",
+        "primary": "https://doi.org/10.1093/neuonc/noae144.075",
+        "doi": "https://doi.org/10.1093/neuonc/noae144.075",
+        "pubmed": "",
         "arxiv": "",
-        "pdf": "https://link.springer.com/content/pdf/10.1007/s00701-024-06300-x.pdf",
-        "googleScholar": "https://scholar.google.com/scholar?q=%22MGMT%20methylation%20and%20its%20prognostic%20significance%20in%20inoperable%20IDH-wildtype%20glioblastoma%3A%20the%20MGMT-GBM%20study%22%20%22Ghimire%22",
-        "researchGate": "https://www.researchgate.net/search/publication?q=MGMT%20methylation%20and%20its%20prognostic%20significance%20in%20inoperable%20IDH-wildtype%20glioblastoma%3A%20the%20MGMT-GBM%20study"
+        "pdf": "https://academic.oup.com/neuro-oncology/article-pdf/26/Supplement_5/v25/59832487/noae144.075.pdf",
+        "googleScholar": "https://scholar.google.com/scholar?q=%22Os08.6.a%20machine%20learning%20based%20predictive%20radiomics%20for%20evaluation%20of%20cancer%20immune%20signature%20in%20glioblastoma%3A%20the%20PRECISE-GBM%20study%22%20%22Ghimire%22",
+        "researchGate": "https://www.researchgate.net/search/publication?q=Os08.6.a%20machine%20learning%20based%20predictive%20radiomics%20for%20evaluation%20of%20cancer%20immune%20signature%20in%20glioblastoma%3A%20the%20PRECISE-GBM%20study"
       }
     },
     {
       "id": "pub-020",
       "title": "PRECISE-GBM: a radiogenomic machine learning based study to identify predictive radiomics for evaluation of cancer immune signature in idhw glioblastoma",
       "year": 2024,
-      "date": "2024-10-01",
+      "date": "2024-10-15",
       "venue": "Neuro-Oncology",
       "category": "abstract-letter",
       "authors": "Prajwal Ghimire, Marc Modat, Thomas Calvert Booth",
@@ -916,7 +908,7 @@ export const PUBLICATIONS_DATA = {
       "id": "pub-021",
       "title": "MGMT methylation and its prognostic significance in inoperable IDH wildtype glioblastoma: a six-year review at a tertiary neuro-oncology center",
       "year": 2024,
-      "date": "2024-10-01",
+      "date": "2024-10-15",
       "venue": "Neuro-Oncology",
       "category": "abstract-letter",
       "authors": "Prajwal Ghimire, Keyoumars Ashkan, Jose Lavrador, Francesco Vergani, Ranjeev Singh Bhangoo",
@@ -951,36 +943,44 @@ export const PUBLICATIONS_DATA = {
     },
     {
       "id": "pub-022",
-      "title": "Os08.6.a machine learning based predictive radiomics for evaluation of cancer immune signature in glioblastoma: the PRECISE-GBM study",
+      "title": "MGMT methylation and its prognostic significance in inoperable IDH-wildtype glioblastoma: the MGMT-GBM study",
       "year": 2024,
-      "date": "2024-10-01",
-      "venue": "Neuro-Oncology",
-      "category": "abstract-letter",
-      "authors": "Prajwal Ghimire, Marc Modat, Thomas Calvert Booth",
+      "date": "2024-10-05",
+      "venue": "Acta Neurochirurgica",
+      "category": "journal",
+      "authors": "Prajwal Ghimire, Ahmad I. Kamaludin, Berta F Palau, José Pedro Lavrador, Richard W. Gullan, Francesco Vergani, et al.",
       "authorList": [
         "Prajwal Ghimire",
-        "Marc Modat",
-        "Thomas Calvert Booth"
+        "Ahmad I. Kamaludin",
+        "Berta F Palau",
+        "José Pedro Lavrador",
+        "Richard W. Gullan",
+        "Francesco Vergani",
+        "Ranjeev Singh Bhangoo",
+        "Keyoumars Ashkan"
       ],
-      "authorCount": 3,
-      "citations": 0,
-      "doi": "10.1093/neuonc/noae144.075",
-      "pmid": "",
-      "pmcid": "",
+      "authorCount": 8,
+      "citations": 13,
+      "doi": "10.1007/s00701-024-06300-x",
+      "pmid": "39367282",
+      "pmcid": "PMC11452407",
       "arxivId": "",
       "isOpenAccess": true,
       "isResearchGateDoi": false,
       "sources": [
-        "OpenAlex"
+        "Europe PMC",
+        "ORCID",
+        "OpenAlex",
+        "PubMed"
       ],
       "links": {
-        "primary": "https://doi.org/10.1093/neuonc/noae144.075",
-        "doi": "https://doi.org/10.1093/neuonc/noae144.075",
-        "pubmed": "",
+        "primary": "https://doi.org/10.1007/s00701-024-06300-x",
+        "doi": "https://doi.org/10.1007/s00701-024-06300-x",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/39367282/",
         "arxiv": "",
-        "pdf": "https://academic.oup.com/neuro-oncology/article-pdf/26/Supplement_5/v25/59832487/noae144.075.pdf",
-        "googleScholar": "https://scholar.google.com/scholar?q=%22Os08.6.a%20machine%20learning%20based%20predictive%20radiomics%20for%20evaluation%20of%20cancer%20immune%20signature%20in%20glioblastoma%3A%20the%20PRECISE-GBM%20study%22%20%22Ghimire%22",
-        "researchGate": "https://www.researchgate.net/search/publication?q=Os08.6.a%20machine%20learning%20based%20predictive%20radiomics%20for%20evaluation%20of%20cancer%20immune%20signature%20in%20glioblastoma%3A%20the%20PRECISE-GBM%20study"
+        "pdf": "https://link.springer.com/content/pdf/10.1007/s00701-024-06300-x.pdf",
+        "googleScholar": "https://scholar.google.com/scholar?q=%22MGMT%20methylation%20and%20its%20prognostic%20significance%20in%20inoperable%20IDH-wildtype%20glioblastoma%3A%20the%20MGMT-GBM%20study%22%20%22Ghimire%22",
+        "researchGate": "https://www.researchgate.net/search/publication?q=MGMT%20methylation%20and%20its%20prognostic%20significance%20in%20inoperable%20IDH-wildtype%20glioblastoma%3A%20the%20MGMT-GBM%20study"
       }
     },
     {
@@ -1004,7 +1004,7 @@ export const PUBLICATIONS_DATA = {
         "José Pedro Lavrador"
       ],
       "authorCount": 10,
-      "citations": 2,
+      "citations": 3,
       "doi": "10.1093/nop/npae092",
       "pmid": "39917765",
       "pmcid": "PMC11798612",
@@ -1065,6 +1065,47 @@ export const PUBLICATIONS_DATA = {
     },
     {
       "id": "pub-025",
+      "title": "Post-craniotomy coronal suture diastases in a transformed lower grade glioma",
+      "year": 2024,
+      "date": "2024-01-03",
+      "venue": "Journal of Surgical Case Reports",
+      "category": "journal",
+      "authors": "Teresa Morais Pinheiro, Mariam Awan, Oliver Wroe-Wright, Prajwal Ghimire, Francesco Marchi, Ali Elhag, José Pedro Lavrador",
+      "authorList": [
+        "Teresa Morais Pinheiro",
+        "Mariam Awan",
+        "Oliver Wroe-Wright",
+        "Prajwal Ghimire",
+        "Francesco Marchi",
+        "Ali Elhag",
+        "José Pedro Lavrador"
+      ],
+      "authorCount": 7,
+      "citations": 0,
+      "doi": "10.1093/jscr/rjae004",
+      "pmid": "38283413",
+      "pmcid": "PMC10810732",
+      "arxivId": "",
+      "isOpenAccess": true,
+      "isResearchGateDoi": false,
+      "sources": [
+        "Europe PMC",
+        "ORCID",
+        "OpenAlex",
+        "PubMed"
+      ],
+      "links": {
+        "primary": "https://doi.org/10.1093/jscr/rjae004",
+        "doi": "https://doi.org/10.1093/jscr/rjae004",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/38283413/",
+        "arxiv": "",
+        "pdf": "https://academic.oup.com/jscr/article-pdf/2024/1/rjae004/56398591/rjae004.pdf",
+        "googleScholar": "https://scholar.google.com/scholar?q=%22Post-craniotomy%20coronal%20suture%20diastases%20in%20a%20transformed%20lower%20grade%20glioma%22%20%22Ghimire%22",
+        "researchGate": "https://www.researchgate.net/search/publication?q=Post-craniotomy%20coronal%20suture%20diastases%20in%20a%20transformed%20lower%20grade%20glioma"
+      }
+    },
+    {
+      "id": "pub-026",
       "title": "Radiogenomic biomarkers for immunotherapy in glioblastoma: A systematic review of magnetic resonance imaging studies",
       "year": 2024,
       "date": "2024-01-01",
@@ -1107,47 +1148,6 @@ export const PUBLICATIONS_DATA = {
       }
     },
     {
-      "id": "pub-026",
-      "title": "Post-craniotomy coronal suture diastases in a transformed lower grade glioma",
-      "year": 2024,
-      "date": "2024-01-01",
-      "venue": "Journal of Surgical Case Reports",
-      "category": "journal",
-      "authors": "Teresa Morais Pinheiro, Mariam Awan, Oliver Wroe-Wright, Prajwal Ghimire, Francesco Marchi, Ali Elhag, José Pedro Lavrador",
-      "authorList": [
-        "Teresa Morais Pinheiro",
-        "Mariam Awan",
-        "Oliver Wroe-Wright",
-        "Prajwal Ghimire",
-        "Francesco Marchi",
-        "Ali Elhag",
-        "José Pedro Lavrador"
-      ],
-      "authorCount": 7,
-      "citations": 0,
-      "doi": "10.1093/jscr/rjae004",
-      "pmid": "38283413",
-      "pmcid": "PMC10810732",
-      "arxivId": "",
-      "isOpenAccess": true,
-      "isResearchGateDoi": false,
-      "sources": [
-        "Europe PMC",
-        "ORCID",
-        "OpenAlex",
-        "PubMed"
-      ],
-      "links": {
-        "primary": "https://doi.org/10.1093/jscr/rjae004",
-        "doi": "https://doi.org/10.1093/jscr/rjae004",
-        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/38283413/",
-        "arxiv": "",
-        "pdf": "https://academic.oup.com/jscr/article-pdf/2024/1/rjae004/56398591/rjae004.pdf",
-        "googleScholar": "https://scholar.google.com/scholar?q=%22Post-craniotomy%20coronal%20suture%20diastases%20in%20a%20transformed%20lower%20grade%20glioma%22%20%22Ghimire%22",
-        "researchGate": "https://www.researchgate.net/search/publication?q=Post-craniotomy%20coronal%20suture%20diastases%20in%20a%20transformed%20lower%20grade%20glioma"
-      }
-    },
-    {
       "id": "pub-027",
       "title": "Cortical resting motor threshold difference in asleep-awake craniotomy for motor eloquent gliomas: WHO grading influences motor pathway excitability",
       "year": 2023,
@@ -1174,7 +1174,7 @@ export const PUBLICATIONS_DATA = {
         "Francesco Vergani"
       ],
       "authorCount": 16,
-      "citations": 5,
+      "citations": 6,
       "doi": "10.1093/cercor/bhad493",
       "pmid": "38112581",
       "pmcid": "PMC10793564",
@@ -1290,7 +1290,7 @@ export const PUBLICATIONS_DATA = {
         "Ana Mirallave-Pescador"
       ],
       "authorCount": 12,
-      "citations": 39,
+      "citations": 34,
       "doi": "10.3390/cancers15153943",
       "pmid": "37568762",
       "pmcid": "PMC10416823",
@@ -1405,13 +1405,13 @@ export const PUBLICATIONS_DATA = {
       "date": "2022-12-06",
       "venue": "World Neurosurgery",
       "category": "journal",
-      "authors": "Prajwal Ghimire, Graeme Pang, Jerry Ajayi Philip, Sally Hazem, Kapil Rajwani, José Pedro Lavrador, et al.",
+      "authors": "Prajwal Ghimire, Graeme Pang, Jerry Ajayi Philip, Sally Hazem, Kapil Mohan Rajwani, José Pedro Lavrador, et al.",
       "authorList": [
         "Prajwal Ghimire",
         "Graeme Pang",
         "Jerry Ajayi Philip",
         "Sally Hazem",
-        "Kapil Rajwani",
+        "Kapil Mohan Rajwani",
         "José Pedro Lavrador",
         "Gordan Grahovac",
         "Cristina Bleil",
@@ -1720,7 +1720,7 @@ export const PUBLICATIONS_DATA = {
         "Aliyah Alshareef",
         "Muhammad Adil s/o Aminullah",
         "Madeha Amjad",
-        "Robson Luis Oliveira de Amorim",
+        "Robson Luís Oliveira de Amorim",
         "Sathiaprabhu Anbazhagan",
         "Almir Andrade",
         "Waleed Antar",
@@ -1761,7 +1761,7 @@ export const PUBLICATIONS_DATA = {
         "Auricelio Batista"
       ],
       "authorCount": 100,
-      "citations": 164,
+      "citations": 170,
       "doi": "10.1016/s1474-4422(22)00037-0",
       "pmid": "35305318",
       "pmcid": "",
@@ -1893,16 +1893,16 @@ export const PUBLICATIONS_DATA = {
       "date": "2022-01-21",
       "venue": "Journal of Neurosurgical Sciences",
       "category": "journal",
-      "authors": "Francesco VERGANI, Prajwal Ghimire, Devika RAJASHEKHAR, Flavio Dell’Acqua, José Pedro Lavrador",
+      "authors": "Francesco Vergani, Prajwal Ghimire, Devika RAJASHEKHAR, Flavio Dell’Acqua, José Pedro Lavrador",
       "authorList": [
-        "Francesco VERGANI",
+        "Francesco Vergani",
         "Prajwal Ghimire",
         "Devika RAJASHEKHAR",
         "Flavio Dell’Acqua",
         "José Pedro Lavrador"
       ],
       "authorCount": 5,
-      "citations": 39,
+      "citations": 41,
       "doi": "10.23736/s0390-5616.21.05327-3",
       "pmid": "33940781",
       "pmcid": "",
@@ -1942,7 +1942,7 @@ export const PUBLICATIONS_DATA = {
         "Ranjeev Singh Bhangoo"
       ],
       "authorCount": 6,
-      "citations": 8,
+      "citations": 7,
       "doi": "10.23736/s0390-5616.21.05242-5",
       "pmid": "33709662",
       "pmcid": "",
@@ -1972,11 +1972,11 @@ export const PUBLICATIONS_DATA = {
       "date": "2022-01-01",
       "venue": "Rehabilitation Process and Outcome",
       "category": "journal",
-      "authors": "Raju Dhakal, Mandira Baniya, Rosie M Solomon, Chanda Rana, Prajwal Ghimire, Ram Hariharan, et al.",
+      "authors": "Raju Dhakal, Mandira Baniya, R. Z. Stolzenberg Solomon, Chanda Rana, Prajwal Ghimire, Ram Hariharan, et al.",
       "authorList": [
         "Raju Dhakal",
         "Mandira Baniya",
-        "Rosie M Solomon",
+        "R. Z. Stolzenberg Solomon",
         "Chanda Rana",
         "Prajwal Ghimire",
         "Ram Hariharan",
@@ -1989,7 +1989,7 @@ export const PUBLICATIONS_DATA = {
         "Manoj Sivan"
       ],
       "authorCount": 13,
-      "citations": 16,
+      "citations": 17,
       "doi": "10.1177/11795727221126070",
       "pmid": "36278119",
       "pmcid": "",
@@ -2190,7 +2190,7 @@ export const PUBLICATIONS_DATA = {
         "Gordan Grahovac"
       ],
       "authorCount": 4,
-      "citations": 0,
+      "citations": 1,
       "doi": "10.1016/j.wneu.2021.06.079",
       "pmid": "34583479",
       "pmcid": "",
@@ -2263,7 +2263,7 @@ export const PUBLICATIONS_DATA = {
         "Shailendra Achawal",
         "Stuart Harrisson",
         "Stuart James Smith",
-        "Tim P. Lawrence",
+        "Tim Lawrence",
         "Yahia Al-Tamimi",
         "Anthony Bell",
         "Simon Shaw",
@@ -2271,7 +2271,7 @@ export const PUBLICATIONS_DATA = {
         "Ian Anderson",
         "Aimun A. B. Jamjoom",
         "Alireza Shoakazemi",
-        "Amad Khan",
+        "Amad Naseer Khan",
         "Ammar Kadhim",
         "Andrew Edwards-Bailey",
         "Anna Bjornson",
@@ -2285,7 +2285,7 @@ export const PUBLICATIONS_DATA = {
         "Christopher Yusuf Akhunbay-Fudge",
         "Christopher Paul Millward",
         "Ciaran Scott Hill",
-        "Damiano G. Barone",
+        "Damiano Giuseppe Barone",
         "Daniela Šťastná",
         "Debasish Hajra",
         "Debayan Dasgupta",
@@ -2347,50 +2347,6 @@ export const PUBLICATIONS_DATA = {
     },
     {
       "id": "pub-052",
-      "title": "TEleRehabilitation Nepal (TERN) to improve quality of life of people with spinal cord injury and acquired brain injury. A proof-of-concept study",
-      "year": 2021,
-      "date": "2021-06-25",
-      "venue": "medRxiv",
-      "category": "preprint",
-      "authors": "Raju Dhakal, Mandira Baniya, Rosie M Solomon, Chanda Rana, Prajwal Ghimire, Ram Hariharan, et al.",
-      "authorList": [
-        "Raju Dhakal",
-        "Mandira Baniya",
-        "Rosie M Solomon",
-        "Chanda Rana",
-        "Prajwal Ghimire",
-        "Ram Hariharan",
-        "Sophie Makower",
-        "Wei Meng",
-        "Stephen J. Halpin",
-        "Sheng Quan Xie",
-        "Rory J O’Connor",
-        "Matthew John Allsop",
-        "Manoj Sivan"
-      ],
-      "authorCount": 13,
-      "citations": 0,
-      "doi": "10.1101/2021.06.21.21257001",
-      "pmid": "",
-      "pmcid": "",
-      "arxivId": "",
-      "isOpenAccess": true,
-      "isResearchGateDoi": false,
-      "sources": [
-        "OpenAlex"
-      ],
-      "links": {
-        "primary": "https://doi.org/10.1101/2021.06.21.21257001",
-        "doi": "https://doi.org/10.1101/2021.06.21.21257001",
-        "pubmed": "",
-        "arxiv": "",
-        "pdf": "https://www.medrxiv.org/content/medrxiv/early/2021/06/25/2021.06.21.21257001.full.pdf",
-        "googleScholar": "https://scholar.google.com/scholar?q=%22TEleRehabilitation%20Nepal%20%28TERN%29%20to%20improve%20quality%20of%20life%20of%20people%20with%20spinal%20cord%20injury%20and%20acquired%20brain%20injury.%20A%20proof-of-concept%20study%22%20%22Ghimire%22",
-        "researchGate": "https://www.researchgate.net/search/publication?q=TEleRehabilitation%20Nepal%20%28TERN%29%20to%20improve%20quality%20of%20life%20of%20people%20with%20spinal%20cord%20injury%20and%20acquired%20brain%20injury.%20A%20proof-of-concept%20study"
-      }
-    },
-    {
-      "id": "pub-053",
       "title": "Letter to the Editor Regarding “A Historical Review of Endoscopic Spinal Discectomy”",
       "year": 2021,
       "date": "2021-06-01",
@@ -2427,7 +2383,7 @@ export const PUBLICATIONS_DATA = {
       }
     },
     {
-      "id": "pub-054",
+      "id": "pub-053",
       "title": "Letter: Electromagnetic Navigation Systems and Intraoperative Neuromonitoring: Reliability and Feasibility Study",
       "year": 2021,
       "date": "2021-05-20",
@@ -2468,7 +2424,7 @@ export const PUBLICATIONS_DATA = {
       }
     },
     {
-      "id": "pub-055",
+      "id": "pub-054",
       "title": "Intraoperative mapping of pre-central motor cortex and subcortex: a proposal for supplemental cortical and novel subcortical maps to Penfield’s motor homunculus",
       "year": 2021,
       "date": "2021-04-19",
@@ -2491,7 +2447,7 @@ export const PUBLICATIONS_DATA = {
         "Keyoumars Ashkan"
       ],
       "authorCount": 13,
-      "citations": 40,
+      "citations": 41,
       "doi": "10.1007/s00429-021-02274-z",
       "pmid": "33871691",
       "pmcid": "PMC8096772",
@@ -2515,20 +2471,20 @@ export const PUBLICATIONS_DATA = {
       }
     },
     {
-      "id": "pub-056",
+      "id": "pub-055",
       "title": "Do All Notochordal Lesions Require Proton Beam Radiotherapy? A Proposed Reclassification of Ecchordosis Physaliphora as Benign Notochord Cell Tumor",
       "year": 2021,
       "date": "2021-03-12",
-      "venue": "Journal of Neurological Surgery Part B Skull Base",
+      "venue": "Journal of Neurological Surgery Part B: Skull Base",
       "category": "journal",
-      "authors": "Aïsha Sooltangos, István Bódi, Prajwal Ghimire, Konstantinos Barkas, Sinan Al-Barazi, Nick Thomas, Eleni C. Maratos",
+      "authors": "Aïsha Sooltangos, István Bódi, Prajwal Ghimire, Konstantinos Barkas, Sinan Al-Barazi, Nick W.M. Thomas, Eleni C. Maratos",
       "authorList": [
         "Aïsha Sooltangos",
         "István Bódi",
         "Prajwal Ghimire",
         "Konstantinos Barkas",
         "Sinan Al-Barazi",
-        "Nick Thomas",
+        "Nick W.M. Thomas",
         "Eleni C. Maratos"
       ],
       "authorCount": 7,
@@ -2550,9 +2506,41 @@ export const PUBLICATIONS_DATA = {
         "doi": "https://doi.org/10.1055/s-0040-1722717",
         "pubmed": "https://pubmed.ncbi.nlm.nih.gov/35832978/",
         "arxiv": "",
-        "pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9272248/",
+        "pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9272248/pdf/10-1055-s-0040-1722717.pdf",
         "googleScholar": "https://scholar.google.com/scholar?q=%22Do%20All%20Notochordal%20Lesions%20Require%20Proton%20Beam%20Radiotherapy%3F%20A%20Proposed%20Reclassification%20of%20Ecchordosis%20Physaliphora%20as%20Benign%20Notochord%20Cell%20Tumor%22%20%22Ghimire%22",
         "researchGate": "https://www.researchgate.net/search/publication?q=Do%20All%20Notochordal%20Lesions%20Require%20Proton%20Beam%20Radiotherapy%3F%20A%20Proposed%20Reclassification%20of%20Ecchordosis%20Physaliphora%20as%20Benign%20Notochord%20Cell%20Tumor"
+      }
+    },
+    {
+      "id": "pub-056",
+      "title": "Peer Review Report For: Case Report: Ziprasidone induced neuroleptic malignant syndrome [version 1; peer review: 2 approved]",
+      "year": 2021,
+      "date": "2021-03-05",
+      "venue": "F1000Research",
+      "category": "journal",
+      "authors": "Prajwal Ghimire",
+      "authorList": [
+        "Prajwal Ghimire"
+      ],
+      "authorCount": 1,
+      "citations": 0,
+      "doi": "10.5256/f1000research.54209.r79895",
+      "pmid": "",
+      "pmcid": "",
+      "arxivId": "",
+      "isOpenAccess": true,
+      "isResearchGateDoi": false,
+      "sources": [
+        "OpenAlex"
+      ],
+      "links": {
+        "primary": "https://doi.org/10.5256/f1000research.54209.r79895",
+        "doi": "https://doi.org/10.5256/f1000research.54209.r79895",
+        "pubmed": "",
+        "arxiv": "",
+        "pdf": "https://doi.org/10.5256/f1000research.54209.r79895",
+        "googleScholar": "https://scholar.google.com/scholar?q=%22Peer%20Review%20Report%20For%3A%20Case%20Report%3A%20Ziprasidone%20induced%20neuroleptic%20malignant%20syndrome%20%5Bversion%201%3B%20peer%20review%3A%202%20approved%5D%22%20%22Ghimire%22",
+        "researchGate": "https://www.researchgate.net/search/publication?q=Peer%20Review%20Report%20For%3A%20Case%20Report%3A%20Ziprasidone%20induced%20neuroleptic%20malignant%20syndrome%20%5Bversion%201%3B%20peer%20review%3A%202%20approved%5D"
       }
     },
     {
@@ -2718,7 +2706,7 @@ export const PUBLICATIONS_DATA = {
       "title": "Pre- and Intraoperative Mapping for Tumors in the Primary Motor Cortex: Decision-Making Process in Surgical Resection",
       "year": 2020,
       "date": "2020-05-21",
-      "venue": "Journal of Neurological Surgery Part A Central European Neurosurgery",
+      "venue": "Journal of Neurological Surgery Part A: Central European Neurosurgery",
       "category": "journal",
       "authors": "José Pedro Lavrador, Prajwal Ghimire, Christian Brogna, Luciano Lopes Furlanetti, Sabina Patel, Richard W. Gullan, et al.",
       "authorList": [
@@ -2733,7 +2721,7 @@ export const PUBLICATIONS_DATA = {
         "Francesco Vergani"
       ],
       "authorCount": 9,
-      "citations": 25,
+      "citations": 26,
       "doi": "10.1055/s-0040-1709729",
       "pmid": "32438419",
       "pmcid": "",
@@ -2775,7 +2763,7 @@ export const PUBLICATIONS_DATA = {
         "Francesco Vergani"
       ],
       "authorCount": 8,
-      "citations": 18,
+      "citations": 8,
       "doi": "10.1007/s00701-020-04268-y",
       "pmid": "32100110",
       "pmcid": "PMC7295840",
@@ -2802,7 +2790,7 @@ export const PUBLICATIONS_DATA = {
       "id": "pub-063",
       "title": "Redo-Surgery for Recurrent Glioblastoma: A 10-year single-institution series",
       "year": 2019,
-      "date": "2019-10-01",
+      "date": "2019-10-12",
       "venue": "Neuro-Oncology",
       "category": "abstract-letter",
       "authors": "José Pedro Lavrador, Prajwal Ghimire, Shami Acharya, Angela Swampillai, Jennifer Glendenning, Lucy Brazil, et al.",
@@ -2837,7 +2825,7 @@ export const PUBLICATIONS_DATA = {
         "doi": "https://doi.org/10.1093/neuonc/noz167.081",
         "pubmed": "",
         "arxiv": "",
-        "pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6789951/",
+        "pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6789951/pdf/noz167.081.pdf",
         "googleScholar": "https://scholar.google.com/scholar?q=%22Redo-Surgery%20for%20Recurrent%20Glioblastoma%3A%20A%2010-year%20single-institution%20series%22%20%22Ghimire%22",
         "researchGate": "https://www.researchgate.net/search/publication?q=Redo-Surgery%20for%20Recurrent%20Glioblastoma%3A%20A%2010-year%20single-institution%20series"
       }
@@ -2846,7 +2834,7 @@ export const PUBLICATIONS_DATA = {
       "id": "pub-064",
       "title": "Patient Reported Experience Measures in navigated Transcranial Magnetic Stimulation",
       "year": 2019,
-      "date": "2019-10-01",
+      "date": "2019-10-12",
       "venue": "Neuro-Oncology",
       "category": "abstract-letter",
       "authors": "Sabina Patel, José Pedro Lavrador, Prajwal Ghimire, Richard W. Gullan, Keyoumars Ashkan, Ranjeev Singh Bhangoo, Francesco Vergani",
@@ -2886,7 +2874,7 @@ export const PUBLICATIONS_DATA = {
       "id": "pub-065",
       "title": "Grade III meningioma: 10 year single centre case series",
       "year": 2019,
-      "date": "2019-10-01",
+      "date": "2019-10-12",
       "venue": "Neuro-Oncology",
       "category": "abstract-letter",
       "authors": "Hari McGrath, José Pedro Lavrador, Ioannis Christodoulides, Prajwal Ghimire, Richard W. Gullan, Ranjeev Singh Bhangoo, et al.",
@@ -2927,7 +2915,7 @@ export const PUBLICATIONS_DATA = {
       "id": "pub-066",
       "title": "Delayed heamatoma after melanoma metastasis resection upon restart of Immunotherapy: Case Report and Review of the Literature",
       "year": 2019,
-      "date": "2019-10-01",
+      "date": "2019-10-12",
       "venue": "Neuro-Oncology",
       "category": "abstract-letter",
       "authors": "Ali Elhag, José Pedro Lavrador, Joseph Frantzias, Ahilan Kailaya-Vasan, …, Prajwal Ghimire, …, Ranjeev Singh Bhangoo",
@@ -2960,7 +2948,7 @@ export const PUBLICATIONS_DATA = {
         "doi": "https://doi.org/10.1093/neuonc/noz167.086",
         "pubmed": "",
         "arxiv": "",
-        "pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6789995/",
+        "pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6789995/pdf/noz167.086.pdf",
         "googleScholar": "https://scholar.google.com/scholar?q=%22Delayed%20heamatoma%20after%20melanoma%20metastasis%20resection%20upon%20restart%20of%20Immunotherapy%3A%20Case%20Report%20and%20Review%20of%20the%20Literature%22%20%22Ghimire%22",
         "researchGate": "https://www.researchgate.net/search/publication?q=Delayed%20heamatoma%20after%20melanoma%20metastasis%20resection%20upon%20restart%20of%20Immunotherapy%3A%20Case%20Report%20and%20Review%20of%20the%20Literature"
       }
@@ -2969,7 +2957,7 @@ export const PUBLICATIONS_DATA = {
       "id": "pub-067",
       "title": "Brain mapping for lesions in primary motor cortex: integrated surgical approach",
       "year": 2019,
-      "date": "2019-10-01",
+      "date": "2019-10-12",
       "venue": "Neuro-Oncology",
       "category": "abstract-letter",
       "authors": "José Pedro Lavrador, Prajwal Ghimire, Christian Brogna, Luciano Lopes Furlanetti, Sabina Patel, Richard W. Gullan, et al.",
@@ -3002,7 +2990,7 @@ export const PUBLICATIONS_DATA = {
         "doi": "https://doi.org/10.1093/neuonc/noz167.078",
         "pubmed": "",
         "arxiv": "",
-        "pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6789960/",
+        "pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6789960/pdf/noz167.078.pdf",
         "googleScholar": "https://scholar.google.com/scholar?q=%22Brain%20mapping%20for%20lesions%20in%20primary%20motor%20cortex%3A%20integrated%20surgical%20approach%22%20%22Ghimire%22",
         "researchGate": "https://www.researchgate.net/search/publication?q=Brain%20mapping%20for%20lesions%20in%20primary%20motor%20cortex%3A%20integrated%20surgical%20approach"
       }
@@ -3011,7 +2999,7 @@ export const PUBLICATIONS_DATA = {
       "id": "pub-068",
       "title": "Letter to the Editor. Insular glioma surgery",
       "year": 2019,
-      "date": "2019-08-31",
+      "date": "2019-08-30",
       "venue": "Journal of neurosurgery",
       "category": "abstract-letter",
       "authors": "José Pedro Lavrador, Prajwal Ghimire, Richard W. Gullan, Keyoumars Ashkan, Francesco Vergani, Ranjeev Singh Bhangoo",
@@ -3092,7 +3080,7 @@ export const PUBLICATIONS_DATA = {
       "title": "Do all notochordal lesions require proton beam radiotherapy? A case series of ecchordosis physaliphora",
       "year": 2019,
       "date": "2019-02-14",
-      "venue": "Journal of Neurology Neurosurgery & Psychiatry",
+      "venue": "Journal of Neurology, Neurosurgery & Psychiatry",
       "category": "abstract-letter",
       "authors": "Aïsha Sooltangos, Anastasios Giamouriadis, Sinan A. Barazi, Konstantinos Barkas, …, Prajwal Ghimire, …, Eleni C. Maratos",
       "authorList": [
@@ -3147,7 +3135,7 @@ export const PUBLICATIONS_DATA = {
         "Francesco Vergani"
       ],
       "authorCount": 9,
-      "citations": 2,
+      "citations": 3,
       "doi": "10.1007/s00429-018-1796-9",
       "pmid": "30460554",
       "pmcid": "",
@@ -4902,7 +4890,7 @@ export const PUBLICATIONS_DATA = {
       "id": "pub-120",
       "title": "Endoscopic resection of intraventricular lesions using an endoscopic ultrasonic aspirator",
       "year": 2018,
-      "date": "2018-06-01",
+      "date": "2018-06-22",
       "venue": "Neuro-Oncology",
       "category": "abstract-letter",
       "authors": "Charlotte Burford, Nida Kalyal, John Gerrard Hanrahan, Ali Ansaripour, …, Prajwal Ghimire, …, Bassel Zebian",
@@ -4935,7 +4923,7 @@ export const PUBLICATIONS_DATA = {
         "doi": "https://doi.org/10.1093/neuonc/noy059.548",
         "pubmed": "",
         "arxiv": "",
-        "pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6012127/",
+        "pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6012127/pdf/noy059.548.pdf",
         "googleScholar": "https://scholar.google.com/scholar?q=%22Endoscopic%20resection%20of%20intraventricular%20lesions%20using%20an%20endoscopic%20ultrasonic%20aspirator%22%20%22Ghimire%22",
         "researchGate": "https://www.researchgate.net/search/publication?q=Endoscopic%20resection%20of%20intraventricular%20lesions%20using%20an%20endoscopic%20ultrasonic%20aspirator"
       }
@@ -4981,7 +4969,7 @@ export const PUBLICATIONS_DATA = {
       "id": "pub-122",
       "title": "Patient reported outcome measures(PROMs) in neuro-oncological surgery: questionnaire survey in brain tumour patients and the proposed framework of new neuro-oncological surgery PROM",
       "year": 2018,
-      "date": "2018-01-01",
+      "date": "2018-01-31",
       "venue": "Neuro-Oncology",
       "category": "abstract-letter",
       "authors": "Prajwal Ghimire, Keyoumars Ashkan, Victoria Hurwitz",
@@ -5008,7 +4996,7 @@ export const PUBLICATIONS_DATA = {
         "doi": "https://doi.org/10.1093/neuonc/nox238.082",
         "pubmed": "",
         "arxiv": "",
-        "pdf": "http://europepmc.org/pmc/articles/PMC5791697",
+        "pdf": "https://europepmc.org/articles/PMC5791697",
         "googleScholar": "https://scholar.google.com/scholar?q=%22Patient%20reported%20outcome%20measures%28PROMs%29%20in%20neuro-oncological%20surgery%3A%20questionnaire%20survey%20in%20brain%20tumour%20patients%20and%20the%20proposed%20framework%20of%20new%20neuro-oncological%20surgery%20PROM%22%20%22Ghimire%22",
         "researchGate": "https://www.researchgate.net/search/publication?q=Patient%20reported%20outcome%20measures%28PROMs%29%20in%20neuro-oncological%20surgery%3A%20questionnaire%20survey%20in%20brain%20tumour%20patients%20and%20the%20proposed%20framework%20of%20new%20neuro-oncological%20surgery%20PROM"
       }
@@ -5029,7 +5017,7 @@ export const PUBLICATIONS_DATA = {
         "Keyoumars Ashkan"
       ],
       "authorCount": 5,
-      "citations": 38,
+      "citations": 41,
       "doi": "10.1093/neuros/nyx547",
       "pmid": "29165605",
       "pmcid": "",
